@@ -70,6 +70,20 @@ def incremental(chunk: int, dv: int, contexts: tuple[int, ...], hidden: int = 0,
                  ("tokens", "dv"), (f"qkv-L{chunk}-dv{dv}",), (tuple(a for a, _ in arms),), None, arms)
 
 
+def decode(cell: str, tokens: int, dv: int, hidden: int, heads: int) -> Group:
+    """THE DECODED TOKEN AT THE LAYER LEVEL: the layer cell's one step after its context (fsla's `layer_decode`, the
+    producer and the decode step) beside FlashAttention's decode of one token with its QKV projection over the
+    cache of the cell's tokens (the entry's `decode`), the output projection outside both, one session."""
+    flash = f"flash@decode,h={hidden}x{heads}"
+    suffix = "" if heads == 1 else f"-h{heads}"
+    return Group(f"decode-{cell.removeprefix('layer-')}",
+                 f"the layer cell {cell}'s decoded token after {tokens - 1} tokens beside FlashAttention's decode of one "
+                 f"token over a {tokens}-key cache with its QKV projection from hidden {hidden} for {heads} heads, the "
+                 f"output projection outside both",
+                 ("tokens", "dv"), (cell, f"qkv-L{tokens}-dv{dv}{suffix}"), (("layer_decode", flash),), None,
+                 ((flash, {"decode": 1, "hidden": hidden, "heads": heads}),))
+
+
 def layer(cell: str) -> Group:
     return Group(cell, f"the layer cell {cell}: its producer's solve, and its decode step where it takes steps", (),
                  (cell,), (("entmax_solve",), ("decode_step",)))
@@ -122,6 +136,9 @@ GROUPS = {g.name: g for g in (
     *(layer_prefill(c, 65536, 64, 256, 4) for c in ("layer-alt-entmax1.5-256x256-T65536-h4",
                                                    "layer-alt-entmax1.5-256x256-T65536-h4-g4",
                                                    "layer-alt-entmax1.5-256x256-T65536-h4-g16")),
+    decode("layer-alt-entmax1.5-256x256-T65536-h4-dec1", 65536, 64, 256, 4),
+    decode("layer-alt-entmax1.5-256x256-T65536-h4-g4-dec1", 65536, 64, 256, 4),
+    decode("layer-alt-entmax1.5-256x256-T65536-h64-g4-dec1", 65536, 64, 4096, 64),
     *(incremental(c, 64, (0, 4096, 16384, 65536, 262144, 1048576)) for c in (1024, 4096, 16384)),
     *(incremental(c, 64, (0, 4096, 16384, 65536, 262144), hidden=2048, heads=16) for c in (1024, 4096)),
 )}
