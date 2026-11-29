@@ -133,8 +133,8 @@ the lock and packages its bundle ships (`candidate_env`, `reference_env`), their
 attention reference in one interleaved session per group of central cells and arm set, each with its null gate, a
 memory pass a group, and the diffs of the surfaces both commits export; every result stored. Each session is also a
 device session, `<target>.store`, measured as an action on a platform its needs (`sm_90a`, `gpu_exclusive`) route it
-to and stored by its run. See
-[`fsla_bench/measure/README.md`](fsla_bench/measure/README.md). A command naming the candidate builds its bundle first;
+to and stored by its run; a diff over a side on the device is a device action too (`needs`), its verdict a build output
+on the platform its needs route it to. See [`fsla_bench/measure/README.md`](fsla_bench/measure/README.md). A command naming the candidate builds its bundle first;
 the reference's is built on its first miss; the gate reads the bundles the checkout's pointers name:
 
 ```bash
@@ -161,12 +161,18 @@ the store target's run writes it.
 
 ## Tests and the gate
 
-Tests run per area. The GPU-heavy suites are never run unscoped:
+Tests run per area, as test tiers on the candidate fsla bundle's tree (a tier is a target: its `needs` route it, as a
+cell's chunk is routed):
 
 ```bash
-bazel run //:pytest --repo_env=FSLA_CANDIDATE=<fsla checkout> -- tests/models
-bazel run //:pytest --repo_env=FSLA_CANDIDATE=<fsla checkout> -- tests/mqar
+bazel test //:tests_models --repo_env=FSLA_CANDIDATE=<fsla checkout>   # the model wrappers, with no device visible
+bazel test //:tests_mqar   --repo_env=FSLA_CANDIDATE=<fsla checkout>   # the MQAR grid, chain and analysis, no device visible
+bazel test //:tests_kernel --repo_env=FSLA_CANDIDATE=<fsla checkout>   # training on the CUDA op: a device tier, needs sm_90a
 ```
+
+`//:tests_kernel` declares the architecture fsla's kernels are built for, so it runs on the first platform that has it
+(a rented card, held by its platform) and a machine that serves none refuses it by name; `--test_filter` selects tests
+within a tier.
 
 The gate is `bazel test //:gate`: ruff with fsla's rule set and its E30x spacing family over `fsla_bench` and `tests`,
 the records' readers on a temporary store and the manifests' chunk plan (`tests.results.test_records`), every manifest
@@ -174,7 +180,7 @@ held to its spec (`//:mqar_cells_test`), the declaration check, and the doc
 references (`//:docrefs`,
 fsla-devtools' `fsla_devtools.docrefs`: every citation these docs make of the tree pinned in `references.lock.json` and
 read against its target), on the bench environment, and the hermetic check (`//:hermetic`, fsla-devtools'
-`hermetic_test`: no machine path or machine tool in any action of the gate's checks, the runs, the bench's bundle or the
+`hermetic_test`: no machine path or machine tool in any action of the gate's checks, the runs, the CPU test tiers, the bench's bundle or the
 gate's sessions, beyond fsla-devtools' allowlist, and every action in the hermetic sandbox `.bazelrc` turns on), and the
 Starlark layout lint (`//:starlark_layout`). The commit hook (`.githooks/pre-commit` -> `bazel/bazel --commit-gate`, fsla-devtools' commit gate) runs
 it on the commit as git will write it.

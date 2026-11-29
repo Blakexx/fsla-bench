@@ -60,7 +60,9 @@ For each diff surface both bundles export (`side_oracle`, `side_producer`, ...) 
 (`RULES` in `measure/sessions.bzl`: the oracle bit-identical, the producer support-equal; the carry kernel's has none
 until a commit states its reassociation), one verdict across the two commits (`diff_<surface>`), its gate
 (`diff_<surface>_test`) and its store (`store_diff_<surface>`). They are manual -- a verdict produces both commits'
-sides, the fp64 oracle's included -- and `//measure:diffs` runs every gate.
+sides, the fp64 oracle's included -- and `//measure:diffs` runs every gate. A verdict over a side on the device declares
+its `needs` (`DEVICE_SIDE_NEEDS`: `sm_90a`) and is a device action, built where a platform serves them and refused by name
+where none does; the oracle's and the producer's sides are on the host.
 
 ## Records
 

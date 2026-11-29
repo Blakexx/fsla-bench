@@ -4,7 +4,7 @@
   chunk hands on (the model, AdamW's and the schedule's state, every RNG's) is the whole of the run.
 - A cell that raises is refused: its metrics say why, a later chunk passes the refusal on, and its row is `ok: false`.
 - A fault (the device lost) is no refusal: it is raised, so the chunk exits non-zero and nothing is cached.
-`bazel run //:pytest -- tests/mqar/test_chunk.py --repo_env=FSLA_CANDIDATE=PATH`"""
+`bazel test //:tests_mqar --repo_env=FSLA_CANDIDATE=PATH --test_filter=test_chunk`"""
 from __future__ import annotations
 
 import copy

@@ -1,8 +1,8 @@
 """fsla-bench's rules: fsla-devtools' generic and measurement rules, each handed this workspace's environment
 (`bench_env`) and tracked tree, the doc references (`docrefs_test`), and the runs on its two environments
 (`bench_python`, `research_python`, whose rule is `private/python_run.bzl`'s), and the MQAR cells' chunks and rows
-(`private/mqar.bzl`), each on the bench environment over the bench's package and the candidate fsla bundle. This file
-defines no rule (fsla-devtools' layout lint)."""
+(`private/mqar.bzl`), each on the bench environment over the bench's package and the candidate fsla bundle, and the test
+tiers (`pytest_tier`). This file defines no rule (fsla-devtools' layout lint)."""
 
 load("@bench_env//:flags.bzl", "VENV")
 load("@bench_tree//:tree.bzl", "TRACKED")
@@ -15,6 +15,7 @@ load(
     _docrefs_test = "docrefs_test",
     _interleaved_timing = "interleaved_timing",
     _measure_memory = "measure_memory",
+    _pytest_tier = "pytest_tier",
     _results_store = "results_store",
     _timing_bundle = "timing_bundle",
     _timing_entry = "timing_entry",
@@ -74,6 +75,12 @@ def results_store(name, **kwargs):
     """A build output's record, on the bench environment, stored at this target's label."""
     _results_store(name = name, workspace = native.module_name(), venv = VENV, python = Label("@bench_env//:python"),
                    **kwargs)
+
+def pytest_tier(name, **kwargs):
+    """A tier of the bench's tests (fsla-devtools' `pytest_tier`) on the bench environment, over the tree, the candidate
+    fsla bundle's tree after its own on the import path; `needs` makes it a device tier, routed by them."""
+    _pytest_tier(name = name, venv = VENV, data = [Label("//:tree")], pythonpath = {Label("@candidate//:tree"): "tree/_main"},
+                 **kwargs)
 
 def bench_python(**kwargs):
     """A run on the bench environment (the fork's stack)."""

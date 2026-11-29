@@ -12,7 +12,8 @@ gate found; one MEMORY pass a group (`memory_<group>`). An FSLA arm is a label: 
 fails this package's analysis (audit D4); a reference contributes the entries it exports, since a commit may predate an
 arm. For each diff surface both bundles export and this bench holds a rule for (`RULES`), one verdict across the two
 commits (`diff_<surface>`), its gate and its store; they are manual, run on purpose (`bazel test //measure:diffs`),
-since a verdict produces both commits' sides. Which bundle is the reference for a ratio is chosen when the records are
+since a verdict produces both commits' sides. A verdict over a side on the device is a DEVICE ACTION (`DEVICE_SIDE_NEEDS`),
+built on the platform those needs route it to. Which bundle is the reference for a ratio is chosen when the records are
 read (`python -m fsla_devtools.results verdict --reference @reference`).
 """
 
@@ -26,6 +27,10 @@ load("//bazel:defs.bzl", "device_session", "diff_test", "diff_verdict", "interle
 #: session, its null gate and a memory pass the timing architecture and the device to themselves. Every session claims
 #: `unlocked`, so none needs a clock lock, and none reads the counters
 TIMING_NEEDS = ["sm_90a", "gpu_exclusive"]
+
+#: WHAT A VERDICT OVER A SIDE ON THE DEVICE NEEDS of its platform (fsla-devtools' `diff_verdict(needs)`: a device action,
+#: routed as a device test is): the architecture fsla builds its kernels for, the hopper's alone
+DEVICE_SIDE_NEEDS = ["sm_90a"]
 
 #: the fsla bundles a session holds, by their repositories
 BUNDLES = {"@candidate": CANDIDATE, "@reference": REFERENCE}
@@ -137,9 +142,9 @@ def diffs():
         strategy, params = RULES[surface]
         diff_verdict(
             name = "diff_" + surface,
-            devices = "@host_gpu//:identity.txt" if side["device"] else None,
             left = "@candidate//:" + name,
             minimum = len(side["cells"]),
+            needs = DEVICE_SIDE_NEEDS if side["device"] else [],
             params = params,
             right = "@reference//:" + name,
             strategy = strategy,

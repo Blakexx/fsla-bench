@@ -105,21 +105,6 @@ def _watchdog(seconds: int | None) -> None:
     timer.start()
 
 
-def _model(language_model, cfg, device):
-    """The cell's model, built on `device`: zoology's token embeddings default to `device="cuda"` (LMBackbone passes
-    none), so a cell on a platform with no device builds them on the CPU, and nothing else of the model moves."""
-    import zoology.model as zm
-
-    if device == "cuda":
-        return language_model(cfg.model)
-    held = zm.TokenEmbeddings
-    zm.TokenEmbeddings = lambda *args, **kwargs: held(*args, **{"device": device, **kwargs})
-    try:
-        return language_model(cfg.model)
-    finally:
-        zm.TokenEmbeddings = held
-
-
 def _trainer(cfg, model, train_dl, test_dl, device):
     from chromatic_recall.launch import RecallTrainer
 
@@ -173,7 +158,7 @@ def _train(cfg, *, chunk, first, last, out, data, state_in, metrics, device, nn,
 
     cfg.data.cache_dir = str(data)
     set_determinism(cfg.seed)
-    model = _model(LanguageModel, cfg, device)
+    model = LanguageModel(cfg.model).to(device)
     if chunk == 1:
         metrics["model_stats"] = model_stats(model, cfg)
         try:
@@ -182,7 +167,6 @@ def _train(cfg, *, chunk, first, last, out, data, state_in, metrics, device, nn,
             metrics["flops"] = {"forward_flops": None, "error": f"{type(ex).__name__}: {str(ex)[:200]}"}
     train_dl, test_dl = prepare_data(cfg.data)
     trainer = _trainer(cfg, model, train_dl, test_dl, device)
-    model.to(device)
     trainer.loss_fn = nn.CrossEntropyLoss()
     trainer.optimizer = optim.AdamW(model.parameters(), lr=trainer.learning_rate, weight_decay=trainer.weight_decay)
     trainer.scheduler = optim.lr_scheduler.CosineAnnealingLR(trainer.optimizer, T_max=trainer.max_epochs, eta_min=0.0)

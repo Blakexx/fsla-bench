@@ -48,14 +48,15 @@ def test_every_wiring_constructs(wiring):
     assert mixer.layer.topology.N == _N and mixer.layer.d_v == MQAR_GEOM["d_v"]
 
 
+@pytest.mark.kernel
 @pytest.mark.parametrize("wiring", ["fsla-arm1-densread-sparsewrite", "fsla-arm3-levelsplit",
                                     "fsla-d1-dense"])
 def test_canonical_wirings_train_on_the_kernel(wiring):
-    """Forward and backward on the CUDA op at the grid's own geometry."""
+    """Forward and backward on the CUDA op at the grid's own geometry: the `kernel` tier (`//:tests_kernel`, a device
+    tier on the architecture fsla's kernels are built for), which a CPU tier leaves out."""
     import torch
 
-    if not torch.cuda.is_available():
-        pytest.skip("no CUDA device")
+    assert torch.cuda.is_available(), "the kernel tier runs on a device"
     mixer = _mixer(wiring).cuda().train()
     d_model = mixer.layer.hidden_size
     x = torch.randn(2, 64, d_model, device="cuda", requires_grad=True)

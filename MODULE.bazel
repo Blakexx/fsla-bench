@@ -10,7 +10,7 @@ bazel_dep(name = "bazel_skylib", version = "1.9.2")
 bazel_dep(name = "fsla_devtools", version = "0.1.0")
 git_override(
     module_name = "fsla_devtools",
-    commit = "d8c54ede124227b4e50d442e59603d879d9db812",
+    commit = "d01bfb8c41d9ade6bc68802611bea75ff1fa6bf6",
     remote = "https://github.com/Blakexx/fsla-devtools.git",
 )
 
@@ -157,9 +157,9 @@ http_archive(
 http_archive(
     name = "zoology",
     build_file_content = 'filegroup(name = "package", srcs = glob(["zoology/**"]), visibility = ["//visibility:public"])\n',
-    sha256 = "c46a980712b5f128d7650d991cca3bc672ba165cc6b649532cb055fe0342d1c5",
-    strip_prefix = "fsla-zoology-228193e4a0e23304ec066004808ee4d383a6e65e",
-    urls = ["https://github.com/Blakexx/fsla-zoology/archive/228193e4a0e23304ec066004808ee4d383a6e65e.tar.gz"],
+    sha256 = "ea48e24c71e62c7f9b83d10eb7370f8004ba879d8d5b62ffdeed66247a5a21fd",
+    strip_prefix = "fsla-zoology-832e5ac4dd88dad3f83eb41164f454a3f264ac64",
+    urls = ["https://github.com/Blakexx/fsla-zoology/archive/832e5ac4dd88dad3f83eb41164f454a3f264ac64.tar.gz"],
 )
 
 http_archive(
