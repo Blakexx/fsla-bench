@@ -217,14 +217,14 @@
     "@@fsla_devtools+//bazel:extensions.bzl%environment": {
       "general": {
         "bzlTransitiveDigest": "m/gqzutsRdHUgWmZ7gCcmSPd/xBswG+WLuggQYnNlQY=",
-        "usagesDigest": "xgX/LT/TVTouERN29HPr9PZ2cBoi24rUoXke2HDLTqs=",
+        "usagesDigest": "STxm0Shk0eoCE+tko+P8MCGxxH4IrsYW+mFS6pEwpkc=",
         "recordedInputs": [
-          "REPO_MAPPING:,bench_pypi rules_python++pip+bench_pypi",
           "REPO_MAPPING:,candidate fsla_devtools++environment+candidate",
           "REPO_MAPPING:,candidate_pypi rules_python++pip+candidate_pypi",
           "REPO_MAPPING:,chromatic_recall +http_archive+chromatic_recall",
           "REPO_MAPPING:,fla +http_archive+fla",
           "REPO_MAPPING:,fleet +http_archive+fleet",
+          "REPO_MAPPING:,fsla_pypi rules_python++pip+fsla_pypi",
           "REPO_MAPPING:,python_3_11_host rules_python++python+python_3_11_host",
           "REPO_MAPPING:,python_3_11_x86_64-unknown-linux-gnu rules_python++python+python_3_11_x86_64-unknown-linux-gnu",
           "REPO_MAPPING:,reference fsla_devtools++environment+reference",
@@ -237,7 +237,7 @@
             "repoRuleId": "@@fsla_devtools+//bazel/private/repo:python_env.bzl%python_repo",
             "attributes": {
               "lock": "@@//:requirements.lock",
-              "requirements": "@@rules_python++pip+bench_pypi//:requirements.bzl",
+              "requirements": "@@rules_python++pip+fsla_pypi//:requirements.bzl",
               "own_hub": false,
               "interpreter": "@@rules_python++python+python_3_11_x86_64-unknown-linux-gnu//:python",
               "devtools": true,
@@ -255,7 +255,7 @@
             "attributes": {
               "lock": "@@//:research.lock",
               "requirements": "@@rules_python++pip+research_pypi//:requirements.bzl",
-              "own_hub": false,
+              "own_hub": true,
               "interpreter": "@@rules_python++python+python_3_11_x86_64-unknown-linux-gnu//:python",
               "devtools": true,
               "packages": [
@@ -271,7 +271,7 @@
             "attributes": {
               "lock": "@@fsla_devtools++environment+candidate//:requirements.lock",
               "requirements": "@@rules_python++pip+candidate_pypi//:requirements.bzl",
-              "own_hub": false,
+              "own_hub": true,
               "interpreter": "@@rules_python++python+python_3_11_x86_64-unknown-linux-gnu//:python",
               "devtools": false,
               "packages": [
@@ -285,7 +285,7 @@
             "attributes": {
               "lock": "@@fsla_devtools++environment+reference//:requirements.lock",
               "requirements": "@@rules_python++pip+reference_pypi//:requirements.bzl",
-              "own_hub": false,
+              "own_hub": true,
               "interpreter": "@@rules_python++python+python_3_11_x86_64-unknown-linux-gnu//:python",
               "devtools": false,
               "packages": [

@@ -38,7 +38,7 @@ environment.python(
         "@chromatic_recall//:package",
         "@fleet//:package",
     ],
-    requirements = "@bench_pypi//:requirements.bzl",
+    requirements = "@fsla_pypi//:requirements.bzl",
 )
 environment.python(
     name = "research_env",
@@ -50,6 +50,7 @@ environment.python(
         "@fleet//:package",
     ],
     requirements = "@research_pypi//:requirements.bzl",
+    own_hub = True,
 )
 environment.python(
     name = "candidate_env",
@@ -58,6 +59,7 @@ environment.python(
     lock = "@candidate//:requirements.lock",
     packages = ["@candidate//:packages"],
     requirements = "@candidate_pypi//:requirements.bzl",
+    own_hub = True,
 )
 environment.python(
     name = "reference_env",
@@ -66,6 +68,7 @@ environment.python(
     lock = "@reference//:requirements.lock",
     packages = ["@reference//:packages"],
     requirements = "@reference_pypi//:requirements.bzl",
+    own_hub = True,
 )
 environment.tree(name = "bench_tree")
 environment.docrefs(name = "docrefs")
@@ -102,11 +105,14 @@ use_repo(environment, "bench_env", "bench_tree", "candidate", "candidate_env", "
 #: parallel search reads a new server's facts back other than the lock's); namespace packages as their wheels ship them,
 #: every wheel's files merged by its environment (fsla-devtools' `py_environment`). The bundles' hubs read the locks
 #: their bundles ship: a bundle whose lock moved is a lock update here (`bazel mod deps --lockfile_mode=update`).
+#: The bench's own lock's hub has the FSLA workspaces' shared name, `fsla_pypi` (fsla-devtools' `SHARED_HUB`, which its
+#: `python` tag holds `bench_env` to), so a wheel fsla's lock also holds -- torch and its CUDA stack -- is one
+#: extracted repository on the machine; the other locks' hubs keep their own names (`own_hub = True`).
 pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
 pip.parse(
     enable_implicit_namespace_pkgs = True,
     extra_pip_args = ["--extra-index-url", "https://download.pytorch.org/whl/cu130"],
-    hub_name = "bench_pypi",
+    hub_name = "fsla_pypi",
     parallel_download = False,
     python_version = "3.11",
     requirements_lock = "//:requirements.lock",
@@ -136,7 +142,7 @@ pip.parse(
     python_version = "3.11",
     requirements_lock = "@reference//:requirements.lock",
 )
-use_repo(pip, "bench_pypi", "candidate_pypi", "reference_pypi", "research_pypi")
+use_repo(pip, "candidate_pypi", "fsla_pypi", "reference_pypi", "research_pypi")
 
 #: THE PINNED PACKAGES no index serves, each at its public commit's archive by digest: its package directory, linked into
 #: the environments file by file -- the fla fork, the zoology fork (its `fsla-pins` merge commit), chromatic-recall, fleet
