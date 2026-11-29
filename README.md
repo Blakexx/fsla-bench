@@ -127,7 +127,9 @@ bazel run //:mqar_smoke --repo_env=FSLA_CANDIDATE=<fsla checkout>
 
 The measurement suite is Bazel targets (`measure/`, over fsla-devtools' measurement rules): two fsla BUNDLES -- the
 `candidate`, the fsla checkout a run names, and the `reference`, a commit `MODULE.bazel` pins -- each built in its own
-workspace by its own pins through the front door, kept by content in the machine's bundle cache and read here through
+workspace by its own pins through the front door, on this machine's config as it is: so the reference is a commit
+whose own pinned fsla-devtools reads the router's config (fsla-devtools at 6890a4e or later, the router's owner key; an older commit is built by
+hand through its own front door with a dev config of its era, never as the reference: fsla-devtools' README.md#the-router), kept by content in the machine's bundle cache and read here through
 this checkout's pointer (fsla-devtools' `bundle` tag, its README's #bundles), each on an environment composed here from
 the lock and packages its bundle ships (`candidate_env`, `reference_env`), their timing entries beside fsla-bench's
 attention reference in one interleaved session per group of central cells and arm set, each with its null gate, a
@@ -181,7 +183,7 @@ references (`//:docrefs`,
 fsla-devtools' `fsla_devtools.docrefs`: every citation these docs make of the tree pinned in `references.lock.json` and
 read against its target), on the bench environment, and the hermetic check (`//:hermetic`, fsla-devtools'
 `hermetic_test`: no machine path or machine tool in any action of the gate's checks, the runs, the CPU test tiers, the bench's bundle or the
-gate's sessions, beyond fsla-devtools' allowlist, and every action in the hermetic sandbox `.bazelrc` turns on), and the
+gate's sessions, beyond fsla-devtools' allowlist, and every action on the router's workers, as `.bazelrc` says), and the
 Starlark layout lint (`//:starlark_layout`). The commit hook (`.githooks/pre-commit` -> `bazel/bazel --commit-gate`, fsla-devtools' commit gate) runs
 it on the commit as git will write it.
 

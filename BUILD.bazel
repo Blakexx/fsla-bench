@@ -138,7 +138,7 @@ hermetic_test(
         "//measure:gate",
         "//mqar:chain_smoke.rows",
     ],
-    #: and the hermetic sandbox `.bazelrc` turns on: its flags, its mounts, every opt-out
+    #: and the `.bazelrc` that sends every action to the router's workers: its flags, every opt-out
     sandbox = True,
     venv = VENV,
 )
