@@ -38,19 +38,19 @@ tests/<area>/           one directory per area above
 
 ## The FSLA arms (`fsla_bench/models/fsla.py`)
 
-A **wiring** is one of fsla's own level spellings per routing level, outermost first (`fsla.dense_routing`,
-`fsla.split_routing`, `fsla.tied_routing`). A **cell** is a wiring at a state count N per head:
-every level's width (the uniform factorization b**D = N unless widths are given), its levels as fsla builds them, a
-decay source as fsla's JSON (`None`, or `{"type": "LearnedDecay", ...}`) and the route projection's `bias`. The
-canonical MQAR slate is `fsla-arm1-densread-sparsewrite`, `fsla-arm3-levelsplit` and the one-level
-control `fsla-d1-dense`.
+A **wiring** is one routing level per entry, outermost first, each a write activation and a read entry of fsla's own
+objects (`fsla.softmax()`, `fsla.entmax(alpha)`, or `fsla.tied()` where the read is the write side's routing on that
+level). A **cell** is a wiring at a state count N per head: every level's width (the uniform factorization b**D = N
+unless widths are given) and the route projection's `bias`, declared as one `fsla.Routing` with one read head, the
+routing fsla's v1 layer takes (`fsla.FSLA(routing, hidden_size=, num_heads=, d_v=, layer_idx=)`). The canonical MQAR
+slate is `fsla-arm1-densread-sparsewrite`, `fsla-arm3-levelsplit` and the one-level control `fsla-d1-dense`; the
+variants are `fsla-arm3-levelsplit-a2w`, `fsla-d1-dense-tied` and `fsla-hybrid-tiedtop`.
 
-Every bench builds a cell one way: `mixer_config` for zoology, or `layer` for a bare fla layer, both passing fsla's
-objects as their JSON (`fla.layers.fsla.encode`). It reads a built cell's state back off the layer (`state_floats`),
-never from a formula. Whatever
-fsla refuses, every build refuses with fsla's own error. Today that is prefill while its kernel is rebuilt and
-training before its native backward, so every FSLA arm of every bench fails until fsla builds those passes. The
-baseline arms run.
+Every bench builds a cell one way: `mixer_config` for zoology, or `layer` for a bare fla layer, both passing the
+routing as its JSON (`fla.layers.fsla.encode`). It reads a built cell's state back off the layer (`state_floats`),
+never from a formula. Whatever fsla refuses, every build refuses with fsla's own error. Today that is every prefill
+(its carry is not built) and every gradient (its backward is not built), so every FSLA arm of every bench fails at its
+first forward until fsla builds those passes; the cells expand, and the baseline arms run.
 
 ## <a id="the-grids"></a>The grids
 

@@ -62,27 +62,24 @@ def test_canonical_wirings_train_on_the_kernel(wiring):
     out = mixer(x)
     out.float().pow(2).mean().backward()
     assert out.shape == (2, 64, d_model) and bool(torch.isfinite(out).all())
-    assert x.grad is not None and float(mixer.layer.routes.route_W.grad.abs().sum()) > 0
+    assert x.grad is not None and float(mixer.layer.layer.route_W.grad.abs().sum()) > 0
 
 
 @pytest.mark.parametrize("wiring", ["fsla-arm1-densread-sparsewrite", "fsla-arm3-levelsplit",
                                     "fsla-d1-dense"])
 def test_routing_resolves_to_the_intended_structure(wiring):
-    """Every level of a canonical wiring is IndependentRouting (each duty its own exact activation)."""
+    """No level of a canonical wiring is tied: each side of each level is its own exact activation."""
     import fsla
 
-    for index, level in enumerate(_mixer(wiring).layer.routes.levels):
-        assert isinstance(level, fsla.IndependentRouting), (
-            f"{wiring}: level {index} is {type(level).__name__}, expected IndependentRouting")
+    for index, entry in enumerate(_mixer(wiring).layer.topology.read[0]):
+        assert type(entry) is not type(fsla.tied()), f"{wiring}: level {index}'s read is tied"
 
 
 def test_d1_dense_control_is_a_single_dense_level():
     import fsla
 
-    layer = _mixer("fsla-d1-dense").layer
-    assert len(layer.routes.levels) == 1 and layer.topology.N == _N
-    level = layer.routes.levels[0]
-    assert isinstance(level.read, fsla.SoftmaxActivation) and isinstance(level.write, fsla.SoftmaxActivation)
+    topology = _mixer("fsla-d1-dense").layer.topology
+    assert topology.widths == (_N,) and topology.write == (fsla.softmax(),) and topology.read == ((fsla.softmax(),),)
 
 
 def test_a2w_variant_differs_from_arm3_in_alpha_alone():
@@ -90,10 +87,12 @@ def test_a2w_variant_differs_from_arm3_in_alpha_alone():
 
     from fsla_bench.models import fsla as cells
 
-    base, a2w = cells.cell("fsla-arm3-levelsplit", 64).levels, cells.cell("fsla-arm3-levelsplit-a2w", 64).levels
-    assert a2w[0] == fsla.IndependentRouting(width=8, read=fsla.softmax(), write=fsla.entmax(2.0))  # sparsemax write
-    assert a2w[1] == base[1]                                                                        # entmax-1.5 read
-    assert base[0] == fsla.IndependentRouting(width=8, read=fsla.softmax(), write=fsla.entmax(1.5))
+    base = cells.cell("fsla-arm3-levelsplit", 64).routing.topology
+    a2w = cells.cell("fsla-arm3-levelsplit-a2w", 64).routing.topology
+    assert a2w.write == (fsla.entmax(2.0), fsla.softmax())        # sparsemax write
+    assert base.write == (fsla.entmax(1.5), fsla.softmax())
+    assert a2w.read == base.read == ((fsla.softmax(), fsla.entmax(1.5)),)  # entmax-1.5 read
+    assert a2w.widths == base.widths == (8, 8)
 
 
 def test_a_wiring_without_a_uniform_spelling_is_refused_by_name():

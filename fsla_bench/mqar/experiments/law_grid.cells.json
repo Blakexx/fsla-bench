@@ -11903,6 +11903,4230 @@
    "epochs": 40,
    "tier": "contenders",
    "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L128_st4096_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L128_st4096_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L128_st4096_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L128_st4096_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L128_st4096_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L128_st4096_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L128_st4096_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L128_st4096_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L128_st4096_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L128_st4096_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L128_st4096_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L128_st4096_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L256_st4096_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc16_L256_st4096_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc16_L256_st4096_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc16_L256_st4096_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc16_L256_st4096_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc16_L256_st4096_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc16_L256_st4096_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc16_L256_st4096_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc16_L256_st4096_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc16_L256_st4096_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc16_L256_st4096_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc16_L256_st4096_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc16_L32_st4096_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L32_st4096_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L32_st4096_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L32_st4096_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L32_st4096_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L32_st4096_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L32_st4096_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L32_st4096_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L32_st4096_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L32_st4096_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L32_st4096_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L32_st4096_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L64_st4096_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L64_st4096_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L64_st4096_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L64_st4096_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L64_st4096_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L64_st4096_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L64_st4096_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L64_st4096_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L64_st4096_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L64_st4096_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L64_st4096_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc16_L64_st4096_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L128_st65536_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L128_st65536_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L128_st65536_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L128_st65536_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L128_st65536_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L128_st65536_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L128_st65536_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L128_st65536_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L128_st65536_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L128_st65536_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L128_st65536_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L128_st65536_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L256_st65536_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc256_L256_st65536_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc256_L256_st65536_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc256_L256_st65536_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc256_L256_st65536_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc256_L256_st65536_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc256_L256_st65536_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc256_L256_st65536_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc256_L256_st65536_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc256_L256_st65536_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc256_L256_st65536_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc256_L256_st65536_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc256_L32_st65536_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L32_st65536_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L32_st65536_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L32_st65536_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L32_st65536_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L32_st65536_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L32_st65536_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L32_st65536_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L32_st65536_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L32_st65536_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L32_st65536_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L32_st65536_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L64_st65536_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L64_st65536_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L64_st65536_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L64_st65536_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L64_st65536_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L64_st65536_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L64_st65536_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L64_st65536_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L64_st65536_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L64_st65536_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L64_st65536_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc256_L64_st65536_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L128_st16384_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L128_st16384_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L128_st16384_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L128_st16384_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L128_st16384_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L128_st16384_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L128_st16384_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L128_st16384_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L128_st16384_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L128_st16384_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L128_st16384_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L128_st16384_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L256_st16384_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc64_L256_st16384_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc64_L256_st16384_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc64_L256_st16384_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc64_L256_st16384_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc64_L256_st16384_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc64_L256_st16384_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc64_L256_st16384_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc64_L256_st16384_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc64_L256_st16384_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc64_L256_st16384_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc64_L256_st16384_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm1-nc64_L32_st16384_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L32_st16384_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L32_st16384_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L32_st16384_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L32_st16384_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L32_st16384_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L32_st16384_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L32_st16384_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L32_st16384_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L32_st16384_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L32_st16384_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L32_st16384_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L64_st16384_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L64_st16384_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L64_st16384_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L64_st16384_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L64_st16384_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L64_st16384_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L64_st16384_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L64_st16384_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L64_st16384_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L64_st16384_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L64_st16384_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm1-nc64_L64_st16384_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L128_st4096_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L128_st4096_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L128_st4096_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L128_st4096_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L128_st4096_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L128_st4096_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L128_st4096_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L128_st4096_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L128_st4096_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L128_st4096_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L128_st4096_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L128_st4096_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L256_st4096_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc16_L256_st4096_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc16_L256_st4096_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc16_L256_st4096_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc16_L256_st4096_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc16_L256_st4096_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc16_L256_st4096_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc16_L256_st4096_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc16_L256_st4096_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc16_L256_st4096_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc16_L256_st4096_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc16_L256_st4096_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc16_L32_st4096_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L32_st4096_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L32_st4096_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L32_st4096_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L32_st4096_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L32_st4096_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L32_st4096_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L32_st4096_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L32_st4096_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L32_st4096_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L32_st4096_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L32_st4096_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L64_st4096_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L64_st4096_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L64_st4096_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L64_st4096_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L64_st4096_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L64_st4096_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L64_st4096_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L64_st4096_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L64_st4096_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L64_st4096_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L64_st4096_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc16_L64_st4096_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L128_st65536_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L128_st65536_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L128_st65536_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L128_st65536_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L128_st65536_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L128_st65536_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L128_st65536_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L128_st65536_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L128_st65536_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L128_st65536_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L128_st65536_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L128_st65536_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L256_st65536_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc256_L256_st65536_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc256_L256_st65536_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc256_L256_st65536_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc256_L256_st65536_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc256_L256_st65536_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc256_L256_st65536_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc256_L256_st65536_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc256_L256_st65536_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc256_L256_st65536_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc256_L256_st65536_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc256_L256_st65536_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc256_L32_st65536_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L32_st65536_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L32_st65536_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L32_st65536_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L32_st65536_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L32_st65536_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L32_st65536_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L32_st65536_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L32_st65536_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L32_st65536_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L32_st65536_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L32_st65536_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L64_st65536_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L64_st65536_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L64_st65536_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L64_st65536_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L64_st65536_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L64_st65536_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L64_st65536_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L64_st65536_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L64_st65536_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L64_st65536_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L64_st65536_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc256_L64_st65536_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L128_st16384_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L128_st16384_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L128_st16384_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L128_st16384_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L128_st16384_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L128_st16384_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L128_st16384_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L128_st16384_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L128_st16384_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L128_st16384_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L128_st16384_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L128_st16384_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L256_st16384_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc64_L256_st16384_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc64_L256_st16384_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc64_L256_st16384_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc64_L256_st16384_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc64_L256_st16384_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc64_L256_st16384_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc64_L256_st16384_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc64_L256_st16384_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc64_L256_st16384_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc64_L256_st16384_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc64_L256_st16384_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-arm3-nc64_L32_st16384_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L32_st16384_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L32_st16384_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L32_st16384_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L32_st16384_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L32_st16384_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L32_st16384_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L32_st16384_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L32_st16384_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L32_st16384_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L32_st16384_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L32_st16384_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L64_st16384_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L64_st16384_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L64_st16384_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L64_st16384_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L64_st16384_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L64_st16384_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L64_st16384_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L64_st16384_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L64_st16384_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L64_st16384_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L64_st16384_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-arm3-nc64_L64_st16384_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L128_st32768_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L128_st32768_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L128_st32768_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L128_st32768_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L128_st32768_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L128_st32768_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L128_st32768_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L128_st32768_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L128_st32768_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L128_st32768_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L128_st32768_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L128_st32768_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L256_st32768_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc128_L256_st32768_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc128_L256_st32768_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc128_L256_st32768_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc128_L256_st32768_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc128_L256_st32768_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc128_L256_st32768_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc128_L256_st32768_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc128_L256_st32768_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc128_L256_st32768_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc128_L256_st32768_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc128_L256_st32768_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc128_L32_st32768_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L32_st32768_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L32_st32768_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L32_st32768_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L32_st32768_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L32_st32768_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L32_st32768_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L32_st32768_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L32_st32768_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L32_st32768_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L32_st32768_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L32_st32768_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L64_st32768_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L64_st32768_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L64_st32768_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L64_st32768_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L64_st32768_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L64_st32768_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L64_st32768_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L64_st32768_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L64_st32768_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L64_st32768_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L64_st32768_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc128_L64_st32768_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L128_st4096_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L128_st4096_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L128_st4096_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L128_st4096_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L128_st4096_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L128_st4096_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L128_st4096_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L128_st4096_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L128_st4096_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L128_st4096_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L128_st4096_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L128_st4096_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L256_st4096_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc16_L256_st4096_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc16_L256_st4096_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc16_L256_st4096_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc16_L256_st4096_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc16_L256_st4096_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc16_L256_st4096_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc16_L256_st4096_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc16_L256_st4096_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc16_L256_st4096_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc16_L256_st4096_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc16_L256_st4096_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc16_L32_st4096_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L32_st4096_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L32_st4096_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L32_st4096_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L32_st4096_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L32_st4096_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L32_st4096_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L32_st4096_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L32_st4096_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L32_st4096_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L32_st4096_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L32_st4096_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L64_st4096_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L64_st4096_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L64_st4096_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L64_st4096_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L64_st4096_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L64_st4096_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L64_st4096_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L64_st4096_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L64_st4096_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L64_st4096_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L64_st4096_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc16_L64_st4096_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L128_st65536_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L128_st65536_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L128_st65536_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L128_st65536_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L128_st65536_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L128_st65536_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L128_st65536_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L128_st65536_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L128_st65536_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L128_st65536_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L128_st65536_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L128_st65536_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L256_st65536_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc256_L256_st65536_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc256_L256_st65536_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc256_L256_st65536_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc256_L256_st65536_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc256_L256_st65536_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc256_L256_st65536_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc256_L256_st65536_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc256_L256_st65536_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc256_L256_st65536_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc256_L256_st65536_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc256_L256_st65536_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc256_L32_st65536_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L32_st65536_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L32_st65536_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L32_st65536_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L32_st65536_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L32_st65536_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L32_st65536_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L32_st65536_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L32_st65536_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L32_st65536_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L32_st65536_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L32_st65536_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L64_st65536_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L64_st65536_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L64_st65536_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L64_st65536_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L64_st65536_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L64_st65536_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L64_st65536_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L64_st65536_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L64_st65536_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L64_st65536_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L64_st65536_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc256_L64_st65536_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L128_st8192_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L128_st8192_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L128_st8192_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L128_st8192_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L128_st8192_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L128_st8192_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L128_st8192_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L128_st8192_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L128_st8192_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L128_st8192_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L128_st8192_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L128_st8192_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L256_st8192_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc32_L256_st8192_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc32_L256_st8192_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc32_L256_st8192_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc32_L256_st8192_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc32_L256_st8192_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc32_L256_st8192_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc32_L256_st8192_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc32_L256_st8192_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc32_L256_st8192_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc32_L256_st8192_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc32_L256_st8192_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc32_L32_st8192_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L32_st8192_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L32_st8192_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L32_st8192_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L32_st8192_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L32_st8192_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L32_st8192_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L32_st8192_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L32_st8192_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L32_st8192_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L32_st8192_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L32_st8192_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L64_st8192_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L64_st8192_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L64_st8192_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L64_st8192_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L64_st8192_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L64_st8192_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L64_st8192_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L64_st8192_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L64_st8192_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L64_st8192_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L64_st8192_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc32_L64_st8192_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L128_st16384_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L128_st16384_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L128_st16384_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L128_st16384_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L128_st16384_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L128_st16384_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L128_st16384_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L128_st16384_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L128_st16384_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L128_st16384_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L128_st16384_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L128_st16384_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 5.393,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L256_st16384_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc64_L256_st16384_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc64_L256_st16384_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc64_L256_st16384_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc64_L256_st16384_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc64_L256_st16384_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc64_L256_st16384_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc64_L256_st16384_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc64_L256_st16384_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc64_L256_st16384_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc64_L256_st16384_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc64_L256_st16384_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 10.787,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 863
+  },
+  "grid-routed-d1-nc64_L32_st16384_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L32_st16384_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L32_st16384_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L32_st16384_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L32_st16384_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L32_st16384_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L32_st16384_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L32_st16384_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L32_st16384_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L32_st16384_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L32_st16384_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L32_st16384_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 1.348,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L64_st16384_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L64_st16384_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L64_st16384_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L64_st16384_lr1e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L64_st16384_lr1e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L64_st16384_lr1e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L64_st16384_lr3e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L64_st16384_lr3e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L64_st16384_lr3e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L64_st16384_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L64_st16384_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
+  },
+  "grid-routed-d1-nc64_L64_st16384_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 2.697,
+   "epochs": 40,
+   "tier": "fsla",
+   "timeout_s": 600
   }
  },
  "config": "law_grid",
@@ -11914,9 +16138,7 @@
   "epoch_seconds": null,
   "exclusive": false
  },
- "refused": {
-  "fsla": "AttributeError: module 'fsla' has no attribute 'split_routing'"
- },
+ "refused": {},
  "spec": "law_grid",
  "tiers": {
   "attn": [
@@ -13411,6 +17633,535 @@
    "grid-gdn-square-nc256_L256_st65536_lr1e-02_s2",
    "grid-gdn-square-nc256_L256_st65536_lr3e-02_s2"
   ],
-  "fsla": []
+  "fsla": [
+   "grid-routed-arm1-nc16_L32_st4096_lr1e-03_s0",
+   "grid-routed-arm1-nc16_L32_st4096_lr3e-03_s0",
+   "grid-routed-arm1-nc16_L32_st4096_lr1e-02_s0",
+   "grid-routed-arm1-nc16_L32_st4096_lr3e-02_s0",
+   "grid-routed-arm1-nc64_L32_st16384_lr1e-03_s0",
+   "grid-routed-arm1-nc64_L32_st16384_lr3e-03_s0",
+   "grid-routed-arm1-nc64_L32_st16384_lr1e-02_s0",
+   "grid-routed-arm1-nc64_L32_st16384_lr3e-02_s0",
+   "grid-routed-arm1-nc256_L32_st65536_lr1e-03_s0",
+   "grid-routed-arm1-nc256_L32_st65536_lr3e-03_s0",
+   "grid-routed-arm1-nc256_L32_st65536_lr1e-02_s0",
+   "grid-routed-arm1-nc256_L32_st65536_lr3e-02_s0",
+   "grid-routed-arm1-nc16_L64_st4096_lr1e-03_s0",
+   "grid-routed-arm1-nc16_L64_st4096_lr3e-03_s0",
+   "grid-routed-arm1-nc16_L64_st4096_lr1e-02_s0",
+   "grid-routed-arm1-nc16_L64_st4096_lr3e-02_s0",
+   "grid-routed-arm1-nc64_L64_st16384_lr1e-03_s0",
+   "grid-routed-arm1-nc64_L64_st16384_lr3e-03_s0",
+   "grid-routed-arm1-nc64_L64_st16384_lr1e-02_s0",
+   "grid-routed-arm1-nc64_L64_st16384_lr3e-02_s0",
+   "grid-routed-arm1-nc256_L64_st65536_lr1e-03_s0",
+   "grid-routed-arm1-nc256_L64_st65536_lr3e-03_s0",
+   "grid-routed-arm1-nc256_L64_st65536_lr1e-02_s0",
+   "grid-routed-arm1-nc256_L64_st65536_lr3e-02_s0",
+   "grid-routed-arm1-nc16_L128_st4096_lr1e-03_s0",
+   "grid-routed-arm1-nc16_L128_st4096_lr3e-03_s0",
+   "grid-routed-arm1-nc16_L128_st4096_lr1e-02_s0",
+   "grid-routed-arm1-nc16_L128_st4096_lr3e-02_s0",
+   "grid-routed-arm1-nc64_L128_st16384_lr1e-03_s0",
+   "grid-routed-arm1-nc64_L128_st16384_lr3e-03_s0",
+   "grid-routed-arm1-nc64_L128_st16384_lr1e-02_s0",
+   "grid-routed-arm1-nc64_L128_st16384_lr3e-02_s0",
+   "grid-routed-arm1-nc256_L128_st65536_lr1e-03_s0",
+   "grid-routed-arm1-nc256_L128_st65536_lr3e-03_s0",
+   "grid-routed-arm1-nc256_L128_st65536_lr1e-02_s0",
+   "grid-routed-arm1-nc256_L128_st65536_lr3e-02_s0",
+   "grid-routed-arm1-nc16_L256_st4096_lr1e-03_s0",
+   "grid-routed-arm1-nc16_L256_st4096_lr3e-03_s0",
+   "grid-routed-arm1-nc16_L256_st4096_lr1e-02_s0",
+   "grid-routed-arm1-nc16_L256_st4096_lr3e-02_s0",
+   "grid-routed-arm1-nc64_L256_st16384_lr1e-03_s0",
+   "grid-routed-arm1-nc64_L256_st16384_lr3e-03_s0",
+   "grid-routed-arm1-nc64_L256_st16384_lr1e-02_s0",
+   "grid-routed-arm1-nc64_L256_st16384_lr3e-02_s0",
+   "grid-routed-arm1-nc256_L256_st65536_lr1e-03_s0",
+   "grid-routed-arm1-nc256_L256_st65536_lr3e-03_s0",
+   "grid-routed-arm1-nc256_L256_st65536_lr1e-02_s0",
+   "grid-routed-arm1-nc256_L256_st65536_lr3e-02_s0",
+   "grid-routed-arm1-nc16_L32_st4096_lr1e-03_s1",
+   "grid-routed-arm1-nc16_L32_st4096_lr3e-03_s1",
+   "grid-routed-arm1-nc16_L32_st4096_lr1e-02_s1",
+   "grid-routed-arm1-nc16_L32_st4096_lr3e-02_s1",
+   "grid-routed-arm1-nc64_L32_st16384_lr1e-03_s1",
+   "grid-routed-arm1-nc64_L32_st16384_lr3e-03_s1",
+   "grid-routed-arm1-nc64_L32_st16384_lr1e-02_s1",
+   "grid-routed-arm1-nc64_L32_st16384_lr3e-02_s1",
+   "grid-routed-arm1-nc256_L32_st65536_lr1e-03_s1",
+   "grid-routed-arm1-nc256_L32_st65536_lr3e-03_s1",
+   "grid-routed-arm1-nc256_L32_st65536_lr1e-02_s1",
+   "grid-routed-arm1-nc256_L32_st65536_lr3e-02_s1",
+   "grid-routed-arm1-nc16_L64_st4096_lr1e-03_s1",
+   "grid-routed-arm1-nc16_L64_st4096_lr3e-03_s1",
+   "grid-routed-arm1-nc16_L64_st4096_lr1e-02_s1",
+   "grid-routed-arm1-nc16_L64_st4096_lr3e-02_s1",
+   "grid-routed-arm1-nc64_L64_st16384_lr1e-03_s1",
+   "grid-routed-arm1-nc64_L64_st16384_lr3e-03_s1",
+   "grid-routed-arm1-nc64_L64_st16384_lr1e-02_s1",
+   "grid-routed-arm1-nc64_L64_st16384_lr3e-02_s1",
+   "grid-routed-arm1-nc256_L64_st65536_lr1e-03_s1",
+   "grid-routed-arm1-nc256_L64_st65536_lr3e-03_s1",
+   "grid-routed-arm1-nc256_L64_st65536_lr1e-02_s1",
+   "grid-routed-arm1-nc256_L64_st65536_lr3e-02_s1",
+   "grid-routed-arm1-nc16_L128_st4096_lr1e-03_s1",
+   "grid-routed-arm1-nc16_L128_st4096_lr3e-03_s1",
+   "grid-routed-arm1-nc16_L128_st4096_lr1e-02_s1",
+   "grid-routed-arm1-nc16_L128_st4096_lr3e-02_s1",
+   "grid-routed-arm1-nc64_L128_st16384_lr1e-03_s1",
+   "grid-routed-arm1-nc64_L128_st16384_lr3e-03_s1",
+   "grid-routed-arm1-nc64_L128_st16384_lr1e-02_s1",
+   "grid-routed-arm1-nc64_L128_st16384_lr3e-02_s1",
+   "grid-routed-arm1-nc256_L128_st65536_lr1e-03_s1",
+   "grid-routed-arm1-nc256_L128_st65536_lr3e-03_s1",
+   "grid-routed-arm1-nc256_L128_st65536_lr1e-02_s1",
+   "grid-routed-arm1-nc256_L128_st65536_lr3e-02_s1",
+   "grid-routed-arm1-nc16_L256_st4096_lr1e-03_s1",
+   "grid-routed-arm1-nc16_L256_st4096_lr3e-03_s1",
+   "grid-routed-arm1-nc16_L256_st4096_lr1e-02_s1",
+   "grid-routed-arm1-nc16_L256_st4096_lr3e-02_s1",
+   "grid-routed-arm1-nc64_L256_st16384_lr1e-03_s1",
+   "grid-routed-arm1-nc64_L256_st16384_lr3e-03_s1",
+   "grid-routed-arm1-nc64_L256_st16384_lr1e-02_s1",
+   "grid-routed-arm1-nc64_L256_st16384_lr3e-02_s1",
+   "grid-routed-arm1-nc256_L256_st65536_lr1e-03_s1",
+   "grid-routed-arm1-nc256_L256_st65536_lr3e-03_s1",
+   "grid-routed-arm1-nc256_L256_st65536_lr1e-02_s1",
+   "grid-routed-arm1-nc256_L256_st65536_lr3e-02_s1",
+   "grid-routed-arm1-nc16_L32_st4096_lr1e-03_s2",
+   "grid-routed-arm1-nc16_L32_st4096_lr3e-03_s2",
+   "grid-routed-arm1-nc16_L32_st4096_lr1e-02_s2",
+   "grid-routed-arm1-nc16_L32_st4096_lr3e-02_s2",
+   "grid-routed-arm1-nc64_L32_st16384_lr1e-03_s2",
+   "grid-routed-arm1-nc64_L32_st16384_lr3e-03_s2",
+   "grid-routed-arm1-nc64_L32_st16384_lr1e-02_s2",
+   "grid-routed-arm1-nc64_L32_st16384_lr3e-02_s2",
+   "grid-routed-arm1-nc256_L32_st65536_lr1e-03_s2",
+   "grid-routed-arm1-nc256_L32_st65536_lr3e-03_s2",
+   "grid-routed-arm1-nc256_L32_st65536_lr1e-02_s2",
+   "grid-routed-arm1-nc256_L32_st65536_lr3e-02_s2",
+   "grid-routed-arm1-nc16_L64_st4096_lr1e-03_s2",
+   "grid-routed-arm1-nc16_L64_st4096_lr3e-03_s2",
+   "grid-routed-arm1-nc16_L64_st4096_lr1e-02_s2",
+   "grid-routed-arm1-nc16_L64_st4096_lr3e-02_s2",
+   "grid-routed-arm1-nc64_L64_st16384_lr1e-03_s2",
+   "grid-routed-arm1-nc64_L64_st16384_lr3e-03_s2",
+   "grid-routed-arm1-nc64_L64_st16384_lr1e-02_s2",
+   "grid-routed-arm1-nc64_L64_st16384_lr3e-02_s2",
+   "grid-routed-arm1-nc256_L64_st65536_lr1e-03_s2",
+   "grid-routed-arm1-nc256_L64_st65536_lr3e-03_s2",
+   "grid-routed-arm1-nc256_L64_st65536_lr1e-02_s2",
+   "grid-routed-arm1-nc256_L64_st65536_lr3e-02_s2",
+   "grid-routed-arm1-nc16_L128_st4096_lr1e-03_s2",
+   "grid-routed-arm1-nc16_L128_st4096_lr3e-03_s2",
+   "grid-routed-arm1-nc16_L128_st4096_lr1e-02_s2",
+   "grid-routed-arm1-nc16_L128_st4096_lr3e-02_s2",
+   "grid-routed-arm1-nc64_L128_st16384_lr1e-03_s2",
+   "grid-routed-arm1-nc64_L128_st16384_lr3e-03_s2",
+   "grid-routed-arm1-nc64_L128_st16384_lr1e-02_s2",
+   "grid-routed-arm1-nc64_L128_st16384_lr3e-02_s2",
+   "grid-routed-arm1-nc256_L128_st65536_lr1e-03_s2",
+   "grid-routed-arm1-nc256_L128_st65536_lr3e-03_s2",
+   "grid-routed-arm1-nc256_L128_st65536_lr1e-02_s2",
+   "grid-routed-arm1-nc256_L128_st65536_lr3e-02_s2",
+   "grid-routed-arm1-nc16_L256_st4096_lr1e-03_s2",
+   "grid-routed-arm1-nc16_L256_st4096_lr3e-03_s2",
+   "grid-routed-arm1-nc16_L256_st4096_lr1e-02_s2",
+   "grid-routed-arm1-nc16_L256_st4096_lr3e-02_s2",
+   "grid-routed-arm1-nc64_L256_st16384_lr1e-03_s2",
+   "grid-routed-arm1-nc64_L256_st16384_lr3e-03_s2",
+   "grid-routed-arm1-nc64_L256_st16384_lr1e-02_s2",
+   "grid-routed-arm1-nc64_L256_st16384_lr3e-02_s2",
+   "grid-routed-arm1-nc256_L256_st65536_lr1e-03_s2",
+   "grid-routed-arm1-nc256_L256_st65536_lr3e-03_s2",
+   "grid-routed-arm1-nc256_L256_st65536_lr1e-02_s2",
+   "grid-routed-arm1-nc256_L256_st65536_lr3e-02_s2",
+   "grid-routed-arm3-nc16_L32_st4096_lr1e-03_s0",
+   "grid-routed-arm3-nc16_L32_st4096_lr3e-03_s0",
+   "grid-routed-arm3-nc16_L32_st4096_lr1e-02_s0",
+   "grid-routed-arm3-nc16_L32_st4096_lr3e-02_s0",
+   "grid-routed-arm3-nc64_L32_st16384_lr1e-03_s0",
+   "grid-routed-arm3-nc64_L32_st16384_lr3e-03_s0",
+   "grid-routed-arm3-nc64_L32_st16384_lr1e-02_s0",
+   "grid-routed-arm3-nc64_L32_st16384_lr3e-02_s0",
+   "grid-routed-arm3-nc256_L32_st65536_lr1e-03_s0",
+   "grid-routed-arm3-nc256_L32_st65536_lr3e-03_s0",
+   "grid-routed-arm3-nc256_L32_st65536_lr1e-02_s0",
+   "grid-routed-arm3-nc256_L32_st65536_lr3e-02_s0",
+   "grid-routed-arm3-nc16_L64_st4096_lr1e-03_s0",
+   "grid-routed-arm3-nc16_L64_st4096_lr3e-03_s0",
+   "grid-routed-arm3-nc16_L64_st4096_lr1e-02_s0",
+   "grid-routed-arm3-nc16_L64_st4096_lr3e-02_s0",
+   "grid-routed-arm3-nc64_L64_st16384_lr1e-03_s0",
+   "grid-routed-arm3-nc64_L64_st16384_lr3e-03_s0",
+   "grid-routed-arm3-nc64_L64_st16384_lr1e-02_s0",
+   "grid-routed-arm3-nc64_L64_st16384_lr3e-02_s0",
+   "grid-routed-arm3-nc256_L64_st65536_lr1e-03_s0",
+   "grid-routed-arm3-nc256_L64_st65536_lr3e-03_s0",
+   "grid-routed-arm3-nc256_L64_st65536_lr1e-02_s0",
+   "grid-routed-arm3-nc256_L64_st65536_lr3e-02_s0",
+   "grid-routed-arm3-nc16_L128_st4096_lr1e-03_s0",
+   "grid-routed-arm3-nc16_L128_st4096_lr3e-03_s0",
+   "grid-routed-arm3-nc16_L128_st4096_lr1e-02_s0",
+   "grid-routed-arm3-nc16_L128_st4096_lr3e-02_s0",
+   "grid-routed-arm3-nc64_L128_st16384_lr1e-03_s0",
+   "grid-routed-arm3-nc64_L128_st16384_lr3e-03_s0",
+   "grid-routed-arm3-nc64_L128_st16384_lr1e-02_s0",
+   "grid-routed-arm3-nc64_L128_st16384_lr3e-02_s0",
+   "grid-routed-arm3-nc256_L128_st65536_lr1e-03_s0",
+   "grid-routed-arm3-nc256_L128_st65536_lr3e-03_s0",
+   "grid-routed-arm3-nc256_L128_st65536_lr1e-02_s0",
+   "grid-routed-arm3-nc256_L128_st65536_lr3e-02_s0",
+   "grid-routed-arm3-nc16_L256_st4096_lr1e-03_s0",
+   "grid-routed-arm3-nc16_L256_st4096_lr3e-03_s0",
+   "grid-routed-arm3-nc16_L256_st4096_lr1e-02_s0",
+   "grid-routed-arm3-nc16_L256_st4096_lr3e-02_s0",
+   "grid-routed-arm3-nc64_L256_st16384_lr1e-03_s0",
+   "grid-routed-arm3-nc64_L256_st16384_lr3e-03_s0",
+   "grid-routed-arm3-nc64_L256_st16384_lr1e-02_s0",
+   "grid-routed-arm3-nc64_L256_st16384_lr3e-02_s0",
+   "grid-routed-arm3-nc256_L256_st65536_lr1e-03_s0",
+   "grid-routed-arm3-nc256_L256_st65536_lr3e-03_s0",
+   "grid-routed-arm3-nc256_L256_st65536_lr1e-02_s0",
+   "grid-routed-arm3-nc256_L256_st65536_lr3e-02_s0",
+   "grid-routed-arm3-nc16_L32_st4096_lr1e-03_s1",
+   "grid-routed-arm3-nc16_L32_st4096_lr3e-03_s1",
+   "grid-routed-arm3-nc16_L32_st4096_lr1e-02_s1",
+   "grid-routed-arm3-nc16_L32_st4096_lr3e-02_s1",
+   "grid-routed-arm3-nc64_L32_st16384_lr1e-03_s1",
+   "grid-routed-arm3-nc64_L32_st16384_lr3e-03_s1",
+   "grid-routed-arm3-nc64_L32_st16384_lr1e-02_s1",
+   "grid-routed-arm3-nc64_L32_st16384_lr3e-02_s1",
+   "grid-routed-arm3-nc256_L32_st65536_lr1e-03_s1",
+   "grid-routed-arm3-nc256_L32_st65536_lr3e-03_s1",
+   "grid-routed-arm3-nc256_L32_st65536_lr1e-02_s1",
+   "grid-routed-arm3-nc256_L32_st65536_lr3e-02_s1",
+   "grid-routed-arm3-nc16_L64_st4096_lr1e-03_s1",
+   "grid-routed-arm3-nc16_L64_st4096_lr3e-03_s1",
+   "grid-routed-arm3-nc16_L64_st4096_lr1e-02_s1",
+   "grid-routed-arm3-nc16_L64_st4096_lr3e-02_s1",
+   "grid-routed-arm3-nc64_L64_st16384_lr1e-03_s1",
+   "grid-routed-arm3-nc64_L64_st16384_lr3e-03_s1",
+   "grid-routed-arm3-nc64_L64_st16384_lr1e-02_s1",
+   "grid-routed-arm3-nc64_L64_st16384_lr3e-02_s1",
+   "grid-routed-arm3-nc256_L64_st65536_lr1e-03_s1",
+   "grid-routed-arm3-nc256_L64_st65536_lr3e-03_s1",
+   "grid-routed-arm3-nc256_L64_st65536_lr1e-02_s1",
+   "grid-routed-arm3-nc256_L64_st65536_lr3e-02_s1",
+   "grid-routed-arm3-nc16_L128_st4096_lr1e-03_s1",
+   "grid-routed-arm3-nc16_L128_st4096_lr3e-03_s1",
+   "grid-routed-arm3-nc16_L128_st4096_lr1e-02_s1",
+   "grid-routed-arm3-nc16_L128_st4096_lr3e-02_s1",
+   "grid-routed-arm3-nc64_L128_st16384_lr1e-03_s1",
+   "grid-routed-arm3-nc64_L128_st16384_lr3e-03_s1",
+   "grid-routed-arm3-nc64_L128_st16384_lr1e-02_s1",
+   "grid-routed-arm3-nc64_L128_st16384_lr3e-02_s1",
+   "grid-routed-arm3-nc256_L128_st65536_lr1e-03_s1",
+   "grid-routed-arm3-nc256_L128_st65536_lr3e-03_s1",
+   "grid-routed-arm3-nc256_L128_st65536_lr1e-02_s1",
+   "grid-routed-arm3-nc256_L128_st65536_lr3e-02_s1",
+   "grid-routed-arm3-nc16_L256_st4096_lr1e-03_s1",
+   "grid-routed-arm3-nc16_L256_st4096_lr3e-03_s1",
+   "grid-routed-arm3-nc16_L256_st4096_lr1e-02_s1",
+   "grid-routed-arm3-nc16_L256_st4096_lr3e-02_s1",
+   "grid-routed-arm3-nc64_L256_st16384_lr1e-03_s1",
+   "grid-routed-arm3-nc64_L256_st16384_lr3e-03_s1",
+   "grid-routed-arm3-nc64_L256_st16384_lr1e-02_s1",
+   "grid-routed-arm3-nc64_L256_st16384_lr3e-02_s1",
+   "grid-routed-arm3-nc256_L256_st65536_lr1e-03_s1",
+   "grid-routed-arm3-nc256_L256_st65536_lr3e-03_s1",
+   "grid-routed-arm3-nc256_L256_st65536_lr1e-02_s1",
+   "grid-routed-arm3-nc256_L256_st65536_lr3e-02_s1",
+   "grid-routed-arm3-nc16_L32_st4096_lr1e-03_s2",
+   "grid-routed-arm3-nc16_L32_st4096_lr3e-03_s2",
+   "grid-routed-arm3-nc16_L32_st4096_lr1e-02_s2",
+   "grid-routed-arm3-nc16_L32_st4096_lr3e-02_s2",
+   "grid-routed-arm3-nc64_L32_st16384_lr1e-03_s2",
+   "grid-routed-arm3-nc64_L32_st16384_lr3e-03_s2",
+   "grid-routed-arm3-nc64_L32_st16384_lr1e-02_s2",
+   "grid-routed-arm3-nc64_L32_st16384_lr3e-02_s2",
+   "grid-routed-arm3-nc256_L32_st65536_lr1e-03_s2",
+   "grid-routed-arm3-nc256_L32_st65536_lr3e-03_s2",
+   "grid-routed-arm3-nc256_L32_st65536_lr1e-02_s2",
+   "grid-routed-arm3-nc256_L32_st65536_lr3e-02_s2",
+   "grid-routed-arm3-nc16_L64_st4096_lr1e-03_s2",
+   "grid-routed-arm3-nc16_L64_st4096_lr3e-03_s2",
+   "grid-routed-arm3-nc16_L64_st4096_lr1e-02_s2",
+   "grid-routed-arm3-nc16_L64_st4096_lr3e-02_s2",
+   "grid-routed-arm3-nc64_L64_st16384_lr1e-03_s2",
+   "grid-routed-arm3-nc64_L64_st16384_lr3e-03_s2",
+   "grid-routed-arm3-nc64_L64_st16384_lr1e-02_s2",
+   "grid-routed-arm3-nc64_L64_st16384_lr3e-02_s2",
+   "grid-routed-arm3-nc256_L64_st65536_lr1e-03_s2",
+   "grid-routed-arm3-nc256_L64_st65536_lr3e-03_s2",
+   "grid-routed-arm3-nc256_L64_st65536_lr1e-02_s2",
+   "grid-routed-arm3-nc256_L64_st65536_lr3e-02_s2",
+   "grid-routed-arm3-nc16_L128_st4096_lr1e-03_s2",
+   "grid-routed-arm3-nc16_L128_st4096_lr3e-03_s2",
+   "grid-routed-arm3-nc16_L128_st4096_lr1e-02_s2",
+   "grid-routed-arm3-nc16_L128_st4096_lr3e-02_s2",
+   "grid-routed-arm3-nc64_L128_st16384_lr1e-03_s2",
+   "grid-routed-arm3-nc64_L128_st16384_lr3e-03_s2",
+   "grid-routed-arm3-nc64_L128_st16384_lr1e-02_s2",
+   "grid-routed-arm3-nc64_L128_st16384_lr3e-02_s2",
+   "grid-routed-arm3-nc256_L128_st65536_lr1e-03_s2",
+   "grid-routed-arm3-nc256_L128_st65536_lr3e-03_s2",
+   "grid-routed-arm3-nc256_L128_st65536_lr1e-02_s2",
+   "grid-routed-arm3-nc256_L128_st65536_lr3e-02_s2",
+   "grid-routed-arm3-nc16_L256_st4096_lr1e-03_s2",
+   "grid-routed-arm3-nc16_L256_st4096_lr3e-03_s2",
+   "grid-routed-arm3-nc16_L256_st4096_lr1e-02_s2",
+   "grid-routed-arm3-nc16_L256_st4096_lr3e-02_s2",
+   "grid-routed-arm3-nc64_L256_st16384_lr1e-03_s2",
+   "grid-routed-arm3-nc64_L256_st16384_lr3e-03_s2",
+   "grid-routed-arm3-nc64_L256_st16384_lr1e-02_s2",
+   "grid-routed-arm3-nc64_L256_st16384_lr3e-02_s2",
+   "grid-routed-arm3-nc256_L256_st65536_lr1e-03_s2",
+   "grid-routed-arm3-nc256_L256_st65536_lr3e-03_s2",
+   "grid-routed-arm3-nc256_L256_st65536_lr1e-02_s2",
+   "grid-routed-arm3-nc256_L256_st65536_lr3e-02_s2",
+   "grid-routed-d1-nc16_L32_st4096_lr1e-03_s0",
+   "grid-routed-d1-nc16_L32_st4096_lr3e-03_s0",
+   "grid-routed-d1-nc16_L32_st4096_lr1e-02_s0",
+   "grid-routed-d1-nc16_L32_st4096_lr3e-02_s0",
+   "grid-routed-d1-nc32_L32_st8192_lr1e-03_s0",
+   "grid-routed-d1-nc32_L32_st8192_lr3e-03_s0",
+   "grid-routed-d1-nc32_L32_st8192_lr1e-02_s0",
+   "grid-routed-d1-nc32_L32_st8192_lr3e-02_s0",
+   "grid-routed-d1-nc64_L32_st16384_lr1e-03_s0",
+   "grid-routed-d1-nc64_L32_st16384_lr3e-03_s0",
+   "grid-routed-d1-nc64_L32_st16384_lr1e-02_s0",
+   "grid-routed-d1-nc64_L32_st16384_lr3e-02_s0",
+   "grid-routed-d1-nc128_L32_st32768_lr1e-03_s0",
+   "grid-routed-d1-nc128_L32_st32768_lr3e-03_s0",
+   "grid-routed-d1-nc128_L32_st32768_lr1e-02_s0",
+   "grid-routed-d1-nc128_L32_st32768_lr3e-02_s0",
+   "grid-routed-d1-nc256_L32_st65536_lr1e-03_s0",
+   "grid-routed-d1-nc256_L32_st65536_lr3e-03_s0",
+   "grid-routed-d1-nc256_L32_st65536_lr1e-02_s0",
+   "grid-routed-d1-nc256_L32_st65536_lr3e-02_s0",
+   "grid-routed-d1-nc16_L64_st4096_lr1e-03_s0",
+   "grid-routed-d1-nc16_L64_st4096_lr3e-03_s0",
+   "grid-routed-d1-nc16_L64_st4096_lr1e-02_s0",
+   "grid-routed-d1-nc16_L64_st4096_lr3e-02_s0",
+   "grid-routed-d1-nc32_L64_st8192_lr1e-03_s0",
+   "grid-routed-d1-nc32_L64_st8192_lr3e-03_s0",
+   "grid-routed-d1-nc32_L64_st8192_lr1e-02_s0",
+   "grid-routed-d1-nc32_L64_st8192_lr3e-02_s0",
+   "grid-routed-d1-nc64_L64_st16384_lr1e-03_s0",
+   "grid-routed-d1-nc64_L64_st16384_lr3e-03_s0",
+   "grid-routed-d1-nc64_L64_st16384_lr1e-02_s0",
+   "grid-routed-d1-nc64_L64_st16384_lr3e-02_s0",
+   "grid-routed-d1-nc128_L64_st32768_lr1e-03_s0",
+   "grid-routed-d1-nc128_L64_st32768_lr3e-03_s0",
+   "grid-routed-d1-nc128_L64_st32768_lr1e-02_s0",
+   "grid-routed-d1-nc128_L64_st32768_lr3e-02_s0",
+   "grid-routed-d1-nc256_L64_st65536_lr1e-03_s0",
+   "grid-routed-d1-nc256_L64_st65536_lr3e-03_s0",
+   "grid-routed-d1-nc256_L64_st65536_lr1e-02_s0",
+   "grid-routed-d1-nc256_L64_st65536_lr3e-02_s0",
+   "grid-routed-d1-nc16_L128_st4096_lr1e-03_s0",
+   "grid-routed-d1-nc16_L128_st4096_lr3e-03_s0",
+   "grid-routed-d1-nc16_L128_st4096_lr1e-02_s0",
+   "grid-routed-d1-nc16_L128_st4096_lr3e-02_s0",
+   "grid-routed-d1-nc32_L128_st8192_lr1e-03_s0",
+   "grid-routed-d1-nc32_L128_st8192_lr3e-03_s0",
+   "grid-routed-d1-nc32_L128_st8192_lr1e-02_s0",
+   "grid-routed-d1-nc32_L128_st8192_lr3e-02_s0",
+   "grid-routed-d1-nc64_L128_st16384_lr1e-03_s0",
+   "grid-routed-d1-nc64_L128_st16384_lr3e-03_s0",
+   "grid-routed-d1-nc64_L128_st16384_lr1e-02_s0",
+   "grid-routed-d1-nc64_L128_st16384_lr3e-02_s0",
+   "grid-routed-d1-nc128_L128_st32768_lr1e-03_s0",
+   "grid-routed-d1-nc128_L128_st32768_lr3e-03_s0",
+   "grid-routed-d1-nc128_L128_st32768_lr1e-02_s0",
+   "grid-routed-d1-nc128_L128_st32768_lr3e-02_s0",
+   "grid-routed-d1-nc256_L128_st65536_lr1e-03_s0",
+   "grid-routed-d1-nc256_L128_st65536_lr3e-03_s0",
+   "grid-routed-d1-nc256_L128_st65536_lr1e-02_s0",
+   "grid-routed-d1-nc256_L128_st65536_lr3e-02_s0",
+   "grid-routed-d1-nc16_L256_st4096_lr1e-03_s0",
+   "grid-routed-d1-nc16_L256_st4096_lr3e-03_s0",
+   "grid-routed-d1-nc16_L256_st4096_lr1e-02_s0",
+   "grid-routed-d1-nc16_L256_st4096_lr3e-02_s0",
+   "grid-routed-d1-nc32_L256_st8192_lr1e-03_s0",
+   "grid-routed-d1-nc32_L256_st8192_lr3e-03_s0",
+   "grid-routed-d1-nc32_L256_st8192_lr1e-02_s0",
+   "grid-routed-d1-nc32_L256_st8192_lr3e-02_s0",
+   "grid-routed-d1-nc64_L256_st16384_lr1e-03_s0",
+   "grid-routed-d1-nc64_L256_st16384_lr3e-03_s0",
+   "grid-routed-d1-nc64_L256_st16384_lr1e-02_s0",
+   "grid-routed-d1-nc64_L256_st16384_lr3e-02_s0",
+   "grid-routed-d1-nc128_L256_st32768_lr1e-03_s0",
+   "grid-routed-d1-nc128_L256_st32768_lr3e-03_s0",
+   "grid-routed-d1-nc128_L256_st32768_lr1e-02_s0",
+   "grid-routed-d1-nc128_L256_st32768_lr3e-02_s0",
+   "grid-routed-d1-nc256_L256_st65536_lr1e-03_s0",
+   "grid-routed-d1-nc256_L256_st65536_lr3e-03_s0",
+   "grid-routed-d1-nc256_L256_st65536_lr1e-02_s0",
+   "grid-routed-d1-nc256_L256_st65536_lr3e-02_s0",
+   "grid-routed-d1-nc16_L32_st4096_lr1e-03_s1",
+   "grid-routed-d1-nc16_L32_st4096_lr3e-03_s1",
+   "grid-routed-d1-nc16_L32_st4096_lr1e-02_s1",
+   "grid-routed-d1-nc16_L32_st4096_lr3e-02_s1",
+   "grid-routed-d1-nc32_L32_st8192_lr1e-03_s1",
+   "grid-routed-d1-nc32_L32_st8192_lr3e-03_s1",
+   "grid-routed-d1-nc32_L32_st8192_lr1e-02_s1",
+   "grid-routed-d1-nc32_L32_st8192_lr3e-02_s1",
+   "grid-routed-d1-nc64_L32_st16384_lr1e-03_s1",
+   "grid-routed-d1-nc64_L32_st16384_lr3e-03_s1",
+   "grid-routed-d1-nc64_L32_st16384_lr1e-02_s1",
+   "grid-routed-d1-nc64_L32_st16384_lr3e-02_s1",
+   "grid-routed-d1-nc128_L32_st32768_lr1e-03_s1",
+   "grid-routed-d1-nc128_L32_st32768_lr3e-03_s1",
+   "grid-routed-d1-nc128_L32_st32768_lr1e-02_s1",
+   "grid-routed-d1-nc128_L32_st32768_lr3e-02_s1",
+   "grid-routed-d1-nc256_L32_st65536_lr1e-03_s1",
+   "grid-routed-d1-nc256_L32_st65536_lr3e-03_s1",
+   "grid-routed-d1-nc256_L32_st65536_lr1e-02_s1",
+   "grid-routed-d1-nc256_L32_st65536_lr3e-02_s1",
+   "grid-routed-d1-nc16_L64_st4096_lr1e-03_s1",
+   "grid-routed-d1-nc16_L64_st4096_lr3e-03_s1",
+   "grid-routed-d1-nc16_L64_st4096_lr1e-02_s1",
+   "grid-routed-d1-nc16_L64_st4096_lr3e-02_s1",
+   "grid-routed-d1-nc32_L64_st8192_lr1e-03_s1",
+   "grid-routed-d1-nc32_L64_st8192_lr3e-03_s1",
+   "grid-routed-d1-nc32_L64_st8192_lr1e-02_s1",
+   "grid-routed-d1-nc32_L64_st8192_lr3e-02_s1",
+   "grid-routed-d1-nc64_L64_st16384_lr1e-03_s1",
+   "grid-routed-d1-nc64_L64_st16384_lr3e-03_s1",
+   "grid-routed-d1-nc64_L64_st16384_lr1e-02_s1",
+   "grid-routed-d1-nc64_L64_st16384_lr3e-02_s1",
+   "grid-routed-d1-nc128_L64_st32768_lr1e-03_s1",
+   "grid-routed-d1-nc128_L64_st32768_lr3e-03_s1",
+   "grid-routed-d1-nc128_L64_st32768_lr1e-02_s1",
+   "grid-routed-d1-nc128_L64_st32768_lr3e-02_s1",
+   "grid-routed-d1-nc256_L64_st65536_lr1e-03_s1",
+   "grid-routed-d1-nc256_L64_st65536_lr3e-03_s1",
+   "grid-routed-d1-nc256_L64_st65536_lr1e-02_s1",
+   "grid-routed-d1-nc256_L64_st65536_lr3e-02_s1",
+   "grid-routed-d1-nc16_L128_st4096_lr1e-03_s1",
+   "grid-routed-d1-nc16_L128_st4096_lr3e-03_s1",
+   "grid-routed-d1-nc16_L128_st4096_lr1e-02_s1",
+   "grid-routed-d1-nc16_L128_st4096_lr3e-02_s1",
+   "grid-routed-d1-nc32_L128_st8192_lr1e-03_s1",
+   "grid-routed-d1-nc32_L128_st8192_lr3e-03_s1",
+   "grid-routed-d1-nc32_L128_st8192_lr1e-02_s1",
+   "grid-routed-d1-nc32_L128_st8192_lr3e-02_s1",
+   "grid-routed-d1-nc64_L128_st16384_lr1e-03_s1",
+   "grid-routed-d1-nc64_L128_st16384_lr3e-03_s1",
+   "grid-routed-d1-nc64_L128_st16384_lr1e-02_s1",
+   "grid-routed-d1-nc64_L128_st16384_lr3e-02_s1",
+   "grid-routed-d1-nc128_L128_st32768_lr1e-03_s1",
+   "grid-routed-d1-nc128_L128_st32768_lr3e-03_s1",
+   "grid-routed-d1-nc128_L128_st32768_lr1e-02_s1",
+   "grid-routed-d1-nc128_L128_st32768_lr3e-02_s1",
+   "grid-routed-d1-nc256_L128_st65536_lr1e-03_s1",
+   "grid-routed-d1-nc256_L128_st65536_lr3e-03_s1",
+   "grid-routed-d1-nc256_L128_st65536_lr1e-02_s1",
+   "grid-routed-d1-nc256_L128_st65536_lr3e-02_s1",
+   "grid-routed-d1-nc16_L256_st4096_lr1e-03_s1",
+   "grid-routed-d1-nc16_L256_st4096_lr3e-03_s1",
+   "grid-routed-d1-nc16_L256_st4096_lr1e-02_s1",
+   "grid-routed-d1-nc16_L256_st4096_lr3e-02_s1",
+   "grid-routed-d1-nc32_L256_st8192_lr1e-03_s1",
+   "grid-routed-d1-nc32_L256_st8192_lr3e-03_s1",
+   "grid-routed-d1-nc32_L256_st8192_lr1e-02_s1",
+   "grid-routed-d1-nc32_L256_st8192_lr3e-02_s1",
+   "grid-routed-d1-nc64_L256_st16384_lr1e-03_s1",
+   "grid-routed-d1-nc64_L256_st16384_lr3e-03_s1",
+   "grid-routed-d1-nc64_L256_st16384_lr1e-02_s1",
+   "grid-routed-d1-nc64_L256_st16384_lr3e-02_s1",
+   "grid-routed-d1-nc128_L256_st32768_lr1e-03_s1",
+   "grid-routed-d1-nc128_L256_st32768_lr3e-03_s1",
+   "grid-routed-d1-nc128_L256_st32768_lr1e-02_s1",
+   "grid-routed-d1-nc128_L256_st32768_lr3e-02_s1",
+   "grid-routed-d1-nc256_L256_st65536_lr1e-03_s1",
+   "grid-routed-d1-nc256_L256_st65536_lr3e-03_s1",
+   "grid-routed-d1-nc256_L256_st65536_lr1e-02_s1",
+   "grid-routed-d1-nc256_L256_st65536_lr3e-02_s1",
+   "grid-routed-d1-nc16_L32_st4096_lr1e-03_s2",
+   "grid-routed-d1-nc16_L32_st4096_lr3e-03_s2",
+   "grid-routed-d1-nc16_L32_st4096_lr1e-02_s2",
+   "grid-routed-d1-nc16_L32_st4096_lr3e-02_s2",
+   "grid-routed-d1-nc32_L32_st8192_lr1e-03_s2",
+   "grid-routed-d1-nc32_L32_st8192_lr3e-03_s2",
+   "grid-routed-d1-nc32_L32_st8192_lr1e-02_s2",
+   "grid-routed-d1-nc32_L32_st8192_lr3e-02_s2",
+   "grid-routed-d1-nc64_L32_st16384_lr1e-03_s2",
+   "grid-routed-d1-nc64_L32_st16384_lr3e-03_s2",
+   "grid-routed-d1-nc64_L32_st16384_lr1e-02_s2",
+   "grid-routed-d1-nc64_L32_st16384_lr3e-02_s2",
+   "grid-routed-d1-nc128_L32_st32768_lr1e-03_s2",
+   "grid-routed-d1-nc128_L32_st32768_lr3e-03_s2",
+   "grid-routed-d1-nc128_L32_st32768_lr1e-02_s2",
+   "grid-routed-d1-nc128_L32_st32768_lr3e-02_s2",
+   "grid-routed-d1-nc256_L32_st65536_lr1e-03_s2",
+   "grid-routed-d1-nc256_L32_st65536_lr3e-03_s2",
+   "grid-routed-d1-nc256_L32_st65536_lr1e-02_s2",
+   "grid-routed-d1-nc256_L32_st65536_lr3e-02_s2",
+   "grid-routed-d1-nc16_L64_st4096_lr1e-03_s2",
+   "grid-routed-d1-nc16_L64_st4096_lr3e-03_s2",
+   "grid-routed-d1-nc16_L64_st4096_lr1e-02_s2",
+   "grid-routed-d1-nc16_L64_st4096_lr3e-02_s2",
+   "grid-routed-d1-nc32_L64_st8192_lr1e-03_s2",
+   "grid-routed-d1-nc32_L64_st8192_lr3e-03_s2",
+   "grid-routed-d1-nc32_L64_st8192_lr1e-02_s2",
+   "grid-routed-d1-nc32_L64_st8192_lr3e-02_s2",
+   "grid-routed-d1-nc64_L64_st16384_lr1e-03_s2",
+   "grid-routed-d1-nc64_L64_st16384_lr3e-03_s2",
+   "grid-routed-d1-nc64_L64_st16384_lr1e-02_s2",
+   "grid-routed-d1-nc64_L64_st16384_lr3e-02_s2",
+   "grid-routed-d1-nc128_L64_st32768_lr1e-03_s2",
+   "grid-routed-d1-nc128_L64_st32768_lr3e-03_s2",
+   "grid-routed-d1-nc128_L64_st32768_lr1e-02_s2",
+   "grid-routed-d1-nc128_L64_st32768_lr3e-02_s2",
+   "grid-routed-d1-nc256_L64_st65536_lr1e-03_s2",
+   "grid-routed-d1-nc256_L64_st65536_lr3e-03_s2",
+   "grid-routed-d1-nc256_L64_st65536_lr1e-02_s2",
+   "grid-routed-d1-nc256_L64_st65536_lr3e-02_s2",
+   "grid-routed-d1-nc16_L128_st4096_lr1e-03_s2",
+   "grid-routed-d1-nc16_L128_st4096_lr3e-03_s2",
+   "grid-routed-d1-nc16_L128_st4096_lr1e-02_s2",
+   "grid-routed-d1-nc16_L128_st4096_lr3e-02_s2",
+   "grid-routed-d1-nc32_L128_st8192_lr1e-03_s2",
+   "grid-routed-d1-nc32_L128_st8192_lr3e-03_s2",
+   "grid-routed-d1-nc32_L128_st8192_lr1e-02_s2",
+   "grid-routed-d1-nc32_L128_st8192_lr3e-02_s2",
+   "grid-routed-d1-nc64_L128_st16384_lr1e-03_s2",
+   "grid-routed-d1-nc64_L128_st16384_lr3e-03_s2",
+   "grid-routed-d1-nc64_L128_st16384_lr1e-02_s2",
+   "grid-routed-d1-nc64_L128_st16384_lr3e-02_s2",
+   "grid-routed-d1-nc128_L128_st32768_lr1e-03_s2",
+   "grid-routed-d1-nc128_L128_st32768_lr3e-03_s2",
+   "grid-routed-d1-nc128_L128_st32768_lr1e-02_s2",
+   "grid-routed-d1-nc128_L128_st32768_lr3e-02_s2",
+   "grid-routed-d1-nc256_L128_st65536_lr1e-03_s2",
+   "grid-routed-d1-nc256_L128_st65536_lr3e-03_s2",
+   "grid-routed-d1-nc256_L128_st65536_lr1e-02_s2",
+   "grid-routed-d1-nc256_L128_st65536_lr3e-02_s2",
+   "grid-routed-d1-nc16_L256_st4096_lr1e-03_s2",
+   "grid-routed-d1-nc16_L256_st4096_lr3e-03_s2",
+   "grid-routed-d1-nc16_L256_st4096_lr1e-02_s2",
+   "grid-routed-d1-nc16_L256_st4096_lr3e-02_s2",
+   "grid-routed-d1-nc32_L256_st8192_lr1e-03_s2",
+   "grid-routed-d1-nc32_L256_st8192_lr3e-03_s2",
+   "grid-routed-d1-nc32_L256_st8192_lr1e-02_s2",
+   "grid-routed-d1-nc32_L256_st8192_lr3e-02_s2",
+   "grid-routed-d1-nc64_L256_st16384_lr1e-03_s2",
+   "grid-routed-d1-nc64_L256_st16384_lr3e-03_s2",
+   "grid-routed-d1-nc64_L256_st16384_lr1e-02_s2",
+   "grid-routed-d1-nc64_L256_st16384_lr3e-02_s2",
+   "grid-routed-d1-nc128_L256_st32768_lr1e-03_s2",
+   "grid-routed-d1-nc128_L256_st32768_lr3e-03_s2",
+   "grid-routed-d1-nc128_L256_st32768_lr1e-02_s2",
+   "grid-routed-d1-nc128_L256_st32768_lr3e-02_s2",
+   "grid-routed-d1-nc256_L256_st65536_lr1e-03_s2",
+   "grid-routed-d1-nc256_L256_st65536_lr3e-03_s2",
+   "grid-routed-d1-nc256_L256_st65536_lr1e-02_s2",
+   "grid-routed-d1-nc256_L256_st65536_lr3e-02_s2"
+  ]
  }
 }

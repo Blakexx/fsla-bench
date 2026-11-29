@@ -90,7 +90,7 @@ def _load_rows(config: str, root=None):
     return rows("mqar", config, root)
 
 
-_RUNID = re.compile(r"grid-routed-(?P<tag>[^-]+(?:-mass)?)-nc(?P<nc>\d+)_L(?P<L>\d+)_"
+_RUNID = re.compile(r"grid-routed-(?P<tag>[^-]+)-nc(?P<nc>\d+)_L(?P<L>\d+)_"
                     r"st\d+_lr[\d.e+-]+_s(?P<seed>\d+)-(?P<cond>.+)$")
 #: The attention REFERENCE column. It has no `nc` because softmax attention has no rung on the state
 #: axis (a growing KV cache is not a capacity setting), which is exactly why it is reported as the

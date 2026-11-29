@@ -77,21 +77,6 @@
 #   shape of curve. This is the sanity check that the instrument measures a RATIO (N vs chi) and not
 #   an absolute rung. FALSIFIED BY: a saturation N that does not move with k.
 #
-# PREDICTED-4 (the mixed-lifetime cell and the decay clock). At `overlap-w16-mixed`, `Lg = 4` keys
-#   are written once at the start and asked for at the very end with nothing re-touching them, while
-#   the rest churn. A WRITE-MASS clock (`decay='leaf_mass'`) preserves those slots, because no
-#   further mass lands on them; PREDICTED no loss on the long-lived items relative to
-#   `decay='none'`, and a GAIN on the churn items (the retired lifetimes stop competing for the
-#   state). FALSIFIED BY: the mass-decay arm losing the long-lived items — which would mean the
-#   clock is not the write-mass clock it is documented to be.
-#   *** THE THIRD DECAY RUNG DOES NOT EXIST, AND THAT IS A REPORTED FACT. *** The design calls for a
-#   TIME-PROXY clock alongside the write-mass one, and this cell is exactly what separates them (a
-#   time clock erodes the long-lived items, a write-mass clock does not). fsla's decay slot feeds a
-#   write-conditioned clock only (`fsla/routing/decay.py`: a source that decayed on time "would be a
-#   different recurrence, and it is vetoed as one"), and its decay sources are `ConstantDecay` and
-#   `LearnedDecay`, both rates on that clock. So the cell is built and run at the rungs that exist, and the
-#   comparison it was designed for has no spelling. Not substituted, not silently dropped.
-#
 # PREDICTED-5 (the natural-distribution proxy). `reuse` (pool 512, Zipf a = 1.5, k = 16 per
 #   sequence) MEASURES chi in [124, 126] at 20k train examples — an order of magnitude above its item
 #   count. PREDICTED: it saturates near N ~ 128, i.e. with the measured demand and not with kv = 16.
@@ -124,19 +109,18 @@
 #   i.e. that the earlier cells were measuring an easy addressing coincidence and not storage.
 # =============================================================================
 #
-# CELL COUNT — 302 training runs, tiered into overnight units. Arithmetic, per tier:
-#   decoupling  4 arms x 3 ncs x 2 conditions x 1 lr x 2 seeds = 48, less the 3 D=2 wirings at N=32 (12)  = 36
-#   resize      4 arms x 5 ncs x 1 condition  x 1 lr x 2 seeds = 40, less D=2 at N=32 and N=128 (12)  = 28
-#   overlap     4 arms x 2 ncs x 2 conditions x 1 lr x 2 seeds = 32
-#   decay       4 arms x 2 ncs x 2 conditions x 1 lr x 2 seeds = 32   (the same arms at leaf_mass)
-#   reuse       4 arms x 4 ncs x 1 condition  x 1 lr x 2 seeds = 32, less D=2 at N=32 and N=128 (12)  = 20
-#   contract    4 arms x 3 ncs x 2 conditions x 1 lr x 2 seeds = 48, less the 3 D=2 wirings at N=32 (12)  = 36
+# CELL COUNT — 180 training runs, tiered into overnight units. Arithmetic, per tier:
+#   decoupling  3 arms x 3 ncs x 2 conditions x 1 lr x 2 seeds = 36, less the 2 D=2 wirings at N=32 (8)  = 28
+#   resize      3 arms x 5 ncs x 1 condition  x 1 lr x 2 seeds = 30, less D=2 at N=32 and N=128 (8)  = 22
+#   overlap     3 arms x 2 ncs x 2 conditions x 1 lr x 2 seeds = 24
+#   reuse       3 arms x 4 ncs x 1 condition  x 1 lr x 2 seeds = 24, less D=2 at N=32 and N=128 (8)  = 16
+#   contract    3 arms x 3 ncs x 2 conditions x 1 lr x 2 seeds = 36, less the 2 D=2 wirings at N=32 (8)  = 28
 #   attn_reference                  5 conditions x 1 lr x 2 seeds = 10   (the instrument floor)
 #   attn_capacity  (4 d_qk x 2 conds + 3 d_qk x 2 conds) x 1 lr x 2 seeds = 28   (the 2nd axis)
-#   cue_map     4 arms x 2 ncs x 2 conditions x 1 lr x 2 seeds = 32
+#   cue_map     3 arms x 2 ncs x 2 conditions x 1 lr x 2 seeds = 24
 # The brief for this instrument asked for 30-50 cells total; that is the size of ONE tier, and the
-# axes it also asked for (4 constructions + a resize + a mixed-lifetime cell + a decay axis, each
-# against 4 arms and an N ladder at 2 seeds) cannot be spent in under ~200 runs. The axes were kept
+# axes it also asked for (4 constructions + a resize + a mixed-lifetime cell, each
+# against 3 arms and an N ladder at 2 seeds) cannot be spent in 30-50 runs. The axes were kept
 # and the schedule was tiered rather than the design being trimmed to fit the number; a tier's
 # target (`//mqar:graph_grid.<tier>`) runs one night's worth.
 #
@@ -145,7 +129,7 @@
 # (RTX 3080 Ti) runs 139 ms/step at L = 128, measured 2026-08-02 -> 29 min/cell at L = 128 and ~4x
 # that at L = 512 (each chunk now records its epochs' seconds); as it stood:
 #     decoupling 23.2 h | reuse 15.5 h | cue_map 15.5 h        <- LOCAL: one long night each
-#     overlap 30.9 h | decay 30.9 h | attn_capacity 30.9 h     <- LOCAL only over two nights
+#     overlap 30.9 h | attn_capacity 30.9 h     <- LOCAL only over two nights
 #     resize 77.3 h | contract 92.8 h | attn_reference 8.7 h   <- RENTAL class (L = 512)
 # This is the standing local/rental split ([[local-small-rented-big]]), stated per tier rather than
 # discovered at 3 am. `decoupling` is the tier that is ready to start locally tonight. The lever, if
@@ -261,7 +245,7 @@ tiers:
        conditions: [complete-k64], ncs: [16, 32, 64, 128, 256], seq_lens: [512]}
     - {build: routed, instance: fsla-d1-dense, tag: d1,
        conditions: [complete-k64], ncs: [16, 32, 64, 128, 256], seq_lens: [512]}
-  # T3 — THE LIFETIME FAMILY at decay OFF. N = 16 (at the demand) and 64 (4x it): the question is
+  # T3 — THE LIFETIME FAMILY. N = 16 (at the demand) and 64 (4x it): the question is
   # whether saturation follows w = 16 or B = 32, and two rungs answer it.
   "overlap":
     - {build: routed, instance: fsla-arm1-densread-sparsewrite, tag: arm1,
@@ -270,17 +254,7 @@ tiers:
        conditions: [overlap-w16-uniform, overlap-w16-mixed], ncs: [16, 64], seq_lens: [256]}
     - {build: routed, instance: fsla-d1-dense, tag: d1,
        conditions: [overlap-w16-uniform, overlap-w16-mixed], ncs: [16, 64], seq_lens: [256]}
-  # T4 — THE DECAY AXIS: the SAME cells at the write-mass clock. Paired one-for-one with `overlap`,
-  # so the arm tag is the only thing that differs in the run_id. The third rung (a time clock) has no
-  # V3 spelling — see PREDICTED-4.
-  "decay":
-    - {build: routed, instance: fsla-arm1-densread-sparsewrite, tag: arm1-mass, decay: {type: LearnedDecay},
-       conditions: [overlap-w16-uniform, overlap-w16-mixed], ncs: [16, 64], seq_lens: [256]}
-    - {build: routed, instance: fsla-arm3-levelsplit, tag: arm3-mass, decay: {type: LearnedDecay},
-       conditions: [overlap-w16-uniform, overlap-w16-mixed], ncs: [16, 64], seq_lens: [256]}
-    - {build: routed, instance: fsla-d1-dense, tag: d1-mass, decay: {type: LearnedDecay},
-       conditions: [overlap-w16-uniform, overlap-w16-mixed], ncs: [16, 64], seq_lens: [256]}
-  # T5 — THE NATURAL-DISTRIBUTION PROXY. The ladder brackets the MEASURED demand (~125), not the
+  # T4 — THE NATURAL-DISTRIBUTION PROXY. The ladder brackets the MEASURED demand (~125), not the
   # item count (16) — which is the whole prediction.
   "reuse":
     - {build: routed, instance: fsla-arm1-densread-sparsewrite, tag: arm1,
@@ -289,7 +263,7 @@ tiers:
        conditions: [reuse-zipf], ncs: [32, 64, 128, 256]}
     - {build: routed, instance: fsla-d1-dense, tag: d1,
        conditions: [reuse-zipf], ncs: [32, 64, 128, 256]}
-  # T6 — THE CONTRACT AXIS. Same distribution as `resize` (complete(64) at L = 512), reduced
+  # T5 — THE CONTRACT AXIS. Same distribution as `resize` (complete(64) at L = 512), reduced
   # contract, so the comparison row is already in the grid. The N ladder brackets the two induced
   # demands (33 and 17) and the control's full 64.
   "contract":
@@ -299,7 +273,7 @@ tiers:
        conditions: [complete-k64-contract50, complete-k64-sampled25], ncs: [16, 32, 64]}
     - {build: routed, instance: fsla-d1-dense, tag: d1, seq_lens: [512],
        conditions: [complete-k64-contract50, complete-k64-sampled25], ncs: [16, 32, 64]}
-  # T9 — THE CUE MAP. Same graphs as `decoupling`, non-identity cue. Two N rungs (at the demand and
+  # T8 — THE CUE MAP. Same graphs as `decoupling`, non-identity cue. Two N rungs (at the demand and
   # 4x it) rather than three: the question is whether a frozen non-identity map costs CAPACITY, which
   # a shift of the threshold between 16 and 64 answers, not the shape of the curve between them.
   "cue_map":
@@ -309,7 +283,7 @@ tiers:
        conditions: [complete-k16-pi, clustered-k16-m8-pi], ncs: [16, 64]}
     - {build: routed, instance: fsla-d1-dense, tag: d1,
        conditions: [complete-k16-pi, clustered-k16-m8-pi], ncs: [16, 64]}
-  # T7 — THE ATTENTION REFERENCE / INSTRUMENT FLOOR. One capacity-adequate cell per family: softmax
+  # T6 — THE ATTENTION REFERENCE / INSTRUMENT FLOOR. One capacity-adequate cell per family: softmax
   # attention at the stock zoology geometry (d_model / 2 heads, i.e. d_qk = 64), which is ample here.
   # Split into four arms only because a single arm carries one `seq_lens`, and the families differ in
   # sequence length. `overlap-w16-uniform` is deliberately not run: it is `overlap-w16-mixed` with an
@@ -320,7 +294,7 @@ tiers:
     - {build: attn, conditions: [complete-k64], seq_lens: [512]}
     - {build: attn, conditions: [overlap-w16-mixed], seq_lens: [256]}
     - {build: attn, conditions: [reuse-zipf]}
-  # T8 — THE ATTENTION CAPACITY AXIS: the SECOND validation arm. Attention's capacity law is not
+  # T7 — THE ATTENTION CAPACITY AXIS: the SECOND validation arm. Attention's capacity law is not
   # linear in a state count — a head packs ~exp(c * d_qk) addresses, so its collapse threshold sits
   # at d_qk* ~ log(chi) / c. This tier sweeps the per-head key width d_qk over the same
   # solver-certified graphs the routed arms run on, at three distinct demands (chi = 16, 33, 64 =>

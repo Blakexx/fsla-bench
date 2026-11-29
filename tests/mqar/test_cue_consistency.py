@@ -52,7 +52,7 @@ def _spec():
 def test_spec_expands_to_the_cell_count_its_header_states():
     from fsla_bench.mqar.build_configs import build_configs
     cfgs, _ = build_configs(_spec())
-    assert len(cfgs) == 450, "the header's arithmetic (378 + 72) is a load-bearing claim"
+    assert len(cfgs) == 366, "the header's arithmetic (294 + 72) is a load-bearing claim"
     assert len({c.run_id for c in cfgs}) == len(cfgs), "condition tags must separate the result rows"
 
 

@@ -288,6 +288,54 @@
    "tier": "gdn_ceiling",
    "timeout_s": 920
   },
+  "grid-mha-dqk64_L16384_lr1e-02_s0": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-mha-dqk64_L16384_lr1e-02_s1": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-mha-dqk64_L16384_lr1e-02_s2": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-mha-dqk64_L16384_lr3e-03_s0": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-mha-dqk64_L16384_lr3e-03_s1": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-mha-dqk64_L16384_lr3e-03_s2": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
   "grid-rla-square-nc1024_L1024_st262144_lr1e-02_s0": {
    "chunk_epochs": 20,
    "chunks": 1,
@@ -479,6 +527,198 @@
    "epochs": 20,
    "tier": "gdn_ceiling",
    "timeout_s": 920
+  },
+  "grid-routed-arm1-nc16384_L16384_st4194304_lr1e-02_s0": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-routed-arm1-nc16384_L16384_st4194304_lr1e-02_s1": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-routed-arm1-nc16384_L16384_st4194304_lr1e-02_s2": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-routed-arm1-nc16384_L16384_st4194304_lr3e-03_s0": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-routed-arm1-nc16384_L16384_st4194304_lr3e-03_s1": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-routed-arm1-nc16384_L16384_st4194304_lr3e-03_s2": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-routed-arm1-nc65536_L65536_st16777216_lr1e-02_s0": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 5888.0,
+   "epochs": 20,
+   "tier": "diag64k",
+   "timeout_s": 11776
+  },
+  "grid-routed-arm1-nc65536_L65536_st16777216_lr1e-02_s1": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 5888.0,
+   "epochs": 20,
+   "tier": "diag64k",
+   "timeout_s": 11776
+  },
+  "grid-routed-arm1-nc65536_L65536_st16777216_lr1e-02_s2": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 5888.0,
+   "epochs": 20,
+   "tier": "diag64k",
+   "timeout_s": 11776
+  },
+  "grid-routed-arm1-nc65536_L65536_st16777216_lr3e-03_s0": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 5888.0,
+   "epochs": 20,
+   "tier": "diag64k",
+   "timeout_s": 11776
+  },
+  "grid-routed-arm1-nc65536_L65536_st16777216_lr3e-03_s1": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 5888.0,
+   "epochs": 20,
+   "tier": "diag64k",
+   "timeout_s": 11776
+  },
+  "grid-routed-arm1-nc65536_L65536_st16777216_lr3e-03_s2": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 5888.0,
+   "epochs": 20,
+   "tier": "diag64k",
+   "timeout_s": 11776
+  },
+  "grid-routed-arm3-nc16384_L16384_st4194304_lr1e-02_s0": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-routed-arm3-nc16384_L16384_st4194304_lr1e-02_s1": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-routed-arm3-nc16384_L16384_st4194304_lr1e-02_s2": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-routed-arm3-nc16384_L16384_st4194304_lr3e-03_s0": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-routed-arm3-nc16384_L16384_st4194304_lr3e-03_s1": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-routed-arm3-nc16384_L16384_st4194304_lr3e-03_s2": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 1472.0,
+   "epochs": 20,
+   "tier": "diag16k",
+   "timeout_s": 2944
+  },
+  "grid-routed-arm3-nc65536_L65536_st16777216_lr1e-02_s0": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 5888.0,
+   "epochs": 20,
+   "tier": "diag64k",
+   "timeout_s": 11776
+  },
+  "grid-routed-arm3-nc65536_L65536_st16777216_lr1e-02_s1": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 5888.0,
+   "epochs": 20,
+   "tier": "diag64k",
+   "timeout_s": 11776
+  },
+  "grid-routed-arm3-nc65536_L65536_st16777216_lr1e-02_s2": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 5888.0,
+   "epochs": 20,
+   "tier": "diag64k",
+   "timeout_s": 11776
+  },
+  "grid-routed-arm3-nc65536_L65536_st16777216_lr3e-03_s0": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 5888.0,
+   "epochs": 20,
+   "tier": "diag64k",
+   "timeout_s": 11776
+  },
+  "grid-routed-arm3-nc65536_L65536_st16777216_lr3e-03_s1": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 5888.0,
+   "epochs": 20,
+   "tier": "diag64k",
+   "timeout_s": 11776
+  },
+  "grid-routed-arm3-nc65536_L65536_st16777216_lr3e-03_s2": {
+   "chunk_epochs": 1,
+   "chunks": 20,
+   "epoch_seconds": 5888.0,
+   "epochs": 20,
+   "tier": "diag64k",
+   "timeout_s": 11776
   }
  },
  "config": "separation",
@@ -491,15 +731,45 @@
   "exclusive": false
  },
  "refused": {
-  "diag16k": "AttributeError: module 'fsla' has no attribute 'split_routing'",
-  "diag32k": "ValueError: spec 'fsla-separation' expanded to ZERO cells (tiers ['diag32k']). An empty grid is always a spec or tier-selection bug, refused.",
-  "diag64k": "AttributeError: module 'fsla' has no attribute 'split_routing'"
+  "diag32k": "ValueError: spec 'fsla-separation' expanded to ZERO cells (tiers ['diag32k']). An empty grid is always a spec or tier-selection bug, refused."
  },
  "spec": "separation",
  "tiers": {
-  "diag16k": [],
+  "diag16k": [
+   "grid-routed-arm1-nc16384_L16384_st4194304_lr3e-03_s0",
+   "grid-routed-arm1-nc16384_L16384_st4194304_lr1e-02_s0",
+   "grid-routed-arm1-nc16384_L16384_st4194304_lr3e-03_s1",
+   "grid-routed-arm1-nc16384_L16384_st4194304_lr1e-02_s1",
+   "grid-routed-arm1-nc16384_L16384_st4194304_lr3e-03_s2",
+   "grid-routed-arm1-nc16384_L16384_st4194304_lr1e-02_s2",
+   "grid-routed-arm3-nc16384_L16384_st4194304_lr3e-03_s0",
+   "grid-routed-arm3-nc16384_L16384_st4194304_lr1e-02_s0",
+   "grid-routed-arm3-nc16384_L16384_st4194304_lr3e-03_s1",
+   "grid-routed-arm3-nc16384_L16384_st4194304_lr1e-02_s1",
+   "grid-routed-arm3-nc16384_L16384_st4194304_lr3e-03_s2",
+   "grid-routed-arm3-nc16384_L16384_st4194304_lr1e-02_s2",
+   "grid-mha-dqk64_L16384_lr3e-03_s0",
+   "grid-mha-dqk64_L16384_lr1e-02_s0",
+   "grid-mha-dqk64_L16384_lr3e-03_s1",
+   "grid-mha-dqk64_L16384_lr1e-02_s1",
+   "grid-mha-dqk64_L16384_lr3e-03_s2",
+   "grid-mha-dqk64_L16384_lr1e-02_s2"
+  ],
   "diag32k": [],
-  "diag64k": [],
+  "diag64k": [
+   "grid-routed-arm1-nc65536_L65536_st16777216_lr3e-03_s0",
+   "grid-routed-arm1-nc65536_L65536_st16777216_lr1e-02_s0",
+   "grid-routed-arm1-nc65536_L65536_st16777216_lr3e-03_s1",
+   "grid-routed-arm1-nc65536_L65536_st16777216_lr1e-02_s1",
+   "grid-routed-arm1-nc65536_L65536_st16777216_lr3e-03_s2",
+   "grid-routed-arm1-nc65536_L65536_st16777216_lr1e-02_s2",
+   "grid-routed-arm3-nc65536_L65536_st16777216_lr3e-03_s0",
+   "grid-routed-arm3-nc65536_L65536_st16777216_lr1e-02_s0",
+   "grid-routed-arm3-nc65536_L65536_st16777216_lr3e-03_s1",
+   "grid-routed-arm3-nc65536_L65536_st16777216_lr1e-02_s1",
+   "grid-routed-arm3-nc65536_L65536_st16777216_lr3e-03_s2",
+   "grid-routed-arm3-nc65536_L65536_st16777216_lr1e-02_s2"
+  ],
   "gdn_ceiling": [
    "grid-gdn-wide-nc256_L256_st65536_lr3e-03_s0",
    "grid-gdn-wide-nc256_L256_st65536_lr1e-02_s0",

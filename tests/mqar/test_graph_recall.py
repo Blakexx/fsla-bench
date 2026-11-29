@@ -61,9 +61,9 @@ def _spec():
 
 
 #: the header's sizes net of the rungs a D=2 wiring has no uniform spelling at (N = 32 and N = 128: squares only)
-@pytest.mark.parametrize("tier,cells", [("decoupling", 36), ("resize", 28), ("overlap", 32),
-                                        ("decay", 32), ("reuse", 20), ("contract", 36),
-                                        ("cue_map", 32), ("attn_reference", 10),
+@pytest.mark.parametrize("tier,cells", [("decoupling", 28), ("resize", 22), ("overlap", 24),
+                                        ("reuse", 16), ("contract", 28),
+                                        ("cue_map", 24), ("attn_reference", 10),
                                         ("attn_capacity", 28)])
 def test_every_tier_is_the_size_its_header_states(tier, cells):
     """The header's arithmetic is a schedule commitment (each tier is one overnight unit on the local

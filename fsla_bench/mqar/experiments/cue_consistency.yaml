@@ -53,9 +53,6 @@
 #   recency component in its query, so attention > routed here is EXPECTED and is not a falsification
 #   — it is the priced regression toward attention's economics (theory notes §3b, position digits).
 #   FALSIFIED BY: accuracy that moves with N, or that does not track 1/m.
-#   NOT A CLAIM, RECORDED AS THE FOLLOW-UP: leaf-mass decay supplies exactly the recency signal these
-#   cells lack. No arm on the canonical slate carries it, so the decay-ON rescue is a follow-up cell,
-#   not a prediction of this grid.
 #
 # PREDICTED-4 (harmful vs harmless aliasing — the cleanest separation available).
 #   `partial-m4-consensus` has the SAME q, the SAME m = 4, the SAME marginalization width as
@@ -84,15 +81,15 @@
 #   value" as a positional contract — the contract table's first row). This is NOT an
 #   architecture-independent floor and must not be read as one; chance over the value pool is ~1/4096.
 #   An arm scoring near ceiling here WITHOUT a recency mechanism indicates a generator leak, and that
-#   reading is what makes the cell worth its 72 runs (54 in `knobs` + 18 in `contenders`).
+#   reading is what makes the cell worth its 60 runs (42 in `knobs` + 18 in `contenders`).
 #
 # PREDICTED-7 (capacity is not the axis). Across all seven conditions, both N rungs, PREDICTED no
 #   material N-dependence anywhere. Any condition whose accuracy moves with N contradicts the "at any
 #   N" clause of §7.1's second boundary and would mean this file is measuring capacity after all.
 # =============================================================================
 #
-# CELL COUNT — 450, arithmetic stated:
-#   tier `knobs`      (4 routed arms x 2 ncs + 1 attention) x 7 conditions x 2 lrs x 3 seeds = 378
+# CELL COUNT — 366, arithmetic stated:
+#   tier `knobs`      (3 routed arms x 2 ncs + 1 attention) x 7 conditions x 2 lrs x 3 seeds = 294
 #   tier `contenders` (3 methods x 1 shape x 1 nc)          x 4 conditions x 2 lrs x 3 seeds =  72
 # Same order as ood_recall (189) and two orders below law_grid (2448). Conditions are TRAINED
 # separately, never mixed and sliced apart: the claim is whether a given contract is servable, and a

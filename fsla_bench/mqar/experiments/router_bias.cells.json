@@ -1,5 +1,102 @@
 {
- "cells": {},
+ "cells": {
+  "grid-routed-d1bias0-nc128_LNone_st32768_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 32.361,
+   "epochs": 40,
+   "tier": "all",
+   "timeout_s": 2589
+  },
+  "grid-routed-d1bias0-nc128_LNone_st32768_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 32.361,
+   "epochs": 40,
+   "tier": "all",
+   "timeout_s": 2589
+  },
+  "grid-routed-d1bias0-nc128_LNone_st32768_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 32.361,
+   "epochs": 40,
+   "tier": "all",
+   "timeout_s": 2589
+  },
+  "grid-routed-d1bias0-nc128_LNone_st32768_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 32.361,
+   "epochs": 40,
+   "tier": "all",
+   "timeout_s": 2589
+  },
+  "grid-routed-d1bias0-nc128_LNone_st32768_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 32.361,
+   "epochs": 40,
+   "tier": "all",
+   "timeout_s": 2589
+  },
+  "grid-routed-d1bias0-nc128_LNone_st32768_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 32.361,
+   "epochs": 40,
+   "tier": "all",
+   "timeout_s": 2589
+  },
+  "grid-routed-d1bias1-nc128_LNone_st32768_lr1e-02_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 32.361,
+   "epochs": 40,
+   "tier": "all",
+   "timeout_s": 2589
+  },
+  "grid-routed-d1bias1-nc128_LNone_st32768_lr1e-02_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 32.361,
+   "epochs": 40,
+   "tier": "all",
+   "timeout_s": 2589
+  },
+  "grid-routed-d1bias1-nc128_LNone_st32768_lr1e-02_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 32.361,
+   "epochs": 40,
+   "tier": "all",
+   "timeout_s": 2589
+  },
+  "grid-routed-d1bias1-nc128_LNone_st32768_lr3e-03_s0": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 32.361,
+   "epochs": 40,
+   "tier": "all",
+   "timeout_s": 2589
+  },
+  "grid-routed-d1bias1-nc128_LNone_st32768_lr3e-03_s1": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 32.361,
+   "epochs": 40,
+   "tier": "all",
+   "timeout_s": 2589
+  },
+  "grid-routed-d1bias1-nc128_LNone_st32768_lr3e-03_s2": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 32.361,
+   "epochs": 40,
+   "tier": "all",
+   "timeout_s": 2589
+  }
+ },
  "config": "router_bias",
  "graph": {
   "archs": [
@@ -9,11 +106,22 @@
   "epoch_seconds": null,
   "exclusive": false
  },
- "refused": {
-  "all": "AttributeError: module 'fsla' has no attribute 'dense_routing'"
- },
+ "refused": {},
  "spec": "router_bias",
  "tiers": {
-  "all": []
+  "all": [
+   "grid-routed-d1bias0-nc128_LNone_st32768_lr3e-03_s0",
+   "grid-routed-d1bias0-nc128_LNone_st32768_lr1e-02_s0",
+   "grid-routed-d1bias0-nc128_LNone_st32768_lr3e-03_s1",
+   "grid-routed-d1bias0-nc128_LNone_st32768_lr1e-02_s1",
+   "grid-routed-d1bias0-nc128_LNone_st32768_lr3e-03_s2",
+   "grid-routed-d1bias0-nc128_LNone_st32768_lr1e-02_s2",
+   "grid-routed-d1bias1-nc128_LNone_st32768_lr3e-03_s0",
+   "grid-routed-d1bias1-nc128_LNone_st32768_lr1e-02_s0",
+   "grid-routed-d1bias1-nc128_LNone_st32768_lr3e-03_s1",
+   "grid-routed-d1bias1-nc128_LNone_st32768_lr1e-02_s1",
+   "grid-routed-d1bias1-nc128_LNone_st32768_lr3e-03_s2",
+   "grid-routed-d1bias1-nc128_LNone_st32768_lr1e-02_s2"
+  ]
  }
 }

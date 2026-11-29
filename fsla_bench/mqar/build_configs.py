@@ -43,9 +43,8 @@ Spec schema (see experiments/*.yaml):
                               # `common.make_graph_data` / `common.make_presence_data`.
   tiers: {"<id>": [arm, ...]} # `build_configs(spec, tiers)` selects them (default all); each a target of its own
   arm kinds:
-    {build: routed, instance, tag, n_heads?, d_v?, states_per_level?, decay?, router_bias?, lrs?, ncs?,
-     seq_lens?, conditions?, run_id?}      # instance: a wiring; decay: null or a fsla decay source as JSON
-                                           # ({type: LearnedDecay, ...}); router_bias: the route projection's bias
+    {build: routed, instance, tag, n_heads?, d_v?, states_per_level?, router_bias?, lrs?, ncs?,
+     seq_lens?, conditions?, run_id?}      # instance: a wiring; router_bias: the route projection's bias
         run_id template vars: {tag} {nc} {st} {lr:.0e} {seed} {d_model} {L} {alpha_cap} {cond}
         default: "grid-routed-{tag}-nc{nc}_L{L}_st{st}_lr{lr:.0e}_s{seed}"
     {build: baselines, methods: [..], shapes: [..]}
@@ -70,7 +69,7 @@ _ATTN_RUNID = "grid-mha-dqk{d_qk}_L{L}_lr{lr:.0e}_s{seed}"
 MIN_SEEDS = 3
 
 #: The fields a routed arm may carry; any other is refused rather than silently ignored.
-ROUTED_FIELDS = frozenset({"build", "instance", "tag", "n_heads", "d_v", "states_per_level", "decay", "router_bias",
+ROUTED_FIELDS = frozenset({"build", "instance", "tag", "n_heads", "d_v", "states_per_level", "router_bias",
                            "lrs", "ncs", "seq_lens", "conditions", "run_id"})
 
 
@@ -283,7 +282,7 @@ def build_configs(spec, tiers=None):
                 for nc in a_ncs:
                     try:
                         cell = cells.cell(arm["instance"], nc, widths=arm.get("states_per_level"),
-                                          decay=arm.get("decay"), bias=arm.get("router_bias", True))
+                                          bias=arm.get("router_bias", True))
                     except cells.NoSpelling as e:
                         # Structural, not a failure: a D=2 wiring has no spelling at N=2. Reported
                         # exactly like a baseline's kernel ceiling — an omitted cell with a reason.

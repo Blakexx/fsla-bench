@@ -43,8 +43,7 @@ def _spec():
     return load_spec(os.path.join(here, "presence_grid.yaml"))
 
 
-@pytest.mark.parametrize("tier,cells", [("presence16", 48), ("presence64", 48),
-                                        ("attn_capacity", 60), ("presence_decay16", 36)])
+@pytest.mark.parametrize("tier,cells", [("presence16", 36), ("presence64", 36), ("attn_capacity", 60)])
 def test_every_tier_is_the_size_its_header_states(tier, cells):
     """The header's arithmetic is a schedule commitment (each tier is an overnight unit on the local
     card). If a tier silently doubles, the night it was planned for is not the night it takes."""
@@ -65,16 +64,14 @@ def test_the_slate_is_the_three_wirings_plus_the_control_plus_an_attention_colum
             assert kinds == {"attn"}
             continue
         assert kinds == {"routed"}, f"{tier} carries a non-routed arm"
-        #: the decay column carries the three structured wirings only (d1's dense write would decay everything every step)
-        slate = set(CANONICAL_WIRINGS) - ({"fsla-d1-dense"} if "decay" in tier else set())
-        assert {a["instance"] for a in arms} == slate, f"{tier} is not the slate"
+        assert {a["instance"] for a in arms} == set(CANONICAL_WIRINGS), f"{tier} is not the slate"
 
 
 def test_the_N_ladders_are_pointed_at_the_solved_demand():
     """chi = the pool size, so a ladder entirely above (or below) it cannot see a collapse threshold.
     The routed floor N = 16 (the pre-K31 engine's readout tile) means the chi = 16 tier can only run AT the demand
-    and upward, which is stated in the file; the chi = 64 tier must genuinely bracket, since it is
-    where the crossing is measured."""
+    and upward, which is stated in the file; the chi = 64 tier, where the crossing is measured, brackets it on the
+    square rungs 64 and 256 (N = 32 and 128 have no two-level uniform spelling: the amendment of 2026-08-15)."""
     spec = _spec()
     conds = {c["tag"]: c for c in spec["conditions"]}
     for tier, arms in spec["tiers"].items():
@@ -87,7 +84,7 @@ def test_the_N_ladders_are_pointed_at_the_solved_demand():
                 assert max(ncs) >= chi, f"{tier}/{tag}: ladder {ncs} ends below chi={chi}"
                 assert min(ncs) <= chi, f"{tier}/{tag}: ladder {ncs} starts above chi={chi}"
     k64 = list(spec["tiers"]["presence64"])
-    assert all(min(a["ncs"]) < 64 for a in k64), "the resize tier must bracket chi from BELOW"
+    assert all(a["ncs"] == [64, 256] for a in k64), "the resize tier brackets chi = 64 on its square rungs"
 
 
 def test_the_attention_axis_sweeps_d_qk_over_three_distinct_demands():
