@@ -216,7 +216,7 @@
     },
     "@@fsla_devtools+//bazel:extensions.bzl%environment": {
       "general": {
-        "bzlTransitiveDigest": "ylxZ8ZtSOH8YZ7nniJSOA+/xxrbcKwfuz4bgs6bq1LM=",
+        "bzlTransitiveDigest": "m/gqzutsRdHUgWmZ7gCcmSPd/xBswG+WLuggQYnNlQY=",
         "usagesDigest": "xgX/LT/TVTouERN29HPr9PZ2cBoi24rUoXke2HDLTqs=",
         "recordedInputs": [
           "REPO_MAPPING:,bench_pypi rules_python++pip+bench_pypi",
@@ -238,6 +238,7 @@
             "attributes": {
               "lock": "@@//:requirements.lock",
               "requirements": "@@rules_python++pip+bench_pypi//:requirements.bzl",
+              "own_hub": false,
               "interpreter": "@@rules_python++python+python_3_11_x86_64-unknown-linux-gnu//:python",
               "devtools": true,
               "packages": [
@@ -254,6 +255,7 @@
             "attributes": {
               "lock": "@@//:research.lock",
               "requirements": "@@rules_python++pip+research_pypi//:requirements.bzl",
+              "own_hub": false,
               "interpreter": "@@rules_python++python+python_3_11_x86_64-unknown-linux-gnu//:python",
               "devtools": true,
               "packages": [
@@ -269,6 +271,7 @@
             "attributes": {
               "lock": "@@fsla_devtools++environment+candidate//:requirements.lock",
               "requirements": "@@rules_python++pip+candidate_pypi//:requirements.bzl",
+              "own_hub": false,
               "interpreter": "@@rules_python++python+python_3_11_x86_64-unknown-linux-gnu//:python",
               "devtools": false,
               "packages": [
@@ -282,6 +285,7 @@
             "attributes": {
               "lock": "@@fsla_devtools++environment+reference//:requirements.lock",
               "requirements": "@@rules_python++pip+reference_pypi//:requirements.bzl",
+              "own_hub": false,
               "interpreter": "@@rules_python++python+python_3_11_x86_64-unknown-linux-gnu//:python",
               "devtools": false,
               "packages": [
