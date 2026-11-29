@@ -160,7 +160,7 @@ config's `workspace.devtools`, else `fsla-devtools` beside this checkout).
 
 ## Publishing
 
-This repository is developed in public: `Blakexx/fsla-bench` is the development repository, with its whole history. The
+This repository is developed in public, with its whole history. The
 commit and push hooks run fsla-devtools' tripwire over what a change adds, under `.github/declarations.json`.
 
 ## Images
