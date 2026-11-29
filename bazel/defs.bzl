@@ -60,7 +60,7 @@ def measure_memory(name, **kwargs):
     _measure_memory(name = name, workspace = native.module_name(), venv = VENV, **kwargs)
 
 def device_session(name, **kwargs):
-    """A session as a device action, routed by its needs, stored by its run at the session's label."""
+    """A session as a device action, routed by its needs, stored by its store step at the session's label (`bazel build`)."""
     _device_session(name = name, venv = VENV, **kwargs)
 
 def diff_verdict(name, **kwargs):
@@ -72,7 +72,8 @@ def diff_test(name, **kwargs):
     _diff_test(name = name, venv = VENV, **kwargs)
 
 def results_store(name, **kwargs):
-    """A build output's record, on the bench environment, stored at this target's label."""
+    """A build output's record, on the bench environment: `bazel build` stores it at this target's label through the
+    store step (fsla-devtools' README.md#the-store-step), unless the store holds it."""
     _results_store(name = name, workspace = native.module_name(), venv = VENV, python = Label("@bench_env//:python"),
                    **kwargs)
 

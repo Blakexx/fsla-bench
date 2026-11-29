@@ -3,7 +3,7 @@
 # module docstring). Design of record: the V3 capacity-theory notes of 2026-07-29,
 # "THE PRESENCE-RECALL TASK" (user, ratified 2026-08-03).
 #
-#   bazel run //mqar:presence_grid.presence16 --repo_env=FSLA_CANDIDATE=<fsla checkout>   # one tier, on this card
+#   bazel build //mqar:presence_grid.presence16 --repo_env=FSLA_CANDIDATE=<fsla checkout>   # one tier, on this card
 #
 # *** NOT DISPATCHED. Training is PARKED until the CUDA engine is complete, including the native
 # *** backward ([[cuda-engine-first-kill-triton]]). This file is the instrument, ready to run; the

@@ -1,7 +1,7 @@
 # THE LAW GRID — the small-scale two-factor design that tests the capacity theory's boundaries.
 # Built 2026-08-02 (Phase 1.4a). Expanded by fsla_bench.mqar.build_configs; a tier is its own target.
 #
-#   bazel run //mqar:law_grid --repo_env=FSLA_CANDIDATE=<fsla checkout>
+#   bazel build //mqar:law_grid --repo_env=FSLA_CANDIDATE=<fsla checkout>
 #
 # ------------------------------------------------------------------------------------------------
 # WHAT THIS GRID IS FOR

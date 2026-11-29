@@ -2,7 +2,7 @@
 # Built 2026-08-02. Data generator: `chromatic_recall.data.graph_recall` (construction -> graph table in its
 # module docstring). Runs LOCALLY, one tier per night:
 #
-#   bazel run //mqar:graph_grid.decoupling --repo_env=FSLA_CANDIDATE=<fsla checkout>   # one tier, on this card
+#   bazel build //mqar:graph_grid.decoupling --repo_env=FSLA_CANDIDATE=<fsla checkout>   # one tier, on this card
 #
 # ------------------------------------------------------------------------------------------------
 # WHAT THIS GRID IS FOR

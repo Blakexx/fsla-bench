@@ -1,6 +1,6 @@
 # THE SEPARATION CELLS — the N = L diagonal at 16K-64K. Specced 2026-08-02 (Phase 1.4b).
 #
-#   bazel run //mqar:separation --repo_env=FSLA_CANDIDATE=<fsla checkout>        # RENTED A100-class only; see the cost note below
+#   bazel build //mqar:separation --repo_env=FSLA_CANDIDATE=<fsla checkout>        # RENTED A100-class only; see the cost note below
 #
 # ------------------------------------------------------------------------------------------------
 # WHAT THESE CELLS ARE

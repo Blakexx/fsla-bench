@@ -4,7 +4,7 @@
 # defined by the retired `state_norm='kappa'`. The question the
 # spec asks is architecture-independent, so it survives with the V3 slate; the old rows do not.
 #
-#   bazel run //mqar:dmodel64 --repo_env=FSLA_CANDIDATE=<fsla checkout>
+#   bazel build //mqar:dmodel64 --repo_env=FSLA_CANDIDATE=<fsla checkout>
 #
 # WHY IT IS WORTH KEEPING ALONGSIDE law_grid.yaml: the law grid holds the backbone fixed and moves
 # N and L. This spec moves the BACKBONE against a fixed large N — the "is routed state a substitute

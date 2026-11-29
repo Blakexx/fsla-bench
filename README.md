@@ -81,14 +81,14 @@ For each grid (`mqar/grids.bzl`), every target manual:
 |---|---|
 | `//mqar:<config>/<run_id>.c<k>` | chunk k, a device action (fsla-devtools' `device_routing`): its needs `[arch]` (and `gpu_exclusive` where the spec asks), its stated timeout, routed by Bazel to the first platform that serves them |
 | `//mqar:<config>/<run_id>` | the cell's row, from its last chunk, on the host platform |
-| `//mqar:<config>`, `//mqar:<config>.<tier>` | `bazel run` trains what is not cached and stores every row (`results_store`) |
+| `//mqar:<config>`, `//mqar:<config>.<tier>` | `bazel build` trains what is not cached and stores every row through the store step (`results_store`, fsla-devtools' README.md#the-store-step) |
 | `//mqar:<config>.best` | each cell's last state, its `best.pt` the best-by-validation model |
 
 ```bash
-bazel run //mqar:canonical --repo_env=FSLA_CANDIDATE=<fsla checkout>             # the grid: train what is missing, store
-bazel run //mqar:graph_grid.decoupling --repo_env=FSLA_CANDIDATE=<fsla checkout> # one tier (sm_86: this machine's card)
-bazel run //mqar:chain_smoke --repo_env=FSLA_CANDIDATE=<fsla checkout>           # the graph's path end to end, on the CPU
-bazel build //mqar:canonical.best --repo_env=FSLA_CANDIDATE=<fsla checkout>      # the best checkpoints
+bazel build //mqar:canonical --repo_env=FSLA_CANDIDATE=<fsla checkout>             # the grid: train what is missing, store
+bazel build //mqar:graph_grid.decoupling --repo_env=FSLA_CANDIDATE=<fsla checkout> # one tier (sm_86: this machine's card)
+bazel build //mqar:chain_smoke --repo_env=FSLA_CANDIDATE=<fsla checkout>           # the graph's path end to end, on the CPU
+bazel build //mqar:canonical.best --repo_env=FSLA_CANDIDATE=<fsla checkout>        # the best checkpoints
 bazel run //:bench_python -- -m fsla_bench.mqar.analysis.graph --config graph_grid
 ```
 
@@ -133,7 +133,7 @@ the lock and packages its bundle ships (`candidate_env`, `reference_env`), their
 attention reference in one interleaved session per group of central cells and arm set, each with its null gate, a
 memory pass a group, and the diffs of the surfaces both commits export; every result stored. Each session is also a
 device session, `<target>.store`, measured as an action on a platform its needs (`sm_90a`, `gpu_exclusive`) route it
-to and stored by its run; a diff over a side on the device is a device action too (`needs`), its verdict a build output
+to and stored by its store step, the one action that writes into the store; a diff over a side on the device is a device action too (`needs`), its verdict a build output
 on the platform its needs route it to. See [`fsla_bench/measure/README.md`](fsla_bench/measure/README.md). A command naming the candidate builds its bundle first;
 the reference's is built on its first miss; the gate reads the bundles the checkout's pointers name:
 

@@ -9,7 +9,7 @@ reference (`attention.py`); it defines no measurement of fsla's.
     bazel run //measure:null_<group>_<arms> --repo_env=FSLA_CANDIDATE=<fsla checkout>      # its null gate
     bazel run //measure:memory_<group> --repo_env=FSLA_CANDIDATE=<fsla checkout>           # each member alone
     bazel run //measure:session_<...> --repo_env=FSLA_CANDIDATE=... -- --no-store          # measure, store nothing
-    bazel run //measure:session_<...>.store --repo_env=FSLA_CANDIDATE=...                  # on a platform its needs route to
+    bazel build //measure:session_<...>.store --repo_env=FSLA_CANDIDATE=...                # on a platform its needs route to
     bazel test //measure:diffs --repo_env=FSLA_CANDIDATE=<fsla checkout>                   # the verdicts across commits
     bazel query //measure:all --repo_env=FSLA_CANDIDATE=<fsla checkout>                    # every target
 
@@ -51,8 +51,9 @@ whose gate found one. One MEMORY pass a group (`memory_<group>`) takes each memb
 Each of them is also a DEVICE SESSION, `<target>.store` (fsla-devtools' `device_session`, README.md#device-sessions
 there): its needs are `TIMING_NEEDS` (`measure/sessions.bzl`: `sm_90a` and `gpu_exclusive`, the measurements' rule --
 no clock lock, since every session claims `unlocked`, and no counters), so `bazel build` measures it as an action on the
-first platform that serves them (a rented H100 through the router, never this machine's card) and `bazel run` stores
-its sample at the session's own label. A machine that serves no such platform refuses it by name.
+first platform that serves them (a rented H100 through the router, never this machine's card) and its store step
+stores the sample at the session's own label, once. A machine that serves no such platform, or mounts no store,
+refuses it by name.
 
 ## The diffs
 

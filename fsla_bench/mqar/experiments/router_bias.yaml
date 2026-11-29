@@ -3,7 +3,7 @@
 # every published FSLA cell (`fsla_bench.models.fsla.Cell`) pins it True, which until now was an UNTESTED pin. The
 # pre-V3 arm (`fsla-rla-kappa-asym`) is retired; the ablation is re-run on the flagship wiring.
 #
-#   bazel run //mqar:router_bias --repo_env=FSLA_CANDIDATE=<fsla checkout>
+#   bazel build //mqar:router_bias --repo_env=FSLA_CANDIDATE=<fsla checkout>
 #
 # Paired cells: identical preset, identical N, identical LR, `router_bias` False vs True, three
 # seeds. The pairing is what makes it an ablation — nothing else moves. Run on ARM 1 (the flagship

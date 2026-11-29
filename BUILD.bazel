@@ -136,7 +136,7 @@ hermetic_test(
         ":tests_mqar",
         "//measure:bundle",
         "//measure:gate",
-        "//mqar:chain_smoke",
+        "//mqar:chain_smoke.rows",
     ],
     #: and the hermetic sandbox `.bazelrc` turns on: its flags, its mounts, every opt-out
     sandbox = True,

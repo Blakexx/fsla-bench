@@ -2,8 +2,8 @@
 the fsla bundles (`@candidate`, `@reference`: fsla-devtools' `bundle` tag) and the bench's own attention reference.
 
 Each session, null gate and memory pass is also a DEVICE SESSION (`<target>.store`, fsla-devtools' `device_session`):
-built on the platform its needs (`TIMING_NEEDS`) route it to, stored by its run at the session's own label; the bare
-target is the session run on this machine.
+built on the platform its needs (`TIMING_NEEDS`) route it to, stored by its store step at the session's own label; the
+bare target is the session run on this machine.
 
 For each group and each arm set it times together, ONE SESSION (`session_<group>_<arms>`) over every bundle's entry of
 those arms on the group's cells and the attention reference's, the candidate's clock reader proving the clock; its

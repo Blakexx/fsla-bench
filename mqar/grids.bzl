@@ -8,7 +8,8 @@ unsuffixed targets', each other's `<config>.<arch>` -- and each cell (its run_id
                            chunk k-1 its input; `cpu` is Bazel's host platform, no device
     <grid>/<run_id>        the cell's row, from its last chunk
 and for the grid and each of its tiers:
-    <grid>[.<tier>]        `bazel run` trains what is not cached and stores every row at its own label (results_store)
+    <grid>[.<tier>]        `bazel build` trains what is not cached and stores every row at its own label (results_store,
+                           through the store step)
     <grid>[.<tier>].rows   the rows alone (`bazel build`)
     <grid>.best            each cell's last state, its best.pt the best-by-validation model
 
@@ -43,7 +44,8 @@ def _grid(name, manifest, arch):
     for group, members in sorted(groups.items()):
         if not members:
             continue  #: a tier the manifest refused declares no cell, so no store
-        native.filegroup(name = group + ".rows", srcs = members, tags = ["manual"])
+        #: the root package's hermetic check reads a grid's rows (its store target is compatible only where a store is)
+        native.filegroup(name = group + ".rows", srcs = members, tags = ["manual"], visibility = ["//:__pkg__"])
         results_store(name = group, src = ":%s.rows" % group, inputs = ["//:mqar_package", "@candidate//:tree"],
                       tags = ["manual"], visibility = ["//:__pkg__"])
     native.filegroup(name = name + ".best", srcs = lasts, tags = ["manual"])

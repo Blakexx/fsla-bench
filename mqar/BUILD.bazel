@@ -2,7 +2,7 @@
 (`grids.bzl`), read from the manifests (`fsla_bench/mqar/cells.py`, whose tool and check are the root package's, so a
 manifest out of shape never stops its own rewrite).
 
-    bazel run //mqar:<config> --repo_env=FSLA_CANDIDATE=PATH        # train what is not cached, store every row
+    bazel build //mqar:<config> --repo_env=FSLA_CANDIDATE=PATH      # train what is not cached, store every row
     bazel run //:mqar_cells -- write <config>                        # (re)write a spec's manifest
 """
 
