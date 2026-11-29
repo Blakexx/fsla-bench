@@ -18,6 +18,7 @@ opt-einsum==3.4.0
 wandb==0.28.0
 datasets==5.0.0
 pandas==3.0.3
-# the build backend the pinned packages build with, against this environment (`isolated_builds = False`)
+# setuptools and wheel: the build backend the pinned packages were built with when the store built the environment;
+# nothing builds them now (each is its source tree, linked), and the lock keeps them until it is next compiled
 setuptools==84.2.1
 wheel==0.48.0

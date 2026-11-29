@@ -3,7 +3,7 @@
 A GROUP is a selection of central cells (`fsla_devtools.cells`) and its relation: `holds`, the claim in words; `equal`,
 the parameters every cell of the group carries with one value; and `together`, the arm sets each timed in one session
 over the group's cells, in every checkout a run measures. `check` holds a group to its claim against the central
-registry. Bazel reads this file: the bench's `groups` extension (`bazel/groups.bzl`) runs `described()` and writes the
+registry. Bazel reads this file: the bench's `groups` extension (`bazel/private/groups.bzl`) runs `described()` and writes the
 groups as Starlark (`@bench_groups//:groups.bzl`), which the sessions' macro (`measure/sessions.bzl`) declares targets
 over -- a group that breaks its claim fails the fetch.
 

@@ -2,8 +2,7 @@
 file, so their files are this package's)."""
 
 load("@bench_env//:flags.bzl", "VENV")
-load("@fsla_devtools//bazel:hermetic.bzl", "hermetic_test")
-load("@fsla_devtools//bazel:rules.bzl", "bazel_version_test")
+load("@fsla_devtools//bazel:defs.bzl", "bazel_version_test", "hermetic_test", "starlark_layout_test")
 load("//bazel:defs.bzl", "bench_python", "docrefs_test", "research_python", "tree_part", "tree_test")
 
 exports_files([
@@ -87,6 +86,14 @@ bazel_version_test(
     version = ".bazelversion",
 )
 
+#: THE STARLARK LAYOUT LINT (fsla-devtools' `starlark_layout_test`): the tree's .bzl keep the standard layout --
+#: bazel/defs.bzl only wraps and re-exports, each of the bench's own rules and extensions a file of bazel/private/
+starlark_layout_test(
+    name = "starlark_layout",
+    size = "small",
+    venv = VENV,
+)
+
 #: THE HERMETIC CHECK (fsla-devtools' `hermetic_test`): the gate's checks and the runs read whole -- no machine path, no
 #: machine tool but fsla-devtools' default allowlist's -- with the lockfile, `.bazelrc` and the repository rules'
 #: Starlark (`bazel/groups.bzl` among them); the measurements by the bench's bundle and the gate's sessions (their members:
@@ -108,9 +115,12 @@ hermetic_test(
         ":research_python",
         ":ruff",
         ":ruff_e3",
+        ":starlark_layout",
         "//measure:bundle",
         "//measure:gate",
     ],
+    #: and the hermetic sandbox `.bazelrc` turns on: its flags, its mounts, every opt-out
+    sandbox = True,
     venv = VENV,
 )
 
@@ -125,6 +135,7 @@ test_suite(
         ":records",
         ":ruff",
         ":ruff_e3",
+        ":starlark_layout",
     ],
 )
 

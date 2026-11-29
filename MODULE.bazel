@@ -10,76 +10,171 @@ bazel_dep(name = "bazel_skylib", version = "1.9.2")
 bazel_dep(name = "fsla_devtools", version = "0.1.0")
 git_override(
     module_name = "fsla_devtools",
-    commit = "6781f2a752a4a95ce7566fd2b05942e0c27ffcb1",
+    commit = "237dea5883810f9e504f4f6de80b437636c94f39",
     remote = "https://github.com/Blakexx/fsla-devtools.git",
 )
 
-#: THE ENVIRONMENTS (fsla-devtools' environment extension): the pinned uv; `bench_env`, the fork's stack on fsla's
-#: torch, which the gate, the tests and the local runs import; `research_env`, the baselines' stack (torch 2.6, the
-#: flash-attn wheel, upstream fla); the tracked tree. The packages no index serves are pinned by public commit.
-environment = use_extension("@fsla_devtools//bazel:environment.bzl", "environment")
-environment.pinned(
-    name = "uv",
-    build = 'exports_files(["{binary}"], visibility = ["//visibility:public"])\n',
-    pin = "@fsla_devtools//pins:uv_pin.json",
-)
+#: the environments' and the graph's actions' interpreter: rules_python's hermetic CPython at fsla-devtools' version
+#: (3.11), a download by digest; its host form, standard library only, runs the repository rules' scripts
+bazel_dep(name = "rules_python", version = "2.4.6")
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(python_version = "3.11")
+use_repo(python, "python_3_11_host", "python_3_11_x86_64-unknown-linux-gnu")
+
+#: THE ENVIRONMENTS (fsla-devtools' environment extension), each composed in the graph from a lock's wheels (a hub below)
+#: and source packages: `bench_env`, the fork's stack on fsla's torch, which the gate, the tests and the local runs
+#: import; `research_env`, the baselines' stack (torch 2.6, the flash-attn wheel, upstream fla); `candidate_env` and
+#: `reference_env`, each fsla bundle's own, from the lock and the packages (fsla_devtools at the bundle's pin) its
+#: bundle ships. The packages no index serves are pinned by public commit (the archives below).
+environment = use_extension("@fsla_devtools//bazel:extensions.bzl", "environment")
 environment.python(
     name = "bench_env",
-    #: zoology's build imports torch: the packages build against the environment
-    isolated_builds = False,
-    index = "https://download.pytorch.org/whl/cu130",
+    interpreter = "@python_3_11_x86_64-unknown-linux-gnu//:python",
     lock = "//:requirements.lock",
     packages = [
-        "flash-linear-attention @ git+https://github.com/Blakexx/flash-linear-attention@a9a5c3dfd1b5e0335e8ee07ba96923fcb6afc0ed",
-        "zoology @ git+https://github.com/Blakexx/fsla-zoology@8befca418e90ae0bf6fe45fb892d8eae885169f2",
-        "chromatic-recall @ git+https://github.com/Blakexx/chromatic-recall@ffdd03b3582b6c82af27fa00f19950c1378e652e",
-        "fleet @ git+https://github.com/Blakexx/fleet@b205ce9c2397c18d56be730e8a406662812b7d10",
+        "@fla//:package",
+        "@zoology//:package",
+        "@chromatic_recall//:package",
+        "@fleet//:package",
     ],
-    uv = "@uv//:uv",
-    uv_pin = "@fsla_devtools//pins:uv_pin.json",
+    requirements = "@bench_pypi//:requirements.bzl",
 )
 environment.python(
     name = "research_env",
-    isolated_builds = False,
-    index = "https://download.pytorch.org/whl/cu124",
+    interpreter = "@python_3_11_x86_64-unknown-linux-gnu//:python",
     lock = "//:research.lock",
     packages = [
-        "zoology @ git+https://github.com/Blakexx/fsla-zoology@8befca418e90ae0bf6fe45fb892d8eae885169f2",
-        "chromatic-recall @ git+https://github.com/Blakexx/chromatic-recall@ffdd03b3582b6c82af27fa00f19950c1378e652e",
-        "fleet @ git+https://github.com/Blakexx/fleet@b205ce9c2397c18d56be730e8a406662812b7d10",
+        "@zoology//:package",
+        "@chromatic_recall//:package",
+        "@fleet//:package",
     ],
-    uv = "@uv//:uv",
-    uv_pin = "@fsla_devtools//pins:uv_pin.json",
+    requirements = "@research_pypi//:requirements.bzl",
+)
+environment.python(
+    name = "candidate_env",
+    devtools = False,
+    interpreter = "@python_3_11_x86_64-unknown-linux-gnu//:python",
+    lock = "@candidate//:requirements.lock",
+    packages = ["@candidate//:packages"],
+    requirements = "@candidate_pypi//:requirements.bzl",
+)
+environment.python(
+    name = "reference_env",
+    devtools = False,
+    interpreter = "@python_3_11_x86_64-unknown-linux-gnu//:python",
+    lock = "@reference//:requirements.lock",
+    packages = ["@reference//:packages"],
+    requirements = "@reference_pypi//:requirements.bzl",
 )
 environment.tree(name = "bench_tree")
 environment.docrefs(name = "docrefs")
 #: THE CELLS every session runs on, the central registry's (`@fsla_cells//:<cell>`, `@fsla_cells//:cells.bzl`)
 environment.cells(
     name = "fsla_cells",
-    uv = "@uv//:uv",
-    uv_pin = "@fsla_devtools//pins:uv_pin.json",
+    python = "@python_3_11_host//:python",
 )
 
 #: THE BUNDLES (fsla-devtools' `bundle` tag): fsla's timing entries, clock reader and diff sides, each built in its own
-#: workspace by its own pins and consumed here, so two commits are entries of ONE session. The CANDIDATE is the fsla
-#: checkout a run names (`--repo_env=FSLA_CANDIDATE=PATH`: a module names no machine path), built in place; the
-#: REFERENCE is a commit of fsla, moved like a pin.
+#: workspace by its own pins through the front door (`bazel --bundle NAME [PATH]`), kept by content in the machine's
+#: bundle cache and read here through this checkout's pointer, so two commits are entries of ONE session. The CANDIDATE
+#: is the fsla checkout a run names (`--repo_env=FSLA_CANDIDATE=PATH`, which builds its bundle first: a module names no
+#: machine path); the REFERENCE is a commit of fsla, moved like a pin, built on its first miss. Each runs on its
+#: environment above.
 environment.bundle(
     name = "candidate",
-    uv = "@uv//:uv",
-    uv_pin = "@fsla_devtools//pins:uv_pin.json",
+    environment = "candidate_env",
+    python = "@python_3_11_host//:python",
     worktree_env = "FSLA_CANDIDATE",
 )
 environment.bundle(
     name = "reference",
-    commit = "14daa4d062a3348c12fbbe6dba03ebc210ca2d46",
+    commit = "2d22803e89a22c2bba9c48251ea9dcc005b42e22",
+    environment = "reference_env",
+    python = "@python_3_11_host//:python",
     remote = "https://github.com/Blakexx/fsla.git",
-    uv = "@uv//:uv",
-    uv_pin = "@fsla_devtools//pins:uv_pin.json",
 )
-use_repo(environment, "bench_env", "bench_tree", "candidate", "docrefs", "fsla_cells", "reference", "research_env", "uv")
+use_repo(environment, "bench_env", "bench_tree", "candidate", "candidate_env", "docrefs", "fsla_cells", "reference", "reference_env", "research_env")
+
+#: THE LOCKS' WHEELS, one repository each, fetched by Bazel's downloader against the lock's hashes and held once in the
+#: shared repository cache (so a bundle's torch, fsla's, is stored once with the bench's); torch from the index each lock
+#: was compiled against (only it serves the `+cuXXX` wheels), the indexes searched one at a time, in their order (a
+#: parallel search reads a new server's facts back other than the lock's); namespace packages as their wheels ship them,
+#: every wheel's files merged by its environment (fsla-devtools' `py_environment`). The bundles' hubs read the locks
+#: their bundles ship: a bundle whose lock moved is a lock update here (`bazel mod deps --lockfile_mode=update`).
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.parse(
+    enable_implicit_namespace_pkgs = True,
+    extra_pip_args = ["--extra-index-url", "https://download.pytorch.org/whl/cu130"],
+    hub_name = "bench_pypi",
+    parallel_download = False,
+    python_version = "3.11",
+    requirements_lock = "//:requirements.lock",
+)
+pip.parse(
+    enable_implicit_namespace_pkgs = True,
+    extra_pip_args = ["--extra-index-url", "https://download.pytorch.org/whl/cu124"],
+    hub_name = "research_pypi",
+    parallel_download = False,
+    python_version = "3.11",
+    requirements_lock = "//:research.lock",
+)
+pip.parse(
+    enable_implicit_namespace_pkgs = True,
+    #: fsla's toolkit pin's torch index (fsla's tools/toolchains/cu13.json `torch_index`)
+    extra_pip_args = ["--extra-index-url", "https://download.pytorch.org/whl/cu130"],
+    hub_name = "candidate_pypi",
+    parallel_download = False,
+    python_version = "3.11",
+    requirements_lock = "@candidate//:requirements.lock",
+)
+pip.parse(
+    enable_implicit_namespace_pkgs = True,
+    extra_pip_args = ["--extra-index-url", "https://download.pytorch.org/whl/cu130"],
+    hub_name = "reference_pypi",
+    parallel_download = False,
+    python_version = "3.11",
+    requirements_lock = "@reference//:requirements.lock",
+)
+use_repo(pip, "bench_pypi", "candidate_pypi", "reference_pypi", "research_pypi")
+
+#: THE PINNED PACKAGES no index serves, each at its public commit's archive by digest: its package directory, linked into
+#: the environments file by file -- the fla fork, the zoology fork (its `fsla-pins` merge commit), chromatic-recall, fleet
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "fla",
+    build_file_content = 'filegroup(name = "package", srcs = glob(["fla/**"]), visibility = ["//visibility:public"])\n',
+    sha256 = "19e66f2d34e440c12c535301ea1c4295287d98d384cd207865271784a0326942",
+    strip_prefix = "flash-linear-attention-a9a5c3dfd1b5e0335e8ee07ba96923fcb6afc0ed",
+    urls = ["https://github.com/Blakexx/flash-linear-attention/archive/a9a5c3dfd1b5e0335e8ee07ba96923fcb6afc0ed.tar.gz"],
+)
+
+http_archive(
+    name = "zoology",
+    build_file_content = 'filegroup(name = "package", srcs = glob(["zoology/**"]), visibility = ["//visibility:public"])\n',
+    sha256 = "9641e1a8b8661b41972227ef9b34c8dd885ce950373772c7505ebe907ee645ff",
+    strip_prefix = "fsla-zoology-8befca418e90ae0bf6fe45fb892d8eae885169f2",
+    urls = ["https://github.com/Blakexx/fsla-zoology/archive/8befca418e90ae0bf6fe45fb892d8eae885169f2.tar.gz"],
+)
+
+http_archive(
+    name = "chromatic_recall",
+    build_file_content = 'filegroup(name = "package", srcs = glob(["chromatic_recall/**"]), visibility = ["//visibility:public"])\n',
+    sha256 = "fc4ab18b6389b35cc80b7af162665094f07c6b7dbce79af097c26782de5c7c62",
+    strip_prefix = "chromatic-recall-ffdd03b3582b6c82af27fa00f19950c1378e652e",
+    urls = ["https://github.com/Blakexx/chromatic-recall/archive/ffdd03b3582b6c82af27fa00f19950c1378e652e.tar.gz"],
+)
+
+http_archive(
+    name = "fleet",
+    build_file_content = 'filegroup(name = "package", srcs = glob(["fleet/**"]), visibility = ["//visibility:public"])\n',
+    sha256 = "d006e75c16b8079baea1434cda8fdf54de5dffcd6a3f8d175712d6a67d87d891",
+    strip_prefix = "fleet-b205ce9c2397c18d56be730e8a406662812b7d10",
+    urls = ["https://github.com/Blakexx/fleet/archive/b205ce9c2397c18d56be730e8a406662812b7d10.tar.gz"],
+)
 
 #: THE GROUPS (`fsla_bench/measure/groups.py`) as Starlark, checked against the central registry, for the sessions'
 #: macro (`measure/sessions.bzl`)
-groups = use_extension("//bazel:groups.bzl", "groups")
+groups = use_extension("//bazel:private/groups.bzl", "groups")
 use_repo(groups, "bench_groups")

@@ -1,7 +1,7 @@
 # `fsla_bench.measure` — two fsla commits and the libraries they are compared against, measured in one session
 
 The local measurement tier of fsla-bench. Its targets are `measure/` at the repository's root, over fsla-devtools'
-measurement rules (`bazel/measure.bzl`): every session is fsla-devtools' session program (`fsla_devtools.timing`), and
+measurement rules (`bazel/defs.bzl`): every session is fsla-devtools' session program (`fsla_devtools.timing`), and
 every input is a central cell (`fsla_devtools.cells`). This package holds the groups (`groups.py`) and the attention
 reference (`attention.py`); it defines no measurement of fsla's.
 
@@ -34,7 +34,7 @@ own stopwatch: one JSON line of what it built and its calls' milliseconds.
 A GROUP is a selection of central cells and its relation, as code: what it holds (`L1024-N65536-dv64`: 1024 tokens,
 value width 64, FSLA's state N = 65536, attention one bf16 head), the parameters its cells share, and the arm sets it
 times together. `check` refuses a group whose cells break its claim; Bazel reads the groups through the bench's
-`groups` extension (`bazel/groups.bzl`, `described()`), so a broken group fails the fetch. `GATE` names the groups whose
+`groups` extension (`bazel/private/groups.bzl`, `described()`), so a broken group fails the fetch. `GATE` names the groups whose
 sessions `//measure:gate` builds.
 
 For each group and arm set, one SESSION (`session_<group>_<arms>`): every bundle's entry of those arms on the group's

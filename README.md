@@ -77,8 +77,9 @@ GPUs. It reads this machine's environment:
 ## Local runs
 
 Everything runs through Bazel (`bazel run`, its arguments after `--`, in this checkout), on one of the workspace's two
-environments. Each is built once from its lock into the machine's shared store (`MODULE.bazel`), with the packages no
-index serves pinned by their public commits:
+environments. Each is composed in the graph (`MODULE.bazel`, fsla-devtools' `python` tag) from its lock's wheels --
+one repository a wheel, fetched against the lock's hashes and held once in the shared repository cache -- and the
+packages no index serves, pinned by their public commits' archives:
 
 | Environment | Its stack | Its interpreter |
 |---|---|---|
@@ -103,14 +104,21 @@ bazel run //:bench_python -- -m fsla_bench.mqar.analysis.graph --config graph_gr
 
 The measurement suite is Bazel targets (`measure/`, over fsla-devtools' measurement rules): two fsla BUNDLES -- the
 `candidate`, the fsla checkout a run names, and the `reference`, a commit `MODULE.bazel` pins -- each built in its own
-workspace by its own pins (fsla-devtools' `bundle` tag), their timing entries beside fsla-bench's attention reference in
-one interleaved session per group of central cells and arm set, each with its null gate, a memory pass a group, and the
-diffs of the surfaces both commits export; every result stored. See
-[`fsla_bench/measure/README.md`](fsla_bench/measure/README.md):
+workspace by its own pins through the front door, kept by content in the machine's bundle cache and read here through
+this checkout's pointer (fsla-devtools' `bundle` tag, its README's #bundles), each on an environment composed here from
+the lock and packages its bundle ships (`candidate_env`, `reference_env`), their timing entries beside fsla-bench's
+attention reference in one interleaved session per group of central cells and arm set, each with its null gate, a
+memory pass a group, and the diffs of the surfaces both commits export; every result stored. See
+[`fsla_bench/measure/README.md`](fsla_bench/measure/README.md). A command naming the candidate builds its bundle first;
+the reference's is built on its first miss; the gate reads the bundles the checkout's pointers name:
 
 ```bash
 bazel run //measure:session_layer-alt-entmax1.5-64x64-T2048_entmax_solve --repo_env=FSLA_CANDIDATE=<fsla checkout>
+bazel --bundle candidate <fsla checkout>      # the candidate's bundle alone, and this checkout pointed at it
 ```
+
+The bundles' wheels are this workspace's: their hubs (`candidate_pypi`, `reference_pypi`) read the locks the bundles
+ship, so a bundle whose lock moved is a lock update here (`bazel mod deps --lockfile_mode=update`).
 
 Local numbers are engineering gates. Citable numbers come from rented runs.
 
@@ -142,7 +150,8 @@ references (`//:docrefs`,
 fsla-devtools' `fsla_devtools.docrefs`: every citation these docs make of the tree pinned in `references.lock.json` and
 read against its target), on the bench environment, and the hermetic check (`//:hermetic`, fsla-devtools'
 `hermetic_test`: no machine path or machine tool in any action of the gate's checks, the runs, the bench's bundle or the
-gate's sessions, beyond fsla-devtools' allowlist). The commit hook (`.githooks/pre-commit` -> `bazel/bazel --commit-gate`, fsla-devtools' commit gate) runs
+gate's sessions, beyond fsla-devtools' allowlist, and every action in the hermetic sandbox `.bazelrc` turns on), and the
+Starlark layout lint (`//:starlark_layout`). The commit hook (`.githooks/pre-commit` -> `bazel/bazel --commit-gate`, fsla-devtools' commit gate) runs
 it on the commit as git will write it.
 
 Bazel is fsla's pinned bazelisk (a fsla checkout's `python3 tools/bootstrap.py` links it), and it runs through this
