@@ -21,14 +21,21 @@ keys and values written into the cache's tail -- the layer level, the side an FS
 `heads` overrides the cell's heads (a layer's projection is one GEMM for all of them). Without parameters the call is
 the whole causal sequence from zero tokens, N = L's whole-sequence case.
 
+THE DECODED TOKEN (parameter `decode`): the cell's tokens are a sequence of `T`, and the call decodes its LAST one --
+its query attends over the cache of all `T` keys (bottom-right causal, so over every one): without `hidden` the cell's
+own last query over its own keys and values; with `hidden` that one token's hidden state `[batch, 1, h]` projected by
+the QKV GEMM for every head, its key and value written at the cache's last place and its query attending, over a cache
+of `T - 1` keys drawn as a context's are -- the layer level, beside an FSLA layer's decoded token (fsla's
+`layer_decode`). `context` is then the cell's (`T - 1`) and is not given.
+
 Which attention cell stands beside which FSLA cells is a group's (`groups.py`).
 """
 from __future__ import annotations
 
 #: the parameters the entry reads: the context T, the hidden width h (0: attention alone), the heads (the cell's when
-#: 0), and the flash implementation torch is to dispatch to (`FA3` on Hopper, `FA4` on Blackwell; torch's own FA2 when
-#: absent)
-PARAMS = ("context", "hidden", "heads", "impl")
+#: 0), the flash implementation torch is to dispatch to (`FA3` on Hopper, `FA4` on Blackwell; torch's own FA2 when
+#: absent), and whether the call decodes the cell's last token alone (`decode`, 1)
+PARAMS = ("context", "hidden", "heads", "impl", "decode")
 
 
 def flash(cell, params):
@@ -51,6 +58,10 @@ def flash(cell, params):
     if unknown:
         raise ValueError(f"the attention reference reads {PARAMS}, got {unknown}")
     context, hidden = int(params.get("context", 0)), int(params.get("hidden", 0))
+    decode = int(params.get("decode", 0))
+    if decode not in (0, 1) or (decode and context):
+        raise ValueError(f"`decode` is 0 or 1, and a decoded token's context is its cell's tokens less one (no "
+                         f"`context`): got decode {decode}, context {context}")
     heads = int(params.get("heads", 0)) or cell.H
     if context < 0 or hidden < 0 or heads < 1:
         raise ValueError(f"context and hidden are counts, heads at least 1: got {context}, {hidden}, {heads}")
@@ -69,6 +80,8 @@ def flash(cell, params):
     elif current_flash_attention_impl() is not None:
         raise ValueError(f"this process dispatches flash to {current_flash_attention_impl()}: name it as `impl`")
     c, dv, b = cell.tokens, cell.dv, cell.B
+    if decode:
+        c, context = 1, cell.tokens - 1
     dtype = cell.torch_dtype
     q, k, v = realize(cell) if heads == cell.H else (None, None, None)
     generator = torch.Generator(device="cuda").manual_seed(cell.seed + 1)
@@ -76,10 +89,13 @@ def flash(cell, params):
     def draw(*shape, scale=1.0):
         return (torch.randn(*shape, device="cuda", dtype=torch.float32, generator=generator) * scale).to(dtype)
 
-    if context or hidden:
+    if decode and not hidden:
+        #: the cell's own last query over its own keys and values
+        cache_k, cache_v, q = k, v, q[:, :, -1:].contiguous()
+    elif context or hidden:
         cache_k = draw(b, heads, context + c, dv)
         cache_v = draw(b, heads, context + c, dv)
-        if q is not None:
+        if q is not None and not decode:
             cache_k[:, :, context:] = k
             cache_v[:, :, context:] = v
     if hidden:
@@ -91,7 +107,7 @@ def flash(cell, params):
     #: allocates an uninitialized c x (T + c) host tensor (36 GB at T = 1M, c = 16K)
     def attend(query):
         with torch.no_grad(), sdpa_kernel(SDPBackend.FLASH_ATTENTION):
-            if not (context or hidden):
+            if not (context or hidden or decode):
                 return F.scaled_dot_product_attention(q, k, v, is_causal=cell.causal)
             return torch.ops.aten._scaled_dot_product_flash_attention(query, cache_k, cache_v, 0.0,
                                                                       is_causal=cell.causal, return_debug_mask=False,
@@ -123,8 +139,9 @@ def flash(cell, params):
     #: entries of one level or refuses. With `hidden` the entry holds its projection too (2026-10-18).
     built = {"cell": cell.name, "level": "layer", "library": "torch", "torch": torch.__version__, "backend": "flash",
              "implementation": current_flash_attention_impl() or "FA2", "tokens": c, "context": context,
-             "hidden": hidden, "projection": "cublas" if hidden else None, "d_v": dv, "heads": heads, "batch": b,
-             "dtype": DTYPES[cell.dtype], "causal": cell.causal, "mask": "bottom-right" if (context or hidden) else "full",
+             "hidden": hidden, "decode": bool(decode), "projection": "cublas" if hidden else None, "d_v": dv,
+             "heads": heads, "batch": b, "dtype": DTYPES[cell.dtype], "causal": cell.causal,
+             "mask": "bottom-right" if (context or hidden or decode) else "full",
              "device": torch.cuda.get_device_name(0)}
     return Timed(call=call, built=built, instrument="cuda_events")
 
