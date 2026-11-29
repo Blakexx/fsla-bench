@@ -154,7 +154,7 @@ gate's sessions, beyond fsla-devtools' allowlist, and every action in the hermet
 Starlark layout lint (`//:starlark_layout`). The commit hook (`.githooks/pre-commit` -> `bazel/bazel --commit-gate`, fsla-devtools' commit gate) runs
 it on the commit as git will write it.
 
-Bazel is fsla's pinned bazelisk (a fsla checkout's `python3 tools/bootstrap.py` links it), and it runs through this
+Bazel is the pinned bazelisk (`python3 bazel/bazel --bootstrap`, fsla-devtools' bootstrap, links it), and it runs through this
 checkout's front door (`bazel/bazel`), which runs fsla-devtools' from the machine's fsla-devtools checkout (the dev
 config's `workspace.devtools`, else `fsla-devtools` beside this checkout).
 

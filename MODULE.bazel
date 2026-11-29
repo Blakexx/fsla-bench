@@ -10,7 +10,7 @@ bazel_dep(name = "bazel_skylib", version = "1.9.2")
 bazel_dep(name = "fsla_devtools", version = "0.1.0")
 git_override(
     module_name = "fsla_devtools",
-    commit = "130cb197f0f728055dea80b034dab4f9c7988dcb",
+    commit = "acc0aaf96243609098a87670d09f4eed1d4d12b5",
     remote = "https://github.com/Blakexx/fsla-devtools.git",
 )
 
@@ -127,7 +127,7 @@ pip.parse(
 )
 pip.parse(
     enable_implicit_namespace_pkgs = True,
-    #: fsla's toolkit pin's torch index (fsla's tools/toolchains/cu13.json `torch_index`)
+    #: the toolkit pin's torch index (fsla-devtools' pins/cuda_toolkit_pin.json `torch_index`)
     extra_pip_args = ["--extra-index-url", "https://download.pytorch.org/whl/cu130"],
     hub_name = "candidate_pypi",
     parallel_download = False,
