@@ -48,15 +48,8 @@ def _spec():
 def test_every_tier_is_the_size_its_header_states(tier, cells):
     """The header's arithmetic is a schedule commitment (each tier is an overnight unit on the local
     card). If a tier silently doubles, the night it was planned for is not the night it takes."""
-    import os
-
     from fsla_bench.mqar.build_configs import build_configs
-    old = os.environ.get("GRID_TIERS")
-    os.environ["GRID_TIERS"] = tier
-    try:
-        configs, _ = build_configs(_spec())
-    finally:
-        os.environ.pop("GRID_TIERS") if old is None else os.environ.update(GRID_TIERS=old)
+    configs, _ = build_configs(_spec(), [tier])
     assert len(configs) == cells
 
 
@@ -134,11 +127,8 @@ def test_the_attention_column_runs_each_condition_at_its_routed_length():
 def test_every_run_id_parses_for_the_analysis():
     """The analysis keys its rows off the run_id, so a template change the parser does not know
     about would silently produce an empty headline table rather than an error."""
-    import os
-
     from fsla_bench.mqar.analysis.graph import parse_run_id
     from fsla_bench.mqar.build_configs import build_configs
-    os.environ["GRID_TIERS"] = "all"
     configs, _ = build_configs(_spec())
     tags = {c["tag"] for c in _spec()["conditions"]}
     for cfg in configs:

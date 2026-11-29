@@ -1,0 +1,26 @@
+# THE CHAIN SMOKE: the graph's path for a cell end to end on Bazel's host platform, no device -- a chain of two chunk
+# actions (data made by the first, the state handed to the second), the row, the store -- at a size a CPU trains in
+# a minute. Not a measurement: it proves the plumbing every grid shares (`bazel run //mqar:chain_smoke`).
+project_name: mqar-chain-smoke
+single_seed_rationale: "a plumbing check of the graph's chain, never a result: one draw is all it reads"
+backbone: {d_model: 32, vocab: 256, n_layers: 1, l_max: 128}
+data:
+  train_batch: 32
+  test_batch: 32
+  cache_dir: /tmp/mqar-chain-smoke  # never read: a chunk makes its data in its own output
+  protocol: {train_kv: [4], test_seq_lens: [64], test_kv_by_len: {64: [4]}, train_examples: 256, test_examples: 64}
+train:
+  max_epochs: 4
+  chunk_epochs: 2
+  weight_decay: 0.0
+  seed: 0
+  early_stopping_threshold: 2.0
+  early_stopping_metric: valid/accuracy
+  slice_keys: [num_kv_pairs]
+lrs: [0.001]
+ncs: [16]
+seq_lens: [64]
+tiers:
+  attn:
+    - {build: attn}
+graph: {archs: [cpu]}

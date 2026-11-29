@@ -1,6 +1,6 @@
-"""THE SEED CONFIRMATION'S WINNERS: the best-max_acc run_id per (kernel, state rung) across every MQAR cell the fleet and
-the local grid stored (`fsla_bench.results.rows`), which `fsla_bench.mqar.experiments.seed_confirm` re-runs at extra
-seeds. Standard library and the store only: reading the winners trains nothing."""
+"""THE SEED CONFIRMATION'S WINNERS: the best-max_acc run_id per (kernel, state rung) across every MQAR cell the grids
+stored (`fsla_bench.results.rows`), which the seed confirmation's manifest re-runs at extra seeds
+(`fsla_bench.mqar.cells`). Standard library and the store only: reading the winners trains nothing."""
 from __future__ import annotations
 
 import re

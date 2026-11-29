@@ -2,7 +2,7 @@
 # scaling along its own natural axis, on the LITERATURE-STANDARD `ext` data protocol.
 # RE-PINNED 2026-08-02 (Phase 1.5) onto the V3 preset registry and the contender ladder.
 #
-#   python -m fsla_bench.fleet mqar canonical
+#   bazel run //mqar:canonical --repo_env=FSLA_CANDIDATE=<fsla checkout>
 #
 # RELATIONSHIP TO law_grid.yaml: this spec is the literature-protocol comparison point, not the law
 # test. It holds the `ext` preset fixed — the same train-short/test-long ladder the MQAR baselines
@@ -49,5 +49,3 @@ tiers:
   # dimension is the per-head key width, and d_qk = d_model // num_heads for zoology's MHA).
   "attn":
     - {build: attn, head_dims: [2, 4, 8, 16, 32]}
-fleet:                                   # launch knobs (fsla_bench.fleet.jobs.make_job)
-  env: {GRID_TIERS: "fsla"}              # which tier a box runs; manager queue matches

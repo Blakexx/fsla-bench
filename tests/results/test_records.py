@@ -1,24 +1,26 @@
-"""The bench's own records (`fsla_bench.results`) on a temporary store root: the fleet's sink and completion reader
-(`fsla_bench.fleet.jobs.fleet_store`) and the local grid's store (`fsla_bench.mqar.local_grid.grid_store`) write at their
-targets' labels, the cell named in the semantics; the readers (`fsla_bench.mqar.analysis.graph._load_rows`, and
-`fsla_bench.mqar.winners.pick_winners`, the winners `seed_confirm` re-runs) read both labels' samples of one bench and
-config, the newest per run id. `python -m unittest tests.results.test_records`"""
+"""The bench's MQAR records (`fsla_bench.results`) on a temporary store root, and the manifests' chunk plan
+(`fsla_bench.mqar.cells`). A grid's store target keeps one sample a row at its label (`@fsla_bench//mqar:<grid>`,
+`<grid>.<tier>`, `<grid>.<arch>...`); the readers (`fsla_bench.mqar.analysis.graph._load_rows`, and
+`fsla_bench.mqar.winners.pick_winners`, the winners the seed confirmation's manifest takes) read every label of one
+config, the newest ok row per run id, and never a refused cell's. A chunk holds as many epochs as fill the spec's chunk
+length at its expected epoch, and its timeout is twice its expected length, never under the floor.
+`python -m unittest tests.results.test_records`"""
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 from fsla_devtools.results import Store
 
-from fsla_bench.fleet.jobs import fleet_store
+from fsla_bench.mqar import cells
 from fsla_bench.mqar.analysis.graph import _load_rows
-from fsla_bench.mqar.local_grid import grid_store
 from fsla_bench.mqar.winners import pick_winners
-from fsla_bench.results import FLEET, LOCAL_GRID, completed
+from fsla_bench.results import MQAR, grid_of
 
 RID = "grid-routed-dense-nc64_L128_st100_lr1e-3_s0-base"
-CODE = {"fsla_bench": {"git_sha": "a" * 40, "diff_sha256": None}, "fsla": {"git_sha": "b" * 40, "diff_sha256": None}}
 
 
 class Records(unittest.TestCase):
@@ -27,41 +29,24 @@ class Records(unittest.TestCase):
         self.addCleanup(self._tmp.cleanup)
         self.root = Path(self._tmp.name) / "records"
 
-    def test_the_fleet_stores_each_pulled_row_once_at_its_label_and_a_cell_is_done_for_its_image(self):
-        store_result, done_ids = fleet_store("mqar", "canonical", "img:1", "mqar-canonical", root=self.root)
-        row = {"run_id": RID, "ok": True, "max_acc": 0.9}
-        store_result(row)
-        store_result(row)  #: pulled again: the same row is stored once
-        store_result({"run_id": "grid-mha-x", "ok": False, "error": "OOM"})
-        samples = Store(FLEET, self.root).samples()
-        self.assertEqual(sorted((s["semantics"]["cell"], s["ok"]) for s in samples), [("grid-mha-x", False), (RID, True)])
-        self.assertEqual({s["label"] for s in samples}, {FLEET})
-        self.assertEqual(samples[0]["semantics"].keys(), {"bench", "config", "cell", "image"})
-        self.assertEqual(done_ids(), {RID})  #: a failed cell is not done
-        _store, other_image = fleet_store("mqar", "canonical", "img:2", "mqar-canonical", root=self.root)
-        self.assertEqual(other_image(), set())  #: an image bump runs the grid again
-
-    def test_the_local_grid_stores_at_its_label_and_a_cell_is_done_for_its_code(self):
-        store, semantics = grid_store("canonical", CODE, root=self.root)
-        self.assertEqual(store.label, LOCAL_GRID)
-        self.assertFalse(completed(store, semantics(RID)))
-        store.put(semantics(RID), error="the cell reported ok=false")
-        self.assertFalse(completed(store, semantics(RID)))
-        store.put(semantics(RID), output={"run_id": RID, "ok": True, "max_acc": 0.5})
-        self.assertTrue(completed(store, semantics(RID)))
-        _other, moved = grid_store("canonical", {**CODE, "fsla": {"git_sha": "c" * 40, "diff_sha256": None}},
-                                   root=self.root)
-        self.assertFalse(completed(store, moved(RID)))  #: other code: not done
+    def put(self, label: str, row: dict, inputs: str = "a") -> None:
+        path = Path(self._tmp.name) / f"{row['run_id']}.json"
+        path.write_text(json.dumps(row))
+        Store(MQAR + label, self.root).put({"source": f"//mqar:{label}.rows", "file": path.name, "inputs": {"x": inputs}},
+                                          output_file=path, provenance={"run": "r"})
 
     def plant(self):
-        fleet_result, _done = fleet_store("mqar", "graph_grid", "img:1", "j", root=self.root)
-        fleet_result({"run_id": RID, "ok": True, "max_acc": 0.25})
-        store, semantics = grid_store("graph_grid", CODE, root=self.root)
-        store.put(semantics(RID), output={"run_id": RID, "ok": True, "max_acc": 0.75})  #: newer: it is the one read
-        other, other_semantics = grid_store("canonical", CODE, root=self.root)
-        other.put(other_semantics("grid-mha-y"), output={"run_id": "grid-mha-y", "ok": True, "max_acc": 0.5})
+        self.put("graph_grid", {"run_id": RID, "ok": True, "max_acc": 0.25})
+        self.put("graph_grid.sm_90a.decoupling", {"run_id": RID, "ok": True, "max_acc": 0.75}, inputs="b")  #: newer
+        self.put("graph_grid.reuse", {"run_id": "grid-routed-x-nc8_L64_st8_lr1e-3_s0-base", "ok": False,
+                                      "error": "AttributeError: fsla spells no split_routing"})
+        self.put("canonical", {"run_id": "grid-mha-y", "ok": True, "max_acc": 0.5})
 
-    def test_the_graph_reads_both_labels_of_its_config_the_newest_per_run_id(self):
+    def test_a_label_names_its_grid(self):
+        self.assertEqual(grid_of(MQAR + "graph_grid.sm_90a.decoupling"), "graph_grid")
+        self.assertEqual(grid_of(MQAR + "canonical"), "canonical")
+
+    def test_the_graph_reads_every_label_of_its_config_the_newest_ok_row_per_run_id(self):
         self.plant()
         self.assertEqual(_load_rows("graph_grid", self.root), [{"run_id": RID, "ok": True, "max_acc": 0.75}])
         self.assertEqual(_load_rows("presence_grid", self.root), [])
@@ -70,6 +55,29 @@ class Records(unittest.TestCase):
         self.plant()
         self.assertEqual(pick_winners(root=self.root), {RID, "grid-mha-y"})
         self.assertEqual(pick_winners({"grid-mha-y"}, root=self.root), {"grid-mha-y"})
+
+
+class ChunkPlan(unittest.TestCase):
+    @staticmethod
+    def cell(epochs=40, examples=20_000, batch=64, length=128):
+        data = SimpleNamespace(batch_size=batch, train_configs=[SimpleNamespace(num_examples=examples,
+                                                                                input_seq_len=length)])
+        return SimpleNamespace(max_epochs=epochs, data=data)
+
+    def test_a_chunk_fills_the_chunk_length_and_its_timeout_is_twice_its_expected_length(self):
+        graph = {**cells.DEFAULTS, "epoch_seconds": 300}
+        plan = cells._plan(self.cell(), None, graph)
+        self.assertEqual((plan["chunk_epochs"], plan["chunks"], plan["timeout_s"]), (9, 5, 2 * 9 * 300))
+
+    def test_a_spec_s_chunk_epochs_win_and_a_short_cell_is_one_chunk_under_the_floor(self):
+        plan = cells._plan(self.cell(epochs=4), 2, {**cells.DEFAULTS, "epoch_seconds": 1.0})
+        self.assertEqual((plan["chunk_epochs"], plan["chunks"], plan["timeout_s"]), (2, 2, cells.TIMEOUT_FLOOR_S))
+        whole = cells._plan(self.cell(examples=640), None, cells.DEFAULTS)
+        self.assertEqual((whole["chunks"], whole["epoch_seconds"]), (1, round(10 * cells.SEC_PER_STEP_L128, 3)))
+
+    def test_a_graph_block_naming_another_setting_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "timeout_s"):
+            cells.graph_settings({"project_name": "x", "graph": {"timeout_s": 3300}})
 
 
 if __name__ == "__main__":

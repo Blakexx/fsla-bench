@@ -83,8 +83,8 @@ TASKS = {
 
 
 def _load_rows(config: str, root=None):
-    """Every completed cell of the MQAR config the fleet and the local grid stored (`fsla_bench.results.rows`), the
-    newest sample per run_id."""
+    """Every completed cell of the MQAR config its grid stored (`fsla_bench.results.rows`), the newest sample per
+    run_id."""
     from fsla_bench.results import rows
 
     return rows("mqar", config, root)

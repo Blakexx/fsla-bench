@@ -1,0 +1,28 @@
+{
+ "cells": {
+  "grid-mha-dqk16_L64_lr1e-03_s0": {
+   "chunk_epochs": 2,
+   "chunks": 2,
+   "epoch_seconds": 0.046,
+   "epochs": 4,
+   "tier": "attn",
+   "timeout_s": 600
+  }
+ },
+ "config": "chain_smoke",
+ "graph": {
+  "archs": [
+   "cpu"
+  ],
+  "chunk_minutes": 45,
+  "epoch_seconds": null,
+  "exclusive": false
+ },
+ "refused": {},
+ "spec": "chain_smoke",
+ "tiers": {
+  "attn": [
+   "grid-mha-dqk16_L64_lr1e-03_s0"
+  ]
+ }
+}

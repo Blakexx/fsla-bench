@@ -1,8 +1,10 @@
 # fsla-bench
 
-FSLA's benchmarks and its local measurement suite. The benchmark (MQAR recall) is a declarative spec that the generic
-[`fleet`](https://github.com/Blakexx/fleet) package runs on rented GPUs. The measurement suite times two fsla commits
-against each other and the attention reference, and diffs their surfaces, on this machine. Every result goes through fsla-devtools' store, `fsla_devtools.results`.
+FSLA's benchmarks and its measurement suite, as Bazel targets. The benchmark (MQAR recall) is a declarative spec whose
+cells train as graph actions: each a chain of chunk actions routed by the GPU its spec needs -- this machine's card, or a
+rented one through fsla-devtools' router and its providers -- and stored on this machine. The measurement suite times
+two fsla commits against each other and the attention reference, and diffs their surfaces. Every result goes through
+fsla-devtools' store, `fsla_devtools.results`.
 
 The language-modeling, layer-performance and similarity benchmarks are archived at the tag
 `archive/pre-rebuild-2026-09-14`: layer performance is rebuilt on the measurement suite's timing sessions, and
@@ -14,10 +16,10 @@ are a thin wrapper over fsla. It never reaches into fsla's kernels:
 ```
 fsla-bench ──▶ fla           the fork's fsla branch: the FSLA layer and HF model (over fsla), and the baseline layers
            ──▶ zoology       MQAR's model and baselines (the fork's fsla-pins); its FSLAMixer wraps fla's FSLA
-           ──▶ chromatic-recall  the recall tasks (presence, graph, cue consistency) and the launcher MQAR runs through
-           ──▶ fleet         GPU orchestration
-           ──▶ fsla-devtools the result store's code (`fsla_devtools.results`), writing into fsla-results, the data
-           ──▶ fsla          (through fla; the measurement suite measures fsla commits as bundles, each built by its own pins)
+           ──▶ chromatic-recall  the recall tasks (presence, graph, cue consistency) and the trainer MQAR runs through
+           ──▶ fsla-devtools the graph's rules, the router and the GPU providers, and the result store's code
+                             (`fsla_devtools.results`), writing into fsla-results, the data
+           ──▶ fsla          as a bundle (`@candidate`), the fsla checkout a command names, built by its own pins
 ```
 
 ## Layout
@@ -25,14 +27,13 @@ fsla-bench ──▶ fla           the fork's fsla branch: the FSLA layer and HF
 ```
 fsla_bench/
   models/fsla.py        the FSLA arms: wirings and cells, built through fla; state read off the layer
-  fleet/                python -m fsla_bench.fleet (the launcher), jobs.py (Job factory + result sink),
-                        spec.py (spec loader), verify.py (the box boot gate)
-  mqar/                 job.py, run.py (box side), smoke.py, build_configs.py, local_grid.py (this machine's card),
-                        realized_state.py, analysis/graph.py, experiments/*.yaml
+  mqar/                 build_configs.py (a spec's cells), cells.py (the cell manifests), chunk.py (a cell's chunk and
+                        row), smoke.py, realized_state.py, winners.py, analysis/graph.py, experiments/*.yaml and their
+                        *.cells.json
   measure/              the measurement suite's groups and attention reference (measure/README.md)
+mqar/                   the grids' targets: every cell's chain of chunk actions, its row, each grid's store (grids.bzl)
 measure/                the measurement suite's targets: sessions, null gates, memory passes and diffs over the bundles
 tests/<area>/           one directory per area above
-docker/                 the fleet images
 ```
 
 ## The FSLA arms (`fsla_bench/models/fsla.py`)
@@ -51,28 +52,57 @@ fsla refuses, every build refuses with fsla's own error. Today that is prefill w
 training before its native backward, so every FSLA arm of every bench fails until fsla builds those passes. The
 baseline arms run.
 
-## The benchmarks
+## <a id="the-grids"></a>The grids
 
-An experiment is `<bench> <config>`: `fsla_bench/<bench>/experiments/<config>.yaml` is its single source of truth (the
-grid, the hyperparameters, and a `fleet:` block of dispatch knobs). The bench's `job.py` expands it into cell ids and
-a box-side command, and `fsla_bench.fleet.jobs.make_job` assembles the `fleet.Job`.
-
-| Bench | Measures | Specs |
-|---|---|---|
-| `mqar` | Recall accuracy at matched realized state: FSLA's wirings against zoology's baselines across N, L, learning rates and seeds. | `canonical`, `law_grid`, `graph_grid`, `presence_grid`, `cue_consistency`, `ood_recall`, `separation`, `dmodel64`, `router_bias`; `seed_confirm.py` (re-runs the winners at extra seeds) |
+An experiment is a spec, `fsla_bench/mqar/experiments/<config>.yaml`, its single source of truth: the grid, the
+hyperparameters, its tiers and its `graph:` block. Bazel declares a target a cell before it analyses anything, and a
+spec's expansion builds zoology's configs over fsla's arms, which no repository rule can run, so each spec's cells are a
+checked-in MANIFEST, `<config>.cells.json`, written from the spec and held to it by the gate (`//:mqar_cells_test`):
 
 ```bash
-bazel run //:fleet -- <fsla checkout> mqar canonical --boxes 6
+bazel run //:mqar_cells -- write canonical --repo_env=FSLA_CANDIDATE=<fsla checkout>   # after a spec changes
+bazel run //:mqar_cells -- write seed_confirm --base canonical --seeds 2024,777       # the stored winners, at more seeds
 ```
 
-The launcher runs CPU-only: it builds the job and coordinates the boxes over HTTP, and every run happens on the rented
-GPUs. It reads this machine's environment:
+A manifest names each cell (its run_id, the first tier holding it), its epochs E and its CHUNKS: a cell trains as a
+chain of K actions, chunk k training its epochs from the state chunk k-1 wrote (the model, AdamW's and the schedule's
+state, every RNG's) -- bit for bit the weights one run of E epochs trains (`tests/mqar/test_chunk.py`) -- so a lost box
+costs a chunk, not a cell. A chunk holds as many epochs as fill the spec's `graph.chunk_minutes` (45 by default: the
+training chain's rule, 30 to 60 minutes so a restart costs 1-2 %) at the epoch's expected seconds (`graph.epoch_seconds`,
+else the step model's: 11.5 ms a step at L = 128 on this machine's card, linear in L), unless `train.chunk_epochs` says;
+and its timeout is twice that length, which the action states for the router. A tier the code cannot expand is
+`refused` in the manifest, with the error, and declares no cell. A spec's `graph.archs` are the GPUs its cells run on
+(`sm_90a` by default; the first names the unsuffixed targets, each other `<config>.<arch>`; `cpu` is Bazel's host
+platform), and `graph.exclusive` gives its chunks the card to themselves.
 
-| Variable | Meaning |
+For each grid (`mqar/grids.bzl`), every target manual:
+
+| target | what it is |
 |---|---|
-| `FSLA_BENCH_CKPTS` | where pulled MQAR checkpoints live (required by jobs that pull checkpoints; no default) |
-| `FSLA_BENCH_RUNTIME` | fleet operational state (bad hosts, host state); default `fleet-runtime/` under the dev config's `host.build_cache`, never in the checkout |
-| `FSLA_BENCH_IMAGE`, `OFFER_QUERY`, `FLEET_PROVIDER` | override the spec's image, offer query and provider |
+| `//mqar:<config>/<run_id>.c<k>` | chunk k, a device action (fsla-devtools' `device_routing`): its needs `[arch]` (and `gpu_exclusive` where the spec asks), its stated timeout, routed by Bazel to the first platform that serves them |
+| `//mqar:<config>/<run_id>` | the cell's row, from its last chunk, on the host platform |
+| `//mqar:<config>`, `//mqar:<config>.<tier>` | `bazel run` trains what is not cached and stores every row (`results_store`) |
+| `//mqar:<config>.best` | each cell's last state, its `best.pt` the best-by-validation model |
+
+```bash
+bazel run //mqar:canonical --repo_env=FSLA_CANDIDATE=<fsla checkout>             # the grid: train what is missing, store
+bazel run //mqar:graph_grid.decoupling --repo_env=FSLA_CANDIDATE=<fsla checkout> # one tier (sm_86: this machine's card)
+bazel run //mqar:chain_smoke --repo_env=FSLA_CANDIDATE=<fsla checkout>           # the graph's path end to end, on the CPU
+bazel build //mqar:canonical.best --repo_env=FSLA_CANDIDATE=<fsla checkout>      # the best checkpoints
+bazel run //:bench_python -- -m fsla_bench.mqar.analysis.graph --config graph_grid
+```
+
+A cell is done when its row's action is cached for its inputs -- the spec, the bench's package, the candidate's tree,
+the platform -- so a new fsla commit trains the grid again and an unchanged one trains nothing. A cell fsla refuses (a
+pass it lacks, an arm it no longer spells) is an `ok: false` row, cached and stored like any; a fault (the device lost,
+out of memory, the chunk's own timeout) fails its action, so the same command trains it again. On this machine's card a
+chunk takes the GPU lock and caps its share of the card (0.65); a rented card is held by its platform. Which provider
+serves a platform is the machine config's (fsla-devtools' router); with none up, a GPU grid is refused by name.
+
+| Spec | Measures |
+|---|---|
+| `canonical`, `law_grid`, `graph_grid`, `presence_grid`, `cue_consistency`, `ood_recall`, `separation`, `dmodel64`, `router_bias` | recall accuracy at matched realized state: FSLA's wirings against zoology's baselines across N, L, learning rates and seeds |
+| `chain_smoke` | the graph's chain, the row and the store on the CPU: plumbing, never a result |
 
 ## Local runs
 
@@ -83,23 +113,16 @@ packages no index serves, pinned by their public commits' archives:
 
 | Environment | Its stack | Its interpreter |
 |---|---|---|
-| `bench_env` | torch 2.14 (CUDA 13.0, fsla's), the fla fork's fsla branch, zoology, chromatic-recall, fleet, fsla_devtools (`requirements.lock`) | `bazel run //:bench_python -- <args>` |
-| `research_env` | the baselines' stack: torch 2.6 (CUDA 12.4), flash-attn's release wheel, upstream fla 0.4.2, zoology, chromatic-recall, fleet (`research.lock`) | `bazel run //:research_python -- <args>` |
+| `bench_env` | torch 2.14 (CUDA 13.0, fsla's), the fla fork's fsla branch, zoology, chromatic-recall, fsla_devtools (`requirements.lock`) | `bazel run //:bench_python -- <args>` |
+| `research_env` | the baselines' stack: torch 2.6 (CUDA 12.4), flash-attn's release wheel, upstream fla 0.4.2, zoology, chromatic-recall (`research.lock`) | `bazel run //:research_python -- <args>` |
 
-fsla is never installed: a run that imports it (the arms registry does, so the launcher, the MQAR runs and the model
-tests) takes a fsla checkout as its first argument, with that checkout's library built (`bazel run //:library` there),
-and puts it on the path after this one. The MQAR smoke builds every arm on this machine's GPU and runs one step:
-
-```bash
-bazel run //:mqar_smoke -- <fsla checkout>
-```
-
-An MQAR-family grid small enough for this card runs one tier at a time through the fleet's own cell runner, and the
-graph and presence grids are read by their analysis:
+fsla is never installed: a run that imports it (the arms registry does, so the cells' chunks, the manifests' tool, the
+smoke and the model tests) reads it from the candidate bundle's tree (`@candidate//:tree`, the fsla checkout a command
+names with `--repo_env=FSLA_CANDIDATE=PATH`, built by its own pins), never a checkout on a path. The MQAR smoke builds
+every arm on this machine's GPU and runs one step:
 
 ```bash
-GRID_TIERS=decoupling bazel run //:mqar_local_grid -- <fsla checkout> --config graph_grid --dry-run
-bazel run //:bench_python -- -m fsla_bench.mqar.analysis.graph --config graph_grid
+bazel run //:mqar_smoke --repo_env=FSLA_CANDIDATE=<fsla checkout>
 ```
 
 The measurement suite is Bazel targets (`measure/`, over fsla-devtools' measurement rules): two fsla BUNDLES -- the
@@ -108,7 +131,9 @@ workspace by its own pins through the front door, kept by content in the machine
 this checkout's pointer (fsla-devtools' `bundle` tag, its README's #bundles), each on an environment composed here from
 the lock and packages its bundle ships (`candidate_env`, `reference_env`), their timing entries beside fsla-bench's
 attention reference in one interleaved session per group of central cells and arm set, each with its null gate, a
-memory pass a group, and the diffs of the surfaces both commits export; every result stored. See
+memory pass a group, and the diffs of the surfaces both commits export; every result stored. Each session is also a
+device session, `<target>.store`, measured as an action on a platform its needs (`sm_90a`, `gpu_exclusive`) route it
+to and stored by its run. See
 [`fsla_bench/measure/README.md`](fsla_bench/measure/README.md). A command naming the candidate builds its bundle first;
 the reference's is built on its first miss; the gate reads the bundles the checkout's pointers name:
 
@@ -120,32 +145,32 @@ bazel --bundle candidate <fsla checkout>      # the candidate's bundle alone, an
 The bundles' wheels are this workspace's: their hubs (`candidate_pypi`, `reference_pypi`) read the locks the bundles
 ship, so a bundle whose lock moved is a lock update here (`bazel mod deps --lockfile_mode=update`).
 
-Local numbers are engineering gates. Citable numbers come from rented runs.
+Numbers from this machine's card are engineering gates. Citable numbers come from rented cards, through the router.
 
 ## Results
 
 Every result is stored through `fsla_devtools.results` (fsla-devtools' store), in the data repository fsla-results (the
-checkout the dev config's `store.root` names), at the label of the target that produced it (`fsla_bench/results.py`):
-the fleet's rows at `@fsla_bench//:fleet`, the local MQAR grid's beside them at `@fsla_bench//:mqar_local_grid`, and the
-measurement suite at each storing target's own label (`@fsla_bench//measure:session_<group>_<arms>`, `null_...`,
-`memory_<group>`, `store_diff_<surface>`). A fleet job plugs the store into fleet's `store_result` sink and `done_ids`:
-each pulled row is a sample whose semantics are (bench, config, cell, image), stored once however often it is pulled
-again, and a cell is done when the current image's semantics have a sample with no error, so an image bump runs the
-grid again; the local grid's semantics name its checkouts instead of an image. Failures are samples too. The readers
-(`fsla_bench.mqar.analysis.graph`, the seed confirmation's winners) take both labels' samples of one bench and config,
-the newest per run id.
+checkout the dev config's `store.root` names), at the label of the target that produced it: each grid's rows at its
+store target's (`@fsla_bench//mqar:<config>`, `<config>.<tier>`, `<config>.<arch>...`: `fsla_bench/results.py`), one
+sample a row whose semantics are its file and the digests of what produced it (the bench's package and specs, the
+candidate's tree), stored once for that code; and the measurement suite at each storing target's own label
+(`@fsla_bench//measure:session_<group>_<arms>`, `null_...`, `memory_<group>`, `store_diff_<surface>`). Failures are
+samples too. The readers (`fsla_bench.mqar.analysis.graph`, the seed confirmation's winners) take every label of one
+config, the newest ok row per run id. Nothing is written on a box: a row reaches this machine as a build output, and
+the store target's run writes it.
 
 ## Tests and the gate
 
 Tests run per area. The GPU-heavy suites are never run unscoped:
 
 ```bash
-bazel run //:pytest -- <fsla checkout> tests/models
-bazel run //:pytest -- <fsla checkout> tests/mqar
+bazel run //:pytest --repo_env=FSLA_CANDIDATE=<fsla checkout> -- tests/models
+bazel run //:pytest --repo_env=FSLA_CANDIDATE=<fsla checkout> -- tests/mqar
 ```
 
 The gate is `bazel test //:gate`: ruff with fsla's rule set and its E30x spacing family over `fsla_bench` and `tests`,
-the records' writers and readers on a temporary store (`tests.results.test_records`), the declaration check, and the doc
+the records' readers on a temporary store and the manifests' chunk plan (`tests.results.test_records`), every manifest
+held to its spec (`//:mqar_cells_test`), the declaration check, and the doc
 references (`//:docrefs`,
 fsla-devtools' `fsla_devtools.docrefs`: every citation these docs make of the tree pinned in `references.lock.json` and
 read against its target), on the bench environment, and the hermetic check (`//:hermetic`, fsla-devtools'
@@ -162,14 +187,3 @@ checkout's front door (`bazel/bazel`, fsla-devtools' stub byte for byte, which `
 
 This repository is developed in public, with its whole history. The
 commit and push hooks run fsla-devtools' tripwire over what a change adds, under `.github/declarations.json`.
-
-## Images
-
-| Image | Dockerfile | Benchmarks |
-|---|---|---|
-| `blakeresearch/fsla-bench` | `docker/mqar.Dockerfile` | MQAR |
-
-It builds `FROM blakeresearch/fleet-base` and sets `FLEET_RUN_CMD` and `FLEET_VERIFY_CMD`
-(`python -m fsla_bench.fleet.verify`). `docker/build.sh mqar [--push] [--prune]` stages clean sources from the
-checkouts named by `FSLA_FLA_SRC`, `FSLA_ZOO_SRC` (the fork's `fsla-pins`) and `FSLA_RECALL_SRC` (chromatic-recall), each at its pinned commit. The images do not install fsla yet, and fla does not import
-without it, so no current image builds. The fleet base's torch is a CUDA 12.8 build.

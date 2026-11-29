@@ -2,8 +2,7 @@
 # Built 2026-08-02. Data generator: `chromatic_recall.data.graph_recall` (construction -> graph table in its
 # module docstring). Runs LOCALLY, one tier per night:
 #
-#   GRID_TIERS=decoupling flock /tmp/fsla_gpu.lock \
-#       python -m fsla_bench.mqar.local_grid --config graph_grid          # add --dry-run first
+#   bazel run //mqar:graph_grid.decoupling --repo_env=FSLA_CANDIDATE=<fsla checkout>   # one tier, on this card
 #
 # ------------------------------------------------------------------------------------------------
 # WHAT THIS GRID IS FOR
@@ -138,13 +137,13 @@
 # The brief for this instrument asked for 30-50 cells total; that is the size of ONE tier, and the
 # axes it also asked for (4 constructions + a resize + a mixed-lifetime cell + a decay axis, each
 # against 4 arms and an N ladder at 2 seeds) cannot be spent in under ~200 runs. The axes were kept
-# and the schedule was tiered rather than the design being trimmed to fit the number; `GRID_TIERS`
-# selects one night's worth, which is the existing house mechanism.
+# and the schedule was tiered rather than the design being trimmed to fit the number; a tier's
+# target (`//mqar:graph_grid.<tier>`) runs one night's worth.
 #
 # SCHEDULE — MEASURED, not assumed, and it contradicts the "one tier per night" plan for half the
 # tiers. A cell is 12520 optimizer steps (20k examples / batch 64 x 40 epochs) and the local card
 # (RTX 3080 Ti) runs 139 ms/step at L = 128, measured 2026-08-02 -> 29 min/cell at L = 128 and ~4x
-# that at L = 512. `python -m fsla_bench.mqar.local_grid --dry-run` prints the per-tier total; as it stands:
+# that at L = 512 (each chunk now records its epochs' seconds); as it stood:
 #     decoupling 23.2 h | reuse 15.5 h | cue_map 15.5 h        <- LOCAL: one long night each
 #     overlap 30.9 h | decay 30.9 h | attn_capacity 30.9 h     <- LOCAL only over two nights
 #     resize 77.3 h | contract 92.8 h | attn_reference 8.7 h   <- RENTAL class (L = 512)
@@ -343,5 +342,4 @@ tiers:
     - {build: attn, head_dims: [2, 4, 8, 16], conditions: [complete-k16, clustered-k16-m8]}
     - {build: attn, head_dims: [8, 16, 32], seq_lens: [512],
        conditions: [complete-k64, complete-k64-contract50]}
-fleet:
-  env: {GRID_TIERS: "decoupling"}        # LOCAL grid; this block only records the default tier
+graph: {archs: [sm_86, sm_90a]}                  # small enough for this machine's card; its tiers one at a time

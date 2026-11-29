@@ -3,8 +3,7 @@
 # module docstring). Design of record: the V3 capacity-theory notes of 2026-07-29,
 # "THE PRESENCE-RECALL TASK" (user, ratified 2026-08-03).
 #
-#   GRID_TIERS=presence16 flock /tmp/fsla_gpu.lock \
-#       python -m fsla_bench.mqar.local_grid --config presence_grid     # add --dry-run first
+#   bazel run //mqar:presence_grid.presence16 --repo_env=FSLA_CANDIDATE=<fsla checkout>   # one tier, on this card
 #
 # *** NOT DISPATCHED. Training is PARKED until the CUDA engine is complete, including the native
 # *** backward ([[cuda-engine-first-kill-triton]]). This file is the instrument, ready to run; the
@@ -242,7 +241,7 @@
 # dropping either would delete PREDICTED-3 rather than shrink it. The instrument floor costs
 # nothing extra — it is read off the WIDEST rung of the same d_qk ladder.
 #
-# SCHEDULE — re-derived from `python -m fsla_bench.mqar.local_grid --dry-run` on the local card (RTX 3080 Ti) at the
+# SCHEDULE — re-derived from the retired local grid's dry run on the local card (RTX 3080 Ti) at the
 # 3-rate bracket (2026-08-03), per-cell footprint and wall clock from the measured 139 ms/step at
 # L = 128:
 #   presence16 (L = 64)   72 cells, worst-cell peak 0.65 GiB, ~17.4 h
@@ -385,5 +384,4 @@ tiers:
        conditions: [presence-k16]}
     - {build: routed, instance: fsla-arm3-levelsplit, tag: arm3-mass, decay: {type: LearnedDecay},
        conditions: [presence-k16]}
-fleet:
-  env: {GRID_TIERS: "presence16"}        # LOCAL grid; this block only records the default tier
+graph: {archs: [sm_86, sm_90a]}                  # small enough for this machine's card; its tiers one at a time

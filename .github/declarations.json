@@ -12,7 +12,6 @@
     "MODULE.bazel.lock",
     "README.md",
     "bazel",
-    "docker",
     "pyproject.toml",
     "references.lock.json",
     "requirements.in",
@@ -21,6 +20,7 @@
     "research.lock",
     "fsla_bench",
     "measure",
+    "mqar",
     "tests"
   ],
   "allow": {}

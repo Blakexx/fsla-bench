@@ -1,0 +1,19 @@
+{
+ "cells": {},
+ "config": "dmodel64",
+ "graph": {
+  "archs": [
+   "sm_90a"
+  ],
+  "chunk_minutes": 45,
+  "epoch_seconds": null,
+  "exclusive": false
+ },
+ "refused": {
+  "all": "AttributeError: module 'fsla' has no attribute 'split_routing'"
+ },
+ "spec": "dmodel64",
+ "tiers": {
+  "all": []
+ }
+}

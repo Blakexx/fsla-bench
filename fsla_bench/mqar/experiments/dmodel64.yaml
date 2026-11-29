@@ -4,7 +4,7 @@
 # defined by the retired `state_norm='kappa'`. The question the
 # spec asks is architecture-independent, so it survives with the V3 slate; the old rows do not.
 #
-#   python -m fsla_bench.fleet mqar dmodel64
+#   bazel run //mqar:dmodel64 --repo_env=FSLA_CANDIDATE=<fsla checkout>
 #
 # WHY IT IS WORTH KEEPING ALONGSIDE law_grid.yaml: the law grid holds the backbone fixed and moves
 # N and L. This spec moves the BACKBONE against a fixed large N — the "is routed state a substitute
@@ -37,4 +37,3 @@ tiers:
     # Matched-state monoliths at d_model=64 — does routing beat them at tiny width?
     - {build: baselines, methods: [rla, gla], shapes: [wide, square], ncs: [256],
        run_id: "grid-{method}-{shape}-d{d_model}-nc{nc}_L{L}_st{st}_lr{lr:.0e}_s{seed}"}
-fleet: {batch: 1, per_batch_timeout: 18000}   # high-N cells run ~hours

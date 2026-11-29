@@ -10,7 +10,7 @@ bazel_dep(name = "bazel_skylib", version = "1.9.2")
 bazel_dep(name = "fsla_devtools", version = "0.1.0")
 git_override(
     module_name = "fsla_devtools",
-    commit = "05e8a996277a0ce92090300fe7fa83d52571c022",
+    commit = "d8c54ede124227b4e50d442e59603d879d9db812",
     remote = "https://github.com/Blakexx/fsla-devtools.git",
 )
 
@@ -36,7 +36,6 @@ environment.python(
         "@fla//:package",
         "@zoology//:package",
         "@chromatic_recall//:package",
-        "@fleet//:package",
     ],
     requirements = "@fsla_pypi//:requirements.bzl",
 )
@@ -47,7 +46,6 @@ environment.python(
     packages = [
         "@zoology//:package",
         "@chromatic_recall//:package",
-        "@fleet//:package",
     ],
     requirements = "@research_pypi//:requirements.bzl",
     own_hub = True,
@@ -145,7 +143,7 @@ pip.parse(
 use_repo(pip, "candidate_pypi", "fsla_pypi", "reference_pypi", "research_pypi")
 
 #: THE PINNED PACKAGES no index serves, each at its public commit's archive by digest: its package directory, linked into
-#: the environments file by file -- the fla fork, the zoology fork (its `fsla-pins` merge commit), chromatic-recall, fleet
+#: the environments file by file -- the fla fork, the zoology fork (its `fsla-pins` merge commit), chromatic-recall
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 http_archive(
@@ -172,15 +170,12 @@ http_archive(
     urls = ["https://github.com/Blakexx/chromatic-recall/archive/ffdd03b3582b6c82af27fa00f19950c1378e652e.tar.gz"],
 )
 
-http_archive(
-    name = "fleet",
-    build_file_content = 'filegroup(name = "package", srcs = glob(["fleet/**"]), visibility = ["//visibility:public"])\n',
-    sha256 = "d006e75c16b8079baea1434cda8fdf54de5dffcd6a3f8d175712d6a67d87d891",
-    strip_prefix = "fleet-b205ce9c2397c18d56be730e8a406662812b7d10",
-    urls = ["https://github.com/Blakexx/fleet/archive/b205ce9c2397c18d56be730e8a406662812b7d10.tar.gz"],
-)
-
 #: THE GROUPS (`fsla_bench/measure/groups.py`) as Starlark, checked against the central registry, for the sessions'
 #: macro (`measure/sessions.bzl`)
 groups = use_extension("//bazel:private/groups.bzl", "groups")
 use_repo(groups, "bench_groups")
+
+#: THE MQAR CELL MANIFESTS (`fsla_bench/mqar/experiments/*.cells.json`) as Starlark, for the grids' macro
+#: (`mqar/grids.bzl`)
+mqar_cells = use_extension("//bazel:private/mqar_cells.bzl", "mqar_cells")
+use_repo(mqar_cells, "mqar_cells")

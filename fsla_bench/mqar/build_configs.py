@@ -41,7 +41,7 @@ Spec schema (see experiments/*.yaml):
                               # `presence_recall`). Crossed with everything; each condition is
                               # trained separately. See `_conditions`, `common.make_cue_data` /
                               # `common.make_graph_data` / `common.make_presence_data`.
-  tiers: {"<id>": [arm, ...]} # selected by the GRID_TIERS env (default all)
+  tiers: {"<id>": [arm, ...]} # `build_configs(spec, tiers)` selects them (default all); each a target of its own
   arm kinds:
     {build: routed, instance, tag, n_heads?, d_v?, states_per_level?, decay?, router_bias?, lrs?, ncs?,
      seq_lens?, conditions?, run_id?}      # instance: a wiring; decay: null or a fsla decay source as JSON
@@ -170,8 +170,8 @@ def _data_for(spec, bb, L, knobs):
         test_examples=proto["test_examples"])
 
 
-def build_configs(spec):
-    """Expand a spec dict into (configs, configs_envs)."""
+def build_configs(spec, tiers=None):
+    """Expand a spec dict into (configs, configs_envs): every tier's cells, or those of `tiers` (a list of its tier ids)."""
     bb = {**C.DEFAULTS, **spec.get("backbone", {})}   # spec overrides the library defaults
     _cb.DMODEL = bb["d_model"]                         # baseline projection solve reads this
     tr = spec["train"]
@@ -360,20 +360,21 @@ def build_configs(spec):
 
     builders = {"routed": routed, "baselines": baselines, "attn": attn}
 
-    tiers = spec["tiers"]
-    sel = os.environ.get("GRID_TIERS", "all")
-    chosen = list(tiers) if sel == "all" else [t for t in tiers if t in sel]
+    declared = spec["tiers"]
+    unknown = sorted(set(tiers or ()) - set(declared))
+    if unknown:
+        raise ValueError(f"spec {spec.get('project_name')!r} declares no tier {unknown}; its tiers are {list(declared)}")
+    chosen = list(declared) if tiers is None else [t for t in declared if t in tiers]
     for t in chosen:                       # preserve declaration order (== run order)
-        for arm in tiers[t]:
+        for arm in declared[t]:
             kind = arm["build"]
             if kind not in builders:
                 raise ValueError(f"unknown arm builder {kind!r}; expected one of {sorted(builders)}")
             builders[kind](arm)
     if not configs:
         raise ValueError(
-            f"spec {spec.get('project_name')!r} expanded to ZERO cells (GRID_TIERS={sel!r}). An "
-            "empty grid is always a spec or tier-selection bug — refusing rather than launching a "
-            "no-op fleet job.")
+            f"spec {spec.get('project_name')!r} expanded to ZERO cells (tiers {chosen}). An empty grid is "
+            "always a spec or tier-selection bug, refused.")
     return configs, envs
 
 
@@ -383,5 +384,51 @@ def load_spec(path):
         return yaml.safe_load(fh)
 
 
-def load_configs_and_envs(spec_path):
-    return build_configs(load_spec(spec_path))
+#: the specs, `experiments/<config>.yaml`
+EXPERIMENTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "experiments")
+
+
+def spec_path(config):
+    """A spec's file: `config` itself where it names a .yaml, else `experiments/<config>.yaml`."""
+    return config if str(config).endswith((".yaml", ".yml")) else os.path.join(EXPERIMENTS, f"{config}.yaml")
+
+
+def spec_cells(config, tiers=None):
+    """A spec's cells, `(configs, envs)`: every tier's, or those of `tiers`."""
+    return build_configs(load_spec(spec_path(config)), tiers)
+
+
+def confirm(base_cfg, seed):
+    """A SEED CONFIRMATION of a cell: its config at another seed (the model's and the data's), its run_id's seed renamed."""
+    import copy
+    import re
+
+    c = copy.deepcopy(base_cfg)
+    c.seed = seed
+    c.data.seed = seed
+    c.run_id = re.sub(r"_s\d+$", f"_s{seed}", base_cfg.run_id)
+    return c
+
+
+def spec_cell(config, run_id, tier, base=None, seed=None):
+    """One cell's config, by its run_id and a tier of `config` holding it -- or, for a seed confirmation (`base` and
+    `seed`, its manifest's), the base cell of `config`'s base spec at that seed. Refused where no cell is named so."""
+    if base is not None:
+        found = confirm(spec_cell(config, base, tier), seed)
+        if found.run_id != run_id:
+            raise ValueError(f"{base} at seed {seed} is {found.run_id}, not {run_id}")
+        return found
+    configs, _envs = spec_cells(config, [tier])
+    for c in configs:
+        if c.run_id == run_id:
+            return c
+    raise ValueError(f"spec {config!r} tier {tier!r} holds no cell {run_id!r}")
+
+
+def cell_state(cfg) -> dict:
+    """The cell's realized recurrent state per layer and its mixer's config: the mixer the grid built (the hybrid's
+    second module, `common.wrap_hybrid`) constructed on CPU and read back (`realized_state`)."""
+    kernel = cfg.model.sequence_mixer.kwargs["configs"][1]
+    content, overhead = realized_state.state_floats(kernel, cfg.model.d_model)
+    total = None if content is None else content + overhead
+    return {"state_floats": total, "state_content_floats": content, "mixer": kernel}

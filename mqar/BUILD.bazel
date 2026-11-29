@@ -1,0 +1,14 @@
+"""THE MQAR GRIDS (README.md#the-grids): every spec's cells as chains of chunk actions, their rows and their stores
+(`grids.bzl`), read from the manifests (`fsla_bench/mqar/cells.py`, whose tool and check are the root package's, so a
+manifest out of shape never stops its own rewrite).
+
+    bazel run //mqar:<config> --repo_env=FSLA_CANDIDATE=PATH        # train what is not cached, store every row
+    bazel run //:mqar_cells -- write <config>                        # (re)write a spec's manifest
+"""
+
+load("//bazel:defs.bzl", "tree_part")
+load(":grids.bzl", "grids")
+
+grids()
+
+tree_part()

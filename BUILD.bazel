@@ -19,7 +19,15 @@ filegroup(
         ":tracked",
         "//bazel:tracked",
         "//measure:tracked",
+        "//mqar:tracked",
     ],
+)
+
+#: what an MQAR cell's chunk and row read of the tree: the bench's package and its specs (`mqar/grids.bzl`)
+filegroup(
+    name = "mqar_package",
+    srcs = glob(["fsla_bench/**/*.py", "fsla_bench/mqar/experiments/*.yaml"]),
+    visibility = ["//mqar:__pkg__"],
 )
 
 #: the attention reference and its package, which the bench's bundle carries (`//measure:bundle`)
@@ -114,8 +122,8 @@ hermetic_test(
         ":bench_python",
         ":declarations",
         ":docrefs",
-        ":fleet",
-        ":mqar_local_grid",
+        ":mqar_cells",
+        ":mqar_cells_test",
         ":mqar_smoke",
         ":pytest",
         ":records",
@@ -126,6 +134,7 @@ hermetic_test(
         ":stub",
         "//measure:bundle",
         "//measure:gate",
+        "//mqar:chain_smoke",
     ],
     #: and the hermetic sandbox `.bazelrc` turns on: its flags, its mounts, every opt-out
     sandbox = True,
@@ -140,6 +149,7 @@ test_suite(
         ":declarations",
         ":docrefs",
         ":hermetic",
+        ":mqar_cells_test",
         ":records",
         ":ruff",
         ":ruff_e3",
@@ -149,7 +159,7 @@ test_suite(
 )
 
 #: THE RUNS (README.md#local-runs): each environment's interpreter, and the documented commands. A run that imports fsla
-#: takes the fsla checkout as its first argument, its library built (`bazel run //:mqar_smoke -- <fsla checkout>`).
+#: reads it from the candidate bundle's tree (`--repo_env=FSLA_CANDIDATE=<fsla checkout>`), never a checkout on a path.
 bench_python(name = "bench_python")
 
 research_python(name = "research_python")
@@ -160,22 +170,26 @@ bench_python(
     fsla = True,
 )
 
+#: THE MQAR CELL MANIFESTS (`fsla_bench/mqar/cells.py`): their writer, which expands the specs over the candidate's fsla
 bench_python(
-    name = "mqar_local_grid",
-    module = "fsla_bench.mqar.local_grid",
+    name = "mqar_cells",
+    module = "fsla_bench.mqar.cells",
     fsla = True,
+)
+
+#: every manifest is its spec's expansion
+tree_test(
+    name = "mqar_cells_test",
+    size = "medium",
+    #: on the candidate fsla bundle's tree (its root `$FSLA_BUNDLE`), which the specs' arms are built from
+    cmd = ["sh", "-c", 'PYTHONPATH="$FSLA_BUNDLE/tree/_main" exec python3 -m fsla_bench.mqar.cells check'],
+    data = ["//:tree"],
+    repos = {"@candidate//:tree": "FSLA_BUNDLE"},
 )
 
 #: the tests, per area (README.md#tests-and-the-gate): the model and MQAR suites import fsla
 bench_python(
     name = "pytest",
     module = "pytest",
-    fsla = True,
-)
-
-#: the fleet launcher: the jobs it builds name fsla's objects
-bench_python(
-    name = "fleet",
-    module = "fsla_bench.fleet",
     fsla = True,
 )

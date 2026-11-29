@@ -1,0 +1,379 @@
+{
+ "cells": {
+  "grid-mha-dqk16_L128_lr3e-03_s0-clustered-k16-m8": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk16_L128_lr3e-03_s0-complete-k16": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk16_L128_lr3e-03_s1-clustered-k16-m8": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk16_L128_lr3e-03_s1-complete-k16": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk16_L512_lr3e-03_s0-complete-k64": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 1152
+  },
+  "grid-mha-dqk16_L512_lr3e-03_s0-complete-k64-contract50": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 1152
+  },
+  "grid-mha-dqk16_L512_lr3e-03_s1-complete-k64": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 1152
+  },
+  "grid-mha-dqk16_L512_lr3e-03_s1-complete-k64-contract50": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 1152
+  },
+  "grid-mha-dqk2_L128_lr3e-03_s0-clustered-k16-m8": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk2_L128_lr3e-03_s0-complete-k16": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk2_L128_lr3e-03_s1-clustered-k16-m8": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk2_L128_lr3e-03_s1-complete-k16": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk32_L512_lr3e-03_s0-complete-k64": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 1152
+  },
+  "grid-mha-dqk32_L512_lr3e-03_s0-complete-k64-contract50": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 1152
+  },
+  "grid-mha-dqk32_L512_lr3e-03_s1-complete-k64": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 1152
+  },
+  "grid-mha-dqk32_L512_lr3e-03_s1-complete-k64-contract50": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 1152
+  },
+  "grid-mha-dqk4_L128_lr3e-03_s0-clustered-k16-m8": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk4_L128_lr3e-03_s0-complete-k16": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk4_L128_lr3e-03_s1-clustered-k16-m8": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk4_L128_lr3e-03_s1-complete-k16": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk64_L128_lr3e-03_s0-clustered-k16-m8": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_reference",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk64_L128_lr3e-03_s0-complete-k16": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_reference",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk64_L128_lr3e-03_s0-reuse-zipf": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_reference",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk64_L128_lr3e-03_s1-clustered-k16-m8": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_reference",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk64_L128_lr3e-03_s1-complete-k16": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_reference",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk64_L128_lr3e-03_s1-reuse-zipf": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_reference",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk64_L256_lr3e-03_s0-overlap-w16-mixed": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 7.199,
+   "epochs": 40,
+   "tier": "attn_reference",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk64_L256_lr3e-03_s1-overlap-w16-mixed": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 7.199,
+   "epochs": 40,
+   "tier": "attn_reference",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk64_L512_lr3e-03_s0-complete-k64": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_reference",
+   "timeout_s": 1152
+  },
+  "grid-mha-dqk64_L512_lr3e-03_s1-complete-k64": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_reference",
+   "timeout_s": 1152
+  },
+  "grid-mha-dqk8_L128_lr3e-03_s0-clustered-k16-m8": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk8_L128_lr3e-03_s0-complete-k16": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk8_L128_lr3e-03_s1-clustered-k16-m8": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk8_L128_lr3e-03_s1-complete-k16": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 3.599,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 600
+  },
+  "grid-mha-dqk8_L512_lr3e-03_s0-complete-k64": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 1152
+  },
+  "grid-mha-dqk8_L512_lr3e-03_s0-complete-k64-contract50": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 1152
+  },
+  "grid-mha-dqk8_L512_lr3e-03_s1-complete-k64": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 1152
+  },
+  "grid-mha-dqk8_L512_lr3e-03_s1-complete-k64-contract50": {
+   "chunk_epochs": 40,
+   "chunks": 1,
+   "epoch_seconds": 14.398,
+   "epochs": 40,
+   "tier": "attn_capacity",
+   "timeout_s": 1152
+  }
+ },
+ "config": "graph_grid",
+ "graph": {
+  "archs": [
+   "sm_86",
+   "sm_90a"
+  ],
+  "chunk_minutes": 45,
+  "epoch_seconds": null,
+  "exclusive": false
+ },
+ "refused": {
+  "contract": "AttributeError: module 'fsla' has no attribute 'split_routing'",
+  "cue_map": "AttributeError: module 'fsla' has no attribute 'split_routing'",
+  "decay": "AttributeError: module 'fsla' has no attribute 'split_routing'",
+  "decoupling": "AttributeError: module 'fsla' has no attribute 'split_routing'",
+  "overlap": "AttributeError: module 'fsla' has no attribute 'split_routing'",
+  "resize": "AttributeError: module 'fsla' has no attribute 'split_routing'",
+  "reuse": "AttributeError: module 'fsla' has no attribute 'split_routing'"
+ },
+ "spec": "graph_grid",
+ "tiers": {
+  "attn_capacity": [
+   "grid-mha-dqk2_L128_lr3e-03_s0-complete-k16",
+   "grid-mha-dqk4_L128_lr3e-03_s0-complete-k16",
+   "grid-mha-dqk8_L128_lr3e-03_s0-complete-k16",
+   "grid-mha-dqk16_L128_lr3e-03_s0-complete-k16",
+   "grid-mha-dqk2_L128_lr3e-03_s0-clustered-k16-m8",
+   "grid-mha-dqk4_L128_lr3e-03_s0-clustered-k16-m8",
+   "grid-mha-dqk8_L128_lr3e-03_s0-clustered-k16-m8",
+   "grid-mha-dqk16_L128_lr3e-03_s0-clustered-k16-m8",
+   "grid-mha-dqk2_L128_lr3e-03_s1-complete-k16",
+   "grid-mha-dqk4_L128_lr3e-03_s1-complete-k16",
+   "grid-mha-dqk8_L128_lr3e-03_s1-complete-k16",
+   "grid-mha-dqk16_L128_lr3e-03_s1-complete-k16",
+   "grid-mha-dqk2_L128_lr3e-03_s1-clustered-k16-m8",
+   "grid-mha-dqk4_L128_lr3e-03_s1-clustered-k16-m8",
+   "grid-mha-dqk8_L128_lr3e-03_s1-clustered-k16-m8",
+   "grid-mha-dqk16_L128_lr3e-03_s1-clustered-k16-m8",
+   "grid-mha-dqk8_L512_lr3e-03_s0-complete-k64",
+   "grid-mha-dqk16_L512_lr3e-03_s0-complete-k64",
+   "grid-mha-dqk32_L512_lr3e-03_s0-complete-k64",
+   "grid-mha-dqk8_L512_lr3e-03_s0-complete-k64-contract50",
+   "grid-mha-dqk16_L512_lr3e-03_s0-complete-k64-contract50",
+   "grid-mha-dqk32_L512_lr3e-03_s0-complete-k64-contract50",
+   "grid-mha-dqk8_L512_lr3e-03_s1-complete-k64",
+   "grid-mha-dqk16_L512_lr3e-03_s1-complete-k64",
+   "grid-mha-dqk32_L512_lr3e-03_s1-complete-k64",
+   "grid-mha-dqk8_L512_lr3e-03_s1-complete-k64-contract50",
+   "grid-mha-dqk16_L512_lr3e-03_s1-complete-k64-contract50",
+   "grid-mha-dqk32_L512_lr3e-03_s1-complete-k64-contract50"
+  ],
+  "attn_reference": [
+   "grid-mha-dqk64_L128_lr3e-03_s0-complete-k16",
+   "grid-mha-dqk64_L128_lr3e-03_s0-clustered-k16-m8",
+   "grid-mha-dqk64_L128_lr3e-03_s1-complete-k16",
+   "grid-mha-dqk64_L128_lr3e-03_s1-clustered-k16-m8",
+   "grid-mha-dqk64_L512_lr3e-03_s0-complete-k64",
+   "grid-mha-dqk64_L512_lr3e-03_s1-complete-k64",
+   "grid-mha-dqk64_L256_lr3e-03_s0-overlap-w16-mixed",
+   "grid-mha-dqk64_L256_lr3e-03_s1-overlap-w16-mixed",
+   "grid-mha-dqk64_L128_lr3e-03_s0-reuse-zipf",
+   "grid-mha-dqk64_L128_lr3e-03_s1-reuse-zipf"
+  ],
+  "contract": [],
+  "cue_map": [],
+  "decay": [],
+  "decoupling": [],
+  "overlap": [],
+  "resize": [],
+  "reuse": []
+ }
+}

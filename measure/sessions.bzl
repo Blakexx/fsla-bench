@@ -1,6 +1,10 @@
 """THE BENCH'S MEASUREMENTS, declared from its groups (`@bench_groups//:groups.bzl`, `fsla_bench/measure/groups.py`) over
 the fsla bundles (`@candidate`, `@reference`: fsla-devtools' `bundle` tag) and the bench's own attention reference.
 
+Each session, null gate and memory pass is also a DEVICE SESSION (`<target>.store`, fsla-devtools' `device_session`):
+built on the platform its needs (`TIMING_NEEDS`) route it to, stored by its run at the session's own label; the bare
+target is the session run on this machine.
+
 For each group and each arm set it times together, ONE SESSION (`session_<group>_<arms>`) over every bundle's entry of
 those arms on the group's cells and the attention reference's, the candidate's clock reader proving the clock; its
 NULL GATE (`null_<group>_<arms>`) over the same members, so every pair the session compares is read beside what the
@@ -16,7 +20,12 @@ load("@bench_groups//:groups.bzl", "GATE", "GROUPS")
 load("@candidate//:exports.bzl", CANDIDATE = "ENTRIES")
 load("@fsla_cells//:cells.bzl", "CELLS")
 load("@reference//:exports.bzl", REFERENCE = "ENTRIES")
-load("//bazel:defs.bzl", "diff_test", "diff_verdict", "interleaved_timing", "measure_memory", "results_store", "timing_entry")
+load("//bazel:defs.bzl", "device_session", "diff_test", "diff_verdict", "interleaved_timing", "measure_memory", "results_store", "timing_entry")
+
+#: WHAT A SESSION NEEDS of its platform (Blake, 2026-11-29: measurements declare their needs like tests): a timing
+#: session, its null gate and a memory pass the timing architecture and the device to themselves. Every session claims
+#: `unlocked`, so none needs a clock lock, and none reads the counters
+TIMING_NEEDS = ["sm_90a", "gpu_exclusive"]
 
 #: the fsla bundles a session holds, by their repositories
 BUNDLES = {"@candidate": CANDIDATE, "@reference": REFERENCE}
@@ -92,6 +101,13 @@ def sessions():
                 entries = members,
                 null_gate = True,
             )
+            for target_name in ("session_" + target, "null_" + target):
+                device_session(
+                    name = target_name + ".store",
+                    session = ":" + target_name,
+                    needs = TIMING_NEEDS,
+                    tags = ["manual"],
+                )
             everyone += [m for m in members if m not in everyone]
             if name in GATE:
                 gate.append(":session_" + target)
@@ -99,6 +115,12 @@ def sessions():
             measure_memory(
                 name = "memory_" + name,
                 entries = everyone,
+            )
+            device_session(
+                name = "memory_%s.store" % name,
+                session = ":memory_" + name,
+                needs = TIMING_NEEDS,
+                tags = ["manual"],
             )
     native.filegroup(
         name = "gate",

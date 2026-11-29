@@ -1,6 +1,6 @@
 # THE SEPARATION CELLS — the N = L diagonal at 16K-64K. Specced 2026-08-02 (Phase 1.4b).
 #
-#   python -m fsla_bench.fleet mqar separation        # RENTED A100-class only; see the cost note below
+#   bazel run //mqar:separation --repo_env=FSLA_CANDIDATE=<fsla checkout>        # RENTED A100-class only; see the cost note below
 #
 # ------------------------------------------------------------------------------------------------
 # WHAT THESE CELLS ARE
@@ -108,7 +108,3 @@ tiers:
     # against contenders measured on the diagonal rather than against an off-diagonal cell.
     - {build: baselines, methods: [rla, gla], shapes: [wide, square], ncs: [256],  seq_lens: [256]}
     - {build: baselines, methods: [rla, gla], shapes: [wide, square], ncs: [1024], seq_lens: [1024]}
-fleet:
-  env: {GRID_TIERS: "diag16k"}
-  batch: 1
-  per_batch_timeout: 86400

@@ -9,6 +9,7 @@ reference (`attention.py`); it defines no measurement of fsla's.
     bazel run //measure:null_<group>_<arms> --repo_env=FSLA_CANDIDATE=<fsla checkout>      # its null gate
     bazel run //measure:memory_<group> --repo_env=FSLA_CANDIDATE=<fsla checkout>           # each member alone
     bazel run //measure:session_<...> --repo_env=FSLA_CANDIDATE=... -- --no-store          # measure, store nothing
+    bazel run //measure:session_<...>.store --repo_env=FSLA_CANDIDATE=...                  # on a platform its needs route to
     bazel test //measure:diffs --repo_env=FSLA_CANDIDATE=<fsla checkout>                   # the verdicts across commits
     bazel query //measure:all --repo_env=FSLA_CANDIDATE=<fsla checkout>                    # every target
 
@@ -25,9 +26,7 @@ and its stamped commit. A commit older than fsla-devtools' `timing_entry` rule i
 
 `attention.py` is fsla-bench's own entry: `flash`, causal attention through torch's forced flash backend, a timing entry
 on every QKV cell a group names (`flash_<cell>`, and each of a group's own arms, `flash@T=4096_<cell>`), in the bench's
-bundle (`//measure:bundle`). Where no session can be declared (a rented card with no fsla bundle built), `python -m
-fsla_bench.measure.attention CELL [--reps N] [--warmup N] [--param k=v]` builds the entry on a central cell and reads its
-own stopwatch: one JSON line of what it built and its calls' milliseconds.
+bundle (`//measure:bundle`). On a rented card it is timed as every entry is: in a device session (below).
 
 ## Groups and sessions (`groups.py`, `measure/sessions.bzl`)
 
@@ -48,6 +47,12 @@ GATE (`null_<group>_<arms>`) times the same members against copies of themselves
 ratios put one outside their interquartile range, a worker's bias is found, and the verdict does not judge a pair
 whose gate found one. One MEMORY pass a group (`memory_<group>`) takes each member alone. Every session claims
 `unlocked`: the rented card's container declares no clock lock, and a host that declares one still locks and proves it.
+
+Each of them is also a DEVICE SESSION, `<target>.store` (fsla-devtools' `device_session`, README.md#device-sessions
+there): its needs are `TIMING_NEEDS` (`measure/sessions.bzl`: `sm_90a` and `gpu_exclusive`, the measurements' rule --
+no clock lock, since every session claims `unlocked`, and no counters), so `bazel build` measures it as an action on the
+first platform that serves them (a rented H100 through the router, never this machine's card) and `bazel run` stores
+its sample at the session's own label. A machine that serves no such platform refuses it by name.
 
 ## The diffs
 

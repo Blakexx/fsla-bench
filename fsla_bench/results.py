@@ -1,40 +1,34 @@
-"""THE BENCH'S OWN RECORDS: what its programs store through `fsla_devtools.results`, each at the label of the target that
-runs it (a program run outside Bazel names the label of the target it stands for), and the readings over them.
-
-    FLEET        `@fsla_bench//:fleet`            every row a fleet job pulls (`fsla_bench.fleet.jobs`)
-    LOCAL_GRID   `@fsla_bench//:mqar_local_grid`  every cell the local MQAR grid trains (`fsla_bench.mqar.local_grid`)
-
-What names a cell is its SEMANTICS -- the bench, the config, the cell, and the code that ran it (the fleet's image, the
-local grid's checkouts) -- so a cell's samples group by their key: a cell is DONE for that code when one of them has no
-error (`completed`). A reading (`rows`) takes both labels' successful samples of one bench (and config), the newest
-output per run id.
+"""THE BENCH'S MQAR RECORDS: every cell's row, stored through `fsla_devtools.results` by its grid's store target
+(`mqar/grids.bzl`'s `results_store`, at `@fsla_bench//mqar:<grid>[.<tier>]`): one sample a row, whose semantics are the
+row's file and the digests of what produced it (the bench's package and specs, the fsla bundle's tree), so a cell is
+stored once for the code that trained it and again when that code moves. A reading (`rows`) takes one bench config's
+successful samples at every one of its labels (its tiers', its other architectures'), the newest ok row per run id.
 """
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
-from fsla_devtools.results import Store, key
+from fsla_devtools.results import outputs
 
-FLEET = "@fsla_bench//:fleet"
-LOCAL_GRID = "@fsla_bench//:mqar_local_grid"
+#: the MQAR grids' store targets' package
+MQAR = "@fsla_bench//mqar:"
 
 
-def completed(store: Store, semantics: dict) -> bool:
-    """Whether the cell these semantics name has a sample with no error."""
-    return any(s["ok"] for s in store.samples(key(semantics)))
+def grid_of(label: str) -> str:
+    """The config a grid store's label names (`@fsla_bench//mqar:graph_grid.sm_90a.decoupling` -> graph_grid)."""
+    return label.removeprefix(MQAR).split(".", 1)[0]
 
 
 def rows(bench: str, config: str | None = None, root: Path | str | None = None) -> list[dict]:
-    """Every completed cell of `bench` (of `config` alone when given) the fleet and the local grid stored: the newest
-    output per run id, each an `ok` row naming its `run_id`."""
+    """Every completed cell of the MQAR `config` (every config when None): the newest ok row per run id, each naming its
+    `run_id` (a refused cell's row is stored, and read by its record, not here). `bench` is "mqar", the one bench the
+    graph trains."""
+    if bench != "mqar":
+        raise ValueError(f"no bench {bench!r}: the grids are MQAR's")
     found = []
-    for label in (FLEET, LOCAL_GRID):
-        store = Store(label, root)
-        for sample in store.samples():
-            semantics = sample["semantics"]
-            if sample["ok"] and semantics["bench"] == bench and (config is None or semantics["config"] == config):
-                found.append((sample["utc"], sample["run"], json.loads(store.output(sample).read_text())))
+    for sample, row in outputs(MQAR, root):
+        if config is None or grid_of(sample["label"]) == config:
+            found.append((sample["utc"], sample["run"], row))
     newest = {}
     for _utc, _run, row in sorted(found, key=lambda f: (f[0], f[1])):
         if row.get("ok") and row.get("run_id"):
@@ -42,4 +36,4 @@ def rows(bench: str, config: str | None = None, root: Path | str | None = None) 
     return list(newest.values())
 
 
-__all__ = ["FLEET", "LOCAL_GRID", "completed", "rows"]
+__all__ = ["MQAR", "grid_of", "rows"]

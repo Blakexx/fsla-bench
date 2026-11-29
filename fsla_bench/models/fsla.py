@@ -18,21 +18,36 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from functools import partial
 
-import fsla
-
-#: The wirings. The first three are the canonical MQAR slate; the rest are the variants a grid axis asks for (the alpha-2
-#: write split, the tied spelling, the depth hybrid).
-WIRINGS: dict[str, tuple[Callable[[int], object], ...]] = {
-    "fsla-arm1-densread-sparsewrite": (partial(fsla.split_routing, alpha=1.5, sparse_duty="write"), fsla.dense_routing),
-    "fsla-arm3-levelsplit": (partial(fsla.split_routing, alpha=1.5, sparse_duty="write"),
-                             partial(fsla.split_routing, alpha=1.5, sparse_duty="read")),
-    "fsla-d1-dense": (fsla.dense_routing,),
-    "fsla-arm3-levelsplit-a2w": (partial(fsla.split_routing, alpha=2.0, sparse_duty="write"),
-                                 partial(fsla.split_routing, alpha=1.5, sparse_duty="read")),
-    "fsla-d1-dense-tied": (partial(fsla.tied_routing, activation=fsla.softmax()),),
-    "fsla-hybrid-tiedtop": (partial(fsla.tied_routing, activation=fsla.entmax(1.5)),
-                            partial(fsla.split_routing, alpha=1.5, sparse_duty="write")),
+#: The wirings, by name to their depth (levels, outermost first). The first three are the canonical MQAR slate; the rest
+#: are the variants a grid axis asks for (the alpha-2 write split, the tied spelling, the depth hybrid). Each is spelled
+#: in fsla's objects only when a cell is built (`spellings`), so a grid with no FSLA arm imports no fsla object.
+WIRINGS: dict[str, int] = {
+    "fsla-arm1-densread-sparsewrite": 2,
+    "fsla-arm3-levelsplit": 2,
+    "fsla-d1-dense": 1,
+    "fsla-arm3-levelsplit-a2w": 2,
+    "fsla-d1-dense-tied": 1,
+    "fsla-hybrid-tiedtop": 2,
 }
+
+
+def spellings(wiring: str) -> tuple[Callable[[int], object], ...]:
+    """The wiring's level spellings, fsla's own: what fsla does not spell refuses here, with fsla's error."""
+    import fsla
+
+    return {
+        "fsla-arm1-densread-sparsewrite": lambda: (partial(fsla.split_routing, alpha=1.5, sparse_duty="write"),
+                                                   fsla.dense_routing),
+        "fsla-arm3-levelsplit": lambda: (partial(fsla.split_routing, alpha=1.5, sparse_duty="write"),
+                                         partial(fsla.split_routing, alpha=1.5, sparse_duty="read")),
+        "fsla-d1-dense": lambda: (fsla.dense_routing,),
+        "fsla-arm3-levelsplit-a2w": lambda: (partial(fsla.split_routing, alpha=2.0, sparse_duty="write"),
+                                             partial(fsla.split_routing, alpha=1.5, sparse_duty="read")),
+        "fsla-d1-dense-tied": lambda: (partial(fsla.tied_routing, activation=fsla.softmax()),),
+        "fsla-hybrid-tiedtop": lambda: (partial(fsla.tied_routing, activation=fsla.entmax(1.5)),
+                                        partial(fsla.split_routing, alpha=1.5, sparse_duty="write")),
+    }[wiring]()
+
 
 CANONICAL_WIRINGS = ("fsla-arm1-densread-sparsewrite", "fsla-arm3-levelsplit", "fsla-d1-dense")
 
@@ -64,10 +79,11 @@ class Cell:
     def __post_init__(self) -> None:
         if self.wiring not in WIRINGS:
             raise ValueError(f"unknown FSLA wiring {self.wiring!r}; expected one of {sorted(WIRINGS)}")
-        spellings = WIRINGS[self.wiring]
-        if len(self.widths) != len(spellings):
-            raise ValueError(f"{self.wiring} has {len(spellings)} level(s); widths {self.widths} have {len(self.widths)}")
-        object.__setattr__(self, "levels", tuple(spell(int(w)) for spell, w in zip(spellings, self.widths, strict=True)))
+        if len(self.widths) != WIRINGS[self.wiring]:
+            raise ValueError(f"{self.wiring} has {WIRINGS[self.wiring]} level(s); widths {self.widths} have "
+                             f"{len(self.widths)}")
+        object.__setattr__(self, "levels", tuple(spell(int(w)) for spell, w in
+                                                 zip(spellings(self.wiring), self.widths, strict=True)))
 
     @property
     def n(self) -> int:
@@ -83,7 +99,7 @@ class Cell:
 
 def cell(wiring: str, n: int, *, widths=None, decay: dict | None = None, bias: bool = True) -> Cell:
     """`wiring` at state count `n`: the given widths (which must multiply to n) or the uniform factorization."""
-    depth = len(WIRINGS[wiring]) if wiring in WIRINGS else 0
+    depth = WIRINGS.get(wiring, 0)
     if widths is None:
         widths = (int(n),) if depth == 1 else uniform_widths(depth, int(n))
     elif math.prod(widths) != int(n):

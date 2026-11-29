@@ -1,0 +1,19 @@
+{
+ "cells": {},
+ "config": "router_bias",
+ "graph": {
+  "archs": [
+   "sm_90a"
+  ],
+  "chunk_minutes": 45,
+  "epoch_seconds": null,
+  "exclusive": false
+ },
+ "refused": {
+  "all": "AttributeError: module 'fsla' has no attribute 'dense_routing'"
+ },
+ "spec": "router_bias",
+ "tiers": {
+  "all": []
+ }
+}

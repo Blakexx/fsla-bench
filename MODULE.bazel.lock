@@ -214,16 +214,28 @@
         }
       }
     },
+    "//bazel:private/mqar_cells.bzl%mqar_cells": {
+      "general": {
+        "bzlTransitiveDigest": "O4RfJzE/RqlftSFmvv+ZjyngIDlszoitvRQ0lNYnbVM=",
+        "usagesDigest": "cctj5J7IjHas9jhGfkW5l4LlZsjUe+bE34sS8A/tWhE=",
+        "recordedInputs": [],
+        "generatedRepoSpecs": {
+          "mqar_cells": {
+            "repoRuleId": "@@//bazel:private/mqar_cells.bzl%_mqar_cells_repo",
+            "attributes": {}
+          }
+        }
+      }
+    },
     "@@fsla_devtools+//bazel:extensions.bzl%environment": {
       "general": {
         "bzlTransitiveDigest": "IC5HFkpQGkplsljO20fzwbSiu7c1fv9LMte/yVIKwto=",
-        "usagesDigest": "87L8NPKNgLTqcEJ8dyqmHtAjiWA21XygA+g2kS9xbFA=",
+        "usagesDigest": "cB90h/bhDD3e1cp9B7Szenl/KRq6QI0qXhHlDV46ERk=",
         "recordedInputs": [
           "REPO_MAPPING:,candidate fsla_devtools++environment+candidate",
           "REPO_MAPPING:,candidate_pypi rules_python++pip+candidate_pypi",
           "REPO_MAPPING:,chromatic_recall +http_archive+chromatic_recall",
           "REPO_MAPPING:,fla +http_archive+fla",
-          "REPO_MAPPING:,fleet +http_archive+fleet",
           "REPO_MAPPING:,fsla_pypi rules_python++pip+fsla_pypi",
           "REPO_MAPPING:,python_3_11_host rules_python++python+python_3_11_host",
           "REPO_MAPPING:,python_3_11_x86_64-unknown-linux-gnu rules_python++python+python_3_11_x86_64-unknown-linux-gnu",
@@ -244,8 +256,7 @@
               "packages": [
                 "@@+http_archive+fla//:package",
                 "@@+http_archive+zoology//:package",
-                "@@+http_archive+chromatic_recall//:package",
-                "@@+http_archive+fleet//:package"
+                "@@+http_archive+chromatic_recall//:package"
               ],
               "build": ""
             }
@@ -260,8 +271,7 @@
               "devtools": true,
               "packages": [
                 "@@+http_archive+zoology//:package",
-                "@@+http_archive+chromatic_recall//:package",
-                "@@+http_archive+fleet//:package"
+                "@@+http_archive+chromatic_recall//:package"
               ],
               "build": ""
             }
