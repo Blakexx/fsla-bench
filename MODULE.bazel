@@ -5,12 +5,12 @@ module(name = "fsla_bench")
 
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
 
-#: THE GRAPH'S SHARED MACHINERY, fsla-devtools' module, at a public commit: the front door overrides it with the
-#: machine's checkout (a fresh machine clones one at this commit first)
+#: THE GRAPH'S SHARED MACHINERY, fsla-devtools' module, at a public commit: the front door (bazel/bazel) runs this
+#: commit, checked out once under the machine's build cache, and overrides the pin with that checkout
 bazel_dep(name = "fsla_devtools", version = "0.1.0")
 git_override(
     module_name = "fsla_devtools",
-    commit = "e67a62f825bed51e1b1572426904399a6b602213",
+    commit = "2ea0c779f6f3a07361bafaf82af8e50138a75242",
     remote = "https://github.com/Blakexx/fsla-devtools.git",
 )
 
