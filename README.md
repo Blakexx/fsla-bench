@@ -155,7 +155,7 @@ Starlark layout lint (`//:starlark_layout`). The commit hook (`.githooks/pre-com
 it on the commit as git will write it.
 
 Bazel is the pinned bazelisk (`python3 bazel/bazel --bootstrap`, fsla-devtools' bootstrap, links it), and it runs through this
-checkout's front door (`bazel/bazel`, fsla-devtools' stub), which runs fsla-devtools' from the commit `MODULE.bazel` pins
+checkout's front door (`bazel/bazel`, fsla-devtools' stub byte for byte, which `//:stub` holds), which runs fsla-devtools' from the commit `MODULE.bazel` pins
 (checked out once under the build cache; the dev config's `workspace.devtools` the explicit override).
 
 ## Publishing

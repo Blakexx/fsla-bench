@@ -2,7 +2,7 @@
 file, so their files are this package's)."""
 
 load("@bench_env//:flags.bzl", "VENV")
-load("@fsla_devtools//bazel:defs.bzl", "bazel_version_test", "hermetic_test", "starlark_layout_test")
+load("@fsla_devtools//bazel:defs.bzl", "bazel_version_test", "hermetic_test", "starlark_layout_test", "stub_test")
 load("//bazel:defs.bzl", "bench_python", "docrefs_test", "research_python", "tree_part", "tree_test")
 
 exports_files([
@@ -86,6 +86,13 @@ bazel_version_test(
     version = ".bazelversion",
 )
 
+#: THE FRONT DOOR STUB (`bazel/bazel`) is fsla-devtools' own file, byte for byte: the pinned commit's
+stub_test(
+    name = "stub",
+    size = "small",
+    stub = "//bazel:bazel",
+)
+
 #: THE STARLARK LAYOUT LINT (fsla-devtools' `starlark_layout_test`): the tree's .bzl keep the standard layout --
 #: bazel/defs.bzl only wraps and re-exports, each of the bench's own rules and extensions a file of bazel/private/
 starlark_layout_test(
@@ -116,6 +123,7 @@ hermetic_test(
         ":ruff",
         ":ruff_e3",
         ":starlark_layout",
+        ":stub",
         "//measure:bundle",
         "//measure:gate",
     ],
@@ -136,6 +144,7 @@ test_suite(
         ":ruff",
         ":ruff_e3",
         ":starlark_layout",
+        ":stub",
     ],
 )
 

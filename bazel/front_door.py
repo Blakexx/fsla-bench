@@ -9,9 +9,9 @@ dev config's `workspace.devtools` is the explicit override, for developing fsla-
 (a worktree of fsla-devtools) runs instead, and the front door hands that checkout to the graph as the module. In
 fsla-devtools itself the checkout runs its own front door and nothing overrides it.
 
-`--tripwire ARGS` runs fsla_devtools.tripwire (the hooks') from the same checkout; `python3 bazel/bazel --bootstrap`,
-before `bazel` exists, is the machine's one step outside the graph (`fsla_devtools.pinned`). Standard library only: it
-runs before any environment exists."""
+`python3 bazel/bazel --bootstrap`, before `bazel` exists, is the machine's one step outside the graph
+(`fsla_devtools.pinned`). Standard library only: it runs before any environment exists. Every repository's copy is
+this file byte for byte, and its gate's `stub_test` fails on a difference."""
 from __future__ import annotations
 
 import fcntl
@@ -117,10 +117,6 @@ def devtools(root: Path = ROOT) -> Path:
 
 if __name__ == "__main__":
     sys.path.insert(0, str(devtools()))
-    if sys.argv[1:2] == ["--tripwire"]:  # the hooks' content checks (fsla_devtools.tripwire), from the same checkout
-        from fsla_devtools import tripwire
-
-        sys.exit(tripwire.main(sys.argv[2:]))
     from fsla_devtools.graph import front_door
 
     sys.exit(front_door.main(sys.argv[1:], ROOT))

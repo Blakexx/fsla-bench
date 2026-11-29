@@ -2,6 +2,9 @@
 
 load(":defs.bzl", "tree_part")
 
-exports_files(["defs.bzl"])
+exports_files([
+    "bazel",
+    "defs.bzl",
+])
 
 tree_part()
