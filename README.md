@@ -188,14 +188,9 @@ fsla-devtools' `fsla_devtools.docrefs`: every citation these docs make of the tr
 read against its target), on the bench environment, and the hermetic check (`//:hermetic`, fsla-devtools'
 `hermetic_test`: no machine path or machine tool in any action of the gate's checks, the runs, the CPU test tiers, the bench's bundle or the
 gate's sessions, beyond fsla-devtools' allowlist, and every action on the router's workers, as `.bazelrc` says), and the
-Starlark layout lint (`//:starlark_layout`). A change lands as a pull request: its submission (fsla-devtools'
-`fsla_devtools.merge_queue`, `submit SUMMARY --task T`) opens it, the review workflow (`.github/workflows/review.yml`)
-reviews it against Blake's standing rulings (fsla's CONSTITUTION) and this README and approves only a change with no
-finding (else it posts the findings as a comment review; every PR is Blake's own, and he overrides the review by
-his admin bypass), and the merge queue lands it once approved -- rebased onto the
-default branch, this gate run on it (the whole graph less what needs a device), pushed by the queue's deploy key. The
-commit hook (`.githooks/pre-commit`) runs only the content tripwire, and the push hook (`.githooks/pre-push`) refuses
-a push to master that the queue did not make: a change lands by its submission, never by a push.
+Starlark layout lint (`//:starlark_layout`). CI runs this gate on each push to master (`.github/workflows/gate.yml`,
+with fsla at the commit `MODULE.bazel` pins as the candidate). The commit hook (`.githooks/pre-commit`) and the push hook
+(`.githooks/pre-push`) run only the content tripwire.
 
 Bazel is the pinned bazelisk (`python3 bazel/bazel --bootstrap`, fsla-devtools' bootstrap, links it), and it runs through this
 checkout's front door (`bazel/bazel`, fsla-devtools' stub byte for byte, which `//:stub` holds), which runs fsla-devtools' from the commit `MODULE.bazel` pins

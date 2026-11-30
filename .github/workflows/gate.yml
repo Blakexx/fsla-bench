@@ -1,6 +1,6 @@
 # THE CI GATE of this repository, AFTER THE LANDING: the caller of fsla-devtools' reusable gate (.github/workflows/gate.yml
 # there: `bazel test --config=gate //...` through the router), on each push to master, pinned by an exact fsla-devtools
-# commit -- the backstop to the merge queue's gate, which runs before the landing. A red run on master is fixed forward first.
+# commit -- the check after each landing. A red run on master is fixed forward first.
 name: ci-gate
 
 on:
