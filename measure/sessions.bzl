@@ -1,14 +1,15 @@
 """THE BENCH'S MEASUREMENTS, declared from its groups (`@bench_groups//:groups.bzl`, `fsla_bench/measure/groups.py`) over
 the fsla bundles (`@candidate`, `@reference`: fsla-devtools' `bundle` tag) and the bench's own attention reference.
 
-Each session, null gate and memory pass is a DEVICE SESSION (fsla-devtools' `device_session`): `bazel build` of it
+Each session and memory pass is a DEVICE SESSION (fsla-devtools' `device_session`): `bazel build` of it
 measures it on the platform its needs (`TIMING_NEEDS`) route it to, its worker holding what they name, and its store step
 stores it at its own label.
 
 For each group and each arm set it times together, ONE SESSION (`session_<group>_<arms>`) over every bundle's entry of
-those arms on the group's cells and the attention reference's, the candidate's clock reader proving the clock; its
-NULL GATE (`null_<group>_<arms>`) over the same members, so every pair the session compares is read beside what the
-gate found; one MEMORY pass a group (`memory_<group>`). An FSLA arm is a label: an arm the candidate does not export
+those arms on the group's cells and the attention reference's, the candidate's clock reader proving the clock, each
+entry's calls spread over `PROCESSES` processes of its bundle and pooled, so every pair the session compares carries
+its members' spread across processes and the verdict refuses a difference under it; one MEMORY pass a group
+(`memory_<group>`). An FSLA arm is a label: an arm the candidate does not export
 fails this package's analysis (audit D4); a reference contributes the entries it exports, since a commit may predate an
 arm. For each diff surface both bundles export and this bench holds a rule for (`RULES`), one verdict across the two
 commits (`diff_<surface>`), its gate and its store; they are manual, run on purpose (`bazel test //measure:diffs`),
@@ -24,9 +25,14 @@ load("@reference//:exports.bzl", REFERENCE = "ENTRIES")
 load("//bazel:defs.bzl", "device_session", "diff_test", "diff_verdict", "results_store", "timing_entry")
 
 #: WHAT A SESSION NEEDS of its platform (Blake, 2026-11-29: measurements declare their needs like tests): a timing
-#: session, its null gate and a memory pass the timing architecture and the device to themselves. None needs a clock lock
+#: session and a memory pass the timing architecture and the device to themselves. None needs a clock lock
 #: (each runs at the card's own clocks, which it records), and none reads the counters
 TIMING_NEEDS = ["sm_90a", "gpu_exclusive"]
+
+#: THE PROCESSES A COMPARISON SPREADS EACH ENTRY'S CALLS OVER (Blake, 2026-11-30: the bench's 2 and more): each bundle's
+#: entries run in this many processes of it, their calls pooled, and a cross-bundle difference no larger than the
+#: members' spread across those processes is refused by the verdict (fsla-devtools' `processes_per_bundle`)
+PROCESSES = 2
 
 #: WHAT A VERDICT OVER A SIDE ON THE DEVICE NEEDS of its platform (fsla-devtools' `diff_verdict(needs)`: a device action,
 #: routed as a device test is): the architecture fsla builds its kernels for, the hopper's alone
@@ -84,7 +90,7 @@ def _members(group, arms):
     return members
 
 def sessions():
-    """Each group's sessions, their null gates and its memory pass; `gate`, the gate's groups' sessions."""
+    """Each group's sessions and its memory pass; `gate`, the gate's groups' sessions."""
     gate = []
     for name, group in sorted(GROUPS.items()):
         everyone = []
@@ -98,13 +104,7 @@ def sessions():
                 clock = "@candidate//:clock",
                 entries = members,
                 needs = TIMING_NEEDS,
-            )
-            device_session(
-                name = "null_" + target,
-                clock = "@candidate//:clock",
-                entries = members,
-                needs = TIMING_NEEDS,
-                null_gate = True,
+                processes_per_bundle = PROCESSES,
             )
             everyone += [m for m in members if m not in everyone]
             if name in GATE:

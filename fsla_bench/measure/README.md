@@ -6,7 +6,6 @@ every input is a central cell (`fsla_devtools.cells`). This package holds the gr
 reference (`attention.py`); it defines no measurement of fsla's.
 
     bazel build //measure:session_<group>_<arms> --repo_env=FSLA_CANDIDATE=<fsla checkout> # one session, stored
-    bazel build //measure:null_<group>_<arms> --repo_env=FSLA_CANDIDATE=<fsla checkout>    # its null gate
     bazel build //measure:memory_<group> --repo_env=FSLA_CANDIDATE=<fsla checkout>         # each member alone
     bazel test //measure:diffs --repo_env=FSLA_CANDIDATE=<fsla checkout>                   # the verdicts across commits
     bazel query //measure:all --repo_env=FSLA_CANDIDATE=<fsla checkout>                    # every target
@@ -39,11 +38,13 @@ cells and the attention reference's, the candidate's clock reader proving the cl
 that names an arm the candidate exports no entry of fails the analysis; a reference contributes the entries it exports,
 since a commit may predate an arm. Every entry is set up before any call (a barrier), each in its bundle's worker on its
 bundle's interpreter; then the warm-up, then rounds of reps, each rep every entry once in a fresh random order, its
-worker holding the card to itself, an untimed reset before every call. An entry that cannot run on a cell (a binary
-without the arm, a setup that does not fit) is recorded as that member's failure and the session goes on. Its NULL
-GATE (`null_<group>_<arms>`) times the same members against copies of themselves in second workers: where the per-rep
-ratios put one outside their interquartile range, a worker's bias is found, and the verdict does not judge a pair
-whose gate found one. One MEMORY pass a group (`memory_<group>`) takes each member alone. No session locks the clock:
+worker holding the card to itself, an untimed reset between two calls of an entry restoring what the first changed. An
+entry that cannot run on a cell (a binary without the arm, a setup that does not fit) is recorded as that member's
+failure and the session goes on. EVERY SESSION SPREADS EACH ENTRY'S CALLS OVER TWO PROCESSES of its bundle
+(`processes_per_bundle = PROCESSES`, 2: Blake, 2026-11-30) and pools them: the record holds each member's pooled time
+and its spread across the processes, and the verdict refuses a difference between two bundles' members no larger than
+the larger of their spreads (`within_spread`) -- a difference one bundle's processes show between themselves. One
+MEMORY pass a group (`memory_<group>`) takes each member alone. No session locks the clock:
 each runs at the card's own clocks, which it records.
 
 Each of them is a DEVICE SESSION (fsla-devtools' `device_session`, README.md#timing there): its needs are
@@ -66,8 +67,7 @@ where none does; the oracle's and the producer's sides are on the host.
 ## Records
 
 Each target that stores keeps its samples at its own label (`records/fsla_bench/measure/<target>/<run>.json` in the data
-repository): a session at `@fsla_bench//measure:session_<group>_<arms>`, its null gate at `null_<group>_<arms>`, a memory
-pass at `memory_<group>` (each stored by the session program), a cross-commit verdict at `store_diff_<surface>`, through
+repository): a session at `@fsla_bench//measure:session_<group>_<arms>`, a memory pass at `memory_<group>` (each stored by the session program), a cross-commit verdict at `store_diff_<surface>`, through
 `fsla_devtools.results`. A
 session's samples are raw and ordered (round, rep, position); which bundle is the reference for a ratio is chosen when
 the records are read (`python -m fsla_devtools.results verdict --reference @reference`), within a session.

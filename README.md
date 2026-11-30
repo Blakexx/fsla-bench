@@ -32,7 +32,7 @@ fsla_bench/
                         *.cells.json
   measure/              the measurement suite's groups and attention reference (measure/README.md)
 mqar/                   the grids' targets: every cell's chain of chunk actions, its row, each grid's store (grids.bzl)
-measure/                the measurement suite's targets: sessions, null gates, memory passes and diffs over the bundles
+measure/                the measurement suite's targets: sessions, memory passes and diffs over the bundles
 tests/<area>/           one directory per area above
 ```
 
@@ -132,8 +132,8 @@ whose own pinned fsla-devtools reads the router's config (fsla-devtools at 6890a
 hand through its own front door with a dev config of its era, never as the reference: fsla-devtools' README.md#the-router), kept by content in the machine's bundle cache and read here through
 this checkout's pointer (fsla-devtools' `bundle` tag, its README's #bundles), each on an environment composed here from
 the lock and packages its bundle ships (`candidate_env`, `reference_env`), their timing entries beside fsla-bench's
-attention reference in one interleaved session per group of central cells and arm set, each with its null gate, a
-memory pass a group, and the diffs of the surfaces both commits export; every result stored. Each session is a
+attention reference in one interleaved session per group of central cells and arm set, each entry's calls spread over
+two processes of its bundle and pooled (the verdict refusing a difference under their spread), a memory pass a group, and the diffs of the surfaces both commits export; every result stored. Each session is a
 device session, measured as an action on a platform its needs (`sm_90a`, `gpu_exclusive`) route it to, its worker
 holding the card, and stored by its store step, the one action that writes into the store; a diff over a side on the device is a device action too (`needs`), its verdict a build output
 on the platform its needs route it to. See [`fsla_bench/measure/README.md`](fsla_bench/measure/README.md). A command naming the candidate builds its bundle first;
@@ -156,7 +156,7 @@ checkout the dev config's `store.root` names), at the label of the target that p
 store target's (`@fsla_bench//mqar:<config>`, `<config>.<tier>`, `<config>.<arch>...`: `fsla_bench/results.py`), one
 sample a row whose semantics are its file and the digests of what produced it (the bench's package and specs, the
 candidate's tree), stored once for that code; and the measurement suite at each storing target's own label
-(`@fsla_bench//measure:session_<group>_<arms>`, `null_...`, `memory_<group>`, `store_diff_<surface>`). Failures are
+(`@fsla_bench//measure:session_<group>_<arms>`, `memory_<group>`, `store_diff_<surface>`). Failures are
 samples too. The readers (`fsla_bench.mqar.analysis.graph`, the seed confirmation's winners) take every label of one
 config, the newest ok row per run id. Nothing is written on a box: a row reaches this machine as a build output, and
 the store target's run writes it.

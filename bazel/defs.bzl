@@ -50,7 +50,7 @@ def timing_entry(name, **kwargs):
     _timing_entry(name = name, bundle = Label("//measure:bundle"), **kwargs)
 
 def device_session(name, **kwargs):
-    """A session, its null gate or a memory pass as a device action on the bench environment, routed by its needs and
+    """A session or a memory pass as a device action on the bench environment, routed by its needs and
     stored by its store step at its own label (`bazel build`)."""
     _device_session(name = name, workspace = native.module_name(), venv = VENV, **kwargs)
 
