@@ -21,7 +21,7 @@ class Sessions(unittest.TestCase):
         for path in manifests:
             manifest = json.loads(path.read_text())
             self.assertEqual((manifest["mode"], manifest["processes_per_bundle"]), ("session", 2), path.name)
-            self.assertEqual(label_path(manifest["label"]).name, path.name.removesuffix(".session.json"))
+            self.assertEqual(label_path(manifest["label"]).name, path.name.removesuffix(".program.session.json"))
 
     def test_every_session_and_memory_pass_is_stored_at_a_label_the_store_takes(self):
         labels = json.loads((Path(os.environ["LABELS"]) / "_main" / "measure" / "session_labels.json").read_text())
