@@ -36,16 +36,15 @@ sessions' programs `//measure:gate` builds.
 For each group and arm set, one SESSION (`session_<group>_<arms>`): every bundle's entry of those arms on the group's
 cells and the attention reference's, the candidate's clock reader proving the clock. An FSLA arm is a LABEL: a group
 that names an arm the candidate exports no entry of fails the analysis; a reference contributes the entries it exports,
-since a commit may predate an arm. EVERY ENTRY RUNS IN TWO PROCESSES of its bundle (`processes_per_bundle = PROCESSES`,
-2: Blake, 2026-11-30), each a worker on the bundle's interpreter, and is set up in both before any call (a barrier);
-then the warm-up in each, then rounds of reps, each rep every entry once in a fresh random order, its calls taken in
-turn by its two processes, the session's worker holding the card to itself, an untimed reset between two calls of an
-entry restoring what the first changed. An entry that cannot run on a cell (a binary without the arm, a setup that does
-not fit) is recorded as that member's failure and the session goes on. The two processes' calls are POOLED: the record
-holds each member's pooled time and its spread across the processes, and the verdict refuses a difference between two bundles' members no larger than
-the larger of their spreads (`within_spread`) -- a difference one bundle's processes show between themselves. One
-MEMORY pass a group (`memory_<group>`) takes each member alone. No session locks the clock:
-each runs at the card's own clocks, which it records.
+since a commit may predate an arm. The session is fsla-devtools' interleaved session (README.md#timing there: its
+barrier, warm-up, random order and resets), its worker holding the card to itself; an entry that cannot run on a cell
+(a binary without the arm, a setup that does not fit) is that member's failure and the session goes on. The bench
+compares two bundles, and a process of a bundle can run its entries apart from another process of the same bundle,
+which a comparison would read as a difference between the two codes: so EVERY SESSION RUNS EACH ENTRY IN TWO PROCESSES
+of its bundle (`processes_per_bundle = PROCESSES`, 2: Blake, 2026-11-30), the record holds each member's spread across
+them, and the verdict refuses a difference between two bundles' members no larger than that spread (`within_spread`).
+One MEMORY pass a group (`memory_<group>`) takes each member alone. No session locks the clock: each runs at the
+card's own clocks, which it records.
 
 Each of them is a DEVICE SESSION (fsla-devtools' `device_session`, README.md#timing there): its needs are
 `TIMING_NEEDS` (`measure/sessions.bzl`: `sm_90a` and `gpu_exclusive`, the measurements' rule -- no clock lock and no
