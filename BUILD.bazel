@@ -140,6 +140,7 @@ hermetic_test(
         ":research_python",
         ":ruff",
         ":ruff_e3",
+        ":sessions",
         ":starlark_layout",
         ":stub",
         ":tests_models",

@@ -6,5 +6,6 @@
 {"pinned_at": "2647da1ada81", "reviewed": true, "sha256": "", "target": "fsla_bench/mqar/analysis/graph.py"}
 {"pinned_at": "2647da1ada81", "reviewed": true, "sha256": "", "target": "fsla_bench/results.py"}
 {"pinned_at": "2647da1ada81", "reviewed": true, "sha256": "", "target": "measure"}
+{"pinned_at": "84763edb42ef", "reviewed": true, "sha256": "", "target": "tests/measure/test_sessions.py"}
 {"pinned_at": "d9618ad5017d", "reviewed": true, "sha256": "", "target": "tests/mqar/test_chunk.py"}
 {"pinned_at": "2647da1ada81", "reviewed": true, "sha256": "", "target": "tests/results/test_records.py"}

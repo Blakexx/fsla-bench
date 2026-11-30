@@ -75,4 +75,5 @@ the records are read (`python -m fsla_devtools.results verdict --reference @refe
 ## Tests
 
 The groups are checked against the central cells at every fetch of `@bench_groups`; fsla-devtools' own tests check the
-session program, the bundle export and the diff (`test_session`, `test_export`, `test_diff`).
+session program, the bundle export and the diff (`test_session`, `test_export`, `test_diff`), and the bench's own
+`//:sessions` (`tests.measure.test_sessions`) holds every session the gate builds at two processes a bundle.

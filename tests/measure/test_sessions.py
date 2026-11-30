@@ -1,6 +1,6 @@
 """The bench's comparison sessions as the gate builds them (`//measure:gate`, the gate groups' session programs): every
 session's manifest spreads each entry's calls over two processes of its bundle (`processes_per_bundle`, Blake
-2026-11-30), so the verdict reads each pair beside its members' spread across processes, and none is a null gate.
+2026-11-30), so the verdict reads each pair beside its members' spread across processes.
 `python -m unittest tests.measure.test_sessions` with `SESSIONS` the runfiles root holding the manifests."""
 from __future__ import annotations
 
