@@ -65,21 +65,17 @@ jobs:
           echo "schema=$(python3 -I "$RUNNER_TEMP/review.py" schema)" >> "$GITHUB_OUTPUT"
 
       # THE REVIEWER'S MODEL (Blake, 2026-11-30): the PR's review:sonnet|review:opus label (none: sonnet), read when the
-      # review runs, so a label set just after the PR opened counts; a change under csrc/ is reviewed at Opus whatever
-      # the label
+      # review runs, so a label set just after the PR opened counts (fsla's review adds an Opus floor for its csrc/; this
+      # repository has no csrc/)
       - name: the model
         id: model
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           labels="$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json labels -q '.labels[].name')"
-          files="$(git -C pr diff --name-only "$BASE...$HEAD")"
           model=sonnet
           if printf '%s\n' "$labels" | grep -qx 'review:opus'; then model=opus; fi
-          if printf '%s\n' "$files" | grep -q '^csrc/'; then model=opus; fi
           echo "the review runs on $model"
           echo "model=$model" >> "$GITHUB_OUTPUT"
 
