@@ -1,6 +1,6 @@
 # THE CI GATE: one command, three triggers -- `bazel test --config=gate //...`, the gate config fsla-devtools' front door reads
-# for every repository (the whole graph less what needs a device; this repository's own needs are `build:gate` lines in its
-# .bazelrc), the same command as the local merge queue's gate -- on a pull request, in the merge group and on a push to the default
+# for every repository (the whole graph less what needs a device; this repository's own need is the candidate, named on the
+# command), the same command as the local merge queue's gate -- on a pull request, in the merge group and on a push to the default
 # branch (the post-merge check), through the router: BuildBuddy's remote cache and executor (the repository secrets
 # REMOTE_EXECUTOR, REMOTE_KEY, which a pull request from a fork does not get: it builds on the runner's own worker).
 name: ci-gate
@@ -32,12 +32,13 @@ jobs:
           dir: ${{ runner.temp }}/pinned
           writable: 'true'
       # the candidate: fsla at the commit this module pins; the checkouts are outside the workspace, so `//...` loads none of them
-      - name: the pinned fsla, as the candidate (the bench's gate config reads FSLA_CANDIDATE)
+      - name: the pinned fsla, as the candidate (the gate command names it)
         run: echo "FSLA_CANDIDATE=$(ls -d $RUNNER_TEMP/pinned/fsla@*)" >> "$GITHUB_ENV"
       - uses: fsla-org/fsla-devtools/.github/actions/graph@f764424f53d2215a45a1a51de228cb1785b5a6e2
         with:
           remote_executor: ${{ secrets.REMOTE_EXECUTOR }}
           remote_key: ${{ secrets.REMOTE_KEY }}
-      - run: bazel test --config=gate //...
+      # the candidate is named on the command line, which makes the front door build its bundle first (README.md#local-runs)
+      - run: bazel test --config=gate --repo_env=FSLA_CANDIDATE="$FSLA_CANDIDATE" //...
       - uses: fsla-org/fsla-devtools/.github/actions/transfer@f764424f53d2215a45a1a51de228cb1785b5a6e2
         if: always()
