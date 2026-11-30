@@ -1,13 +1,17 @@
 """The bench's comparison sessions as the gate builds them (`//measure:gate`, the gate groups' session programs): every
 session's manifest spreads each entry's calls over two processes of its bundle (`processes_per_bundle`, Blake
-2026-11-30), so the verdict reads each pair beside its members' spread across processes.
-`python -m unittest tests.measure.test_sessions` with `SESSIONS` the runfiles root holding the manifests."""
+2026-11-30), so the verdict reads each pair beside its members' spread across processes, and each is stored at a label
+the store takes (a session's name holds its arms' parameters: `flash@decode,h=256x4`).
+`python -m unittest tests.measure.test_sessions` with `SESSIONS` and `LABELS` the runfiles root holding the manifests and
+the labels' list (`//measure:session_labels`)."""
 from __future__ import annotations
 
 import json
 import os
 import unittest
 from pathlib import Path
+
+from fsla_devtools.results.store import label_path
 
 
 class Sessions(unittest.TestCase):
@@ -17,6 +21,13 @@ class Sessions(unittest.TestCase):
         for path in manifests:
             manifest = json.loads(path.read_text())
             self.assertEqual((manifest["mode"], manifest["processes_per_bundle"]), ("session", 2), path.name)
+            self.assertEqual(label_path(manifest["label"]).name, path.name.removesuffix(".program.session.json"))
+
+    def test_every_session_and_memory_pass_is_stored_at_a_label_the_store_takes(self):
+        labels = json.loads((Path(os.environ["LABELS"]) / "_main" / "measure" / "session_labels.json").read_text())
+        self.assertTrue(any("@" in label.rpartition(":")[2] for label in labels), "no session over an arm with parameters")
+        for label in labels:
+            label_path(label)
 
 
 if __name__ == "__main__":
