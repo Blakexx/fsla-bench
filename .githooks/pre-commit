@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # fsla-bench's commit check, in the tree: `core.hooksPath` points a checkout here (per worktree). It runs the content
 # tripwire over the staged diff (`fsla_devtools.tripwire`, through this workspace's front door) and nothing more: agents
-# commit freely, and `bazel test //:gate` is the merge queue's, on each landing's rebased range (fsla_devtools.merge_queue).
+# commit freely, and `bazel test --config=gate //...` is the gate, run by CI and by the merge queue on each landing's rebased range.
 set -euo pipefail
 root="$(git rev-parse --show-toplevel)"
 exec "$root/bazel/bazel" --tripwire --staged

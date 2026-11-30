@@ -144,23 +144,6 @@ hermetic_test(
     venv = VENV,
 )
 
-#: THE GATE: every check this workspace holds; the merge queue runs it on each landing (fsla_devtools.merge_queue)
-test_suite(
-    name = "gate",
-    tests = [
-        ":bazelversion",
-        ":declarations",
-        ":docrefs",
-        ":hermetic",
-        ":mqar_cells_test",
-        ":records",
-        ":ruff",
-        ":ruff_e3",
-        ":starlark_layout",
-        ":stub",
-    ],
-)
-
 #: THE RUNS (README.md#local-runs): each environment's interpreter, and the documented commands. A run that imports fsla
 #: reads it from the candidate bundle's tree (`--repo_env=FSLA_CANDIDATE=<fsla checkout>`), never a checkout on a path.
 bench_python(name = "bench_python")
