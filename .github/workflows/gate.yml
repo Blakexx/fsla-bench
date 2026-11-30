@@ -1,4 +1,4 @@
-# THE CI GATE: one gate, one command, three triggers -- the landing gate's command (fsla-devtools' `merge_queue.GATE`, the same
+# THE CI GATE: one gate, one command, three triggers -- the landing gate's command (fsla-devtools' `fsla_devtools.gate`, the same
 # entry the local merge queue runs: the whole graph less what needs a device) on a pull request, in the merge group and on a
 # push to the default branch (the post-merge check), through the router: BuildBuddy's remote cache and executor (the repository
 # secrets REMOTE_EXECUTOR, REMOTE_KEY, which a pull request from a fork does not get: it builds on the runner's own worker).
@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2, by its commit
-      - uses: fsla-org/fsla-devtools/.github/actions/pinned-siblings@610ecf5a9d36ddd114645db60b135bc882f0596d # by its commit
+      - uses: fsla-org/fsla-devtools/.github/actions/pinned-siblings@ab2cc5d56a59f43c7becf852397a767f216518fb # by its commit
         with:
           self: fsla-bench
           dir: ${{ runner.temp }}/pinned
@@ -33,16 +33,16 @@ jobs:
       # the candidate: fsla at the commit this module pins, built here; the checkouts are outside the workspace, so `//...` loads none of them
       - name: the pinned fsla, as the candidate
         run: echo "FSLA_CANDIDATE=$(ls -d "$RUNNER_TEMP"/pinned/fsla@*)" >> "$GITHUB_ENV"
-      - uses: fsla-org/fsla-devtools/.github/actions/graph@610ecf5a9d36ddd114645db60b135bc882f0596d
+      - uses: fsla-org/fsla-devtools/.github/actions/graph@ab2cc5d56a59f43c7becf852397a767f216518fb
         with:
           remote_executor: ${{ secrets.REMOTE_EXECUTOR }}
           remote_key: ${{ secrets.REMOTE_KEY }}
       # without the bytes (--remote_download_minimal): only the test results and logs come down
-      - uses: fsla-org/fsla-devtools/.github/actions/gate@610ecf5a9d36ddd114645db60b135bc882f0596d
+      - uses: fsla-org/fsla-devtools/.github/actions/gate@ab2cc5d56a59f43c7becf852397a767f216518fb
         with:
           bazel_args: |
             --remote_download_minimal
             --build_event_json_file=${{ runner.temp }}/bep.json
             --repo_env=FSLA_CANDIDATE=${{ env.FSLA_CANDIDATE }}
-      - uses: fsla-org/fsla-devtools/.github/actions/transfer@610ecf5a9d36ddd114645db60b135bc882f0596d
+      - uses: fsla-org/fsla-devtools/.github/actions/transfer@ab2cc5d56a59f43c7becf852397a767f216518fb
         if: always()
