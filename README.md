@@ -184,8 +184,8 @@ fsla-devtools' `fsla_devtools.docrefs`: every citation these docs make of the tr
 read against its target), on the bench environment, and the hermetic check (`//:hermetic`, fsla-devtools'
 `hermetic_test`: no machine path or machine tool in any action of the gate's checks, the runs, the CPU test tiers, the bench's bundle or the
 gate's sessions, beyond fsla-devtools' allowlist, and every action on the router's workers, as `.bazelrc` says), and the
-Starlark layout lint (`//:starlark_layout`). The commit hook (`.githooks/pre-commit` -> `bazel/bazel --commit-gate`, fsla-devtools' commit gate) runs
-it on the commit as git will write it.
+Starlark layout lint (`//:starlark_layout`). The merge queue (fsla-devtools' `fsla_devtools.merge_queue`) runs
+it on each landing, rebased onto the default branch; the commit hook (`.githooks/pre-commit`) runs only the content tripwire.
 
 Bazel is the pinned bazelisk (`python3 bazel/bazel --bootstrap`, fsla-devtools' bootstrap, links it), and it runs through this
 checkout's front door (`bazel/bazel`, fsla-devtools' stub byte for byte, which `//:stub` holds), which runs fsla-devtools' from the commit `MODULE.bazel` pins

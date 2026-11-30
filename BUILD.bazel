@@ -145,7 +145,7 @@ hermetic_test(
     venv = VENV,
 )
 
-#: THE GATE: every check this workspace holds; the commit hook runs it (.githooks/pre-commit)
+#: THE GATE: every check this workspace holds; the merge queue runs it on each landing (fsla_devtools.merge_queue)
 test_suite(
     name = "gate",
     tests = [
