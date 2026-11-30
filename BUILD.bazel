@@ -74,7 +74,10 @@ tree_test(
     size = "small",
     cmd = ["python3", "-m", "unittest", "tests.measure.test_sessions"],
     data = [":tree"],
-    repos = {"//measure:gate": "SESSIONS"},
+    repos = {
+        "//measure:gate": "SESSIONS",
+        "//measure:session_labels": "LABELS",
+    },
 )
 
 tree_test(

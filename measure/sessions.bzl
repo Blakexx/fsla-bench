@@ -90,8 +90,9 @@ def _members(group, arms):
     return members
 
 def sessions():
-    """Each group's sessions and its memory pass; `gate`, the gate's groups' sessions."""
-    gate = []
+    """Each group's sessions and its memory pass; `gate`, the gate's groups' sessions; `session_labels`, the label every
+    session and memory pass is stored at."""
+    gate, labels = [], []
     for name, group in sorted(GROUPS.items()):
         everyone = []
         for arms in group["together"]:
@@ -106,6 +107,7 @@ def sessions():
                 needs = TIMING_NEEDS,
                 processes_per_bundle = PROCESSES,
             )
+            labels.append("session_" + target)
             everyone += [m for m in members if m not in everyone]
             if name in GATE:
                 #: the session's program, every bundle built (its measurement is the device action's, never the gate's)
@@ -117,9 +119,19 @@ def sessions():
                 memory = True,
                 needs = TIMING_NEEDS,
             )
+            labels.append("memory_" + name)
     native.filegroup(
         name = "gate",
         srcs = gate,
+    )
+
+    #: THE STORED LABELS, every session's and memory pass's (`@<workspace>//measure:<name>`), which a test holds to the
+    #: store's form: a group's arm with parameters is part of its session's name
+    native.genrule(
+        name = "session_labels",
+        outs = ["session_labels.json"],
+        cmd = "cat > $@ <<'EOF'\n%s\nEOF" % json.encode(["@%s//%s:%s" % (native.module_name(), native.package_name(), n)
+                                                              for n in labels]),
     )
 
 def diffs():

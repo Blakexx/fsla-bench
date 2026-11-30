@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   review:
-    uses: fsla-org/fsla-devtools/.github/workflows/review.yml@347fc0d771a8616015ad106e517e6a6ccfbcc535
+    uses: fsla-org/fsla-devtools/.github/workflows/review.yml@e830fbe634dcdae53c5ef1bd46633bb5f588ee76
     secrets: inherit
     with:
       standards: |
