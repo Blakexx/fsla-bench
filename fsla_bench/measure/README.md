@@ -5,11 +5,9 @@ measurement rules (`bazel/defs.bzl`): every session is fsla-devtools' session pr
 every input is a central cell (`fsla_devtools.cells`). This package holds the groups (`groups.py`) and the attention
 reference (`attention.py`); it defines no measurement of fsla's.
 
-    bazel run //measure:session_<group>_<arms> --repo_env=FSLA_CANDIDATE=<fsla checkout>   # one session, stored
-    bazel run //measure:null_<group>_<arms> --repo_env=FSLA_CANDIDATE=<fsla checkout>      # its null gate
-    bazel run //measure:memory_<group> --repo_env=FSLA_CANDIDATE=<fsla checkout>           # each member alone
-    bazel run //measure:session_<...> --repo_env=FSLA_CANDIDATE=... -- --no-store          # measure, store nothing
-    bazel build //measure:session_<...>.store --repo_env=FSLA_CANDIDATE=...                # on a platform its needs route to
+    bazel build //measure:session_<group>_<arms> --repo_env=FSLA_CANDIDATE=<fsla checkout> # one session, stored
+    bazel build //measure:null_<group>_<arms> --repo_env=FSLA_CANDIDATE=<fsla checkout>    # its null gate
+    bazel build //measure:memory_<group> --repo_env=FSLA_CANDIDATE=<fsla checkout>         # each member alone
     bazel test //measure:diffs --repo_env=FSLA_CANDIDATE=<fsla checkout>                   # the verdicts across commits
     bazel query //measure:all --repo_env=FSLA_CANDIDATE=<fsla checkout>                    # every target
 
@@ -34,25 +32,25 @@ A GROUP is a selection of central cells and its relation, as code: what it holds
 value width 64, FSLA's state N = 65536, attention one bf16 head), the parameters its cells share, and the arm sets it
 times together. `check` refuses a group whose cells break its claim; Bazel reads the groups through the bench's
 `groups` extension (`bazel/private/groups.bzl`, `described()`), so a broken group fails the fetch. `GATE` names the groups whose
-sessions `//measure:gate` builds.
+sessions' programs `//measure:gate` builds.
 
 For each group and arm set, one SESSION (`session_<group>_<arms>`): every bundle's entry of those arms on the group's
 cells and the attention reference's, the candidate's clock reader proving the clock. An FSLA arm is a LABEL: a group
 that names an arm the candidate exports no entry of fails the analysis; a reference contributes the entries it exports,
 since a commit may predate an arm. Every entry is set up before any call (a barrier), each in its bundle's worker on its
-bundle's interpreter; then the warm-up, then rounds of reps, each rep every entry once in a fresh random order, under
-the GPU lock and the clock lock, an untimed reset before every call. An entry that cannot run on a cell (a binary
+bundle's interpreter; then the warm-up, then rounds of reps, each rep every entry once in a fresh random order, its
+worker holding the card to itself, an untimed reset before every call. An entry that cannot run on a cell (a binary
 without the arm, a setup that does not fit) is recorded as that member's failure and the session goes on. Its NULL
 GATE (`null_<group>_<arms>`) times the same members against copies of themselves in second workers: where the per-rep
 ratios put one outside their interquartile range, a worker's bias is found, and the verdict does not judge a pair
-whose gate found one. One MEMORY pass a group (`memory_<group>`) takes each member alone. Every session claims
-`unlocked`: the rented card's container declares no clock lock, and a host that declares one still locks and proves it.
+whose gate found one. One MEMORY pass a group (`memory_<group>`) takes each member alone. No session locks the clock:
+each runs at the card's own clocks, which it records.
 
-Each of them is also a DEVICE SESSION, `<target>.store` (fsla-devtools' `device_session`, README.md#device-sessions
-there): its needs are `TIMING_NEEDS` (`measure/sessions.bzl`: `sm_90a` and `gpu_exclusive`, the measurements' rule --
-no clock lock, since every session claims `unlocked`, and no counters), so `bazel build` measures it as an action on the
-first platform that serves them (a rented H100 through the router, never this machine's card) and its store step
-stores the sample at the session's own label, once. A machine that serves no such platform, or mounts no store,
+Each of them is a DEVICE SESSION (fsla-devtools' `device_session`, README.md#timing there): its needs are
+`TIMING_NEEDS` (`measure/sessions.bzl`: `sm_90a` and `gpu_exclusive`, the measurements' rule -- no clock lock and no
+counters), so `bazel build` measures it as an action on the first platform that serves them (a rented H100 through the
+router, never this machine's card), its worker holding the card to itself, and its store step stores the sample at the
+session's own label, once. A machine that serves no such platform, or mounts no store,
 refuses it by name.
 
 ## The diffs

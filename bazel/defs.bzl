@@ -13,8 +13,6 @@ load(
     _diff_test = "diff_test",
     _diff_verdict = "diff_verdict",
     _docrefs_test = "docrefs_test",
-    _interleaved_timing = "interleaved_timing",
-    _measure_memory = "measure_memory",
     _pytest_tier = "pytest_tier",
     _results_store = "results_store",
     _timing_bundle = "timing_bundle",
@@ -51,17 +49,10 @@ def timing_entry(name, **kwargs):
     """A timing entry of this tree, in its bundle (`//measure:bundle`)."""
     _timing_entry(name = name, bundle = Label("//measure:bundle"), **kwargs)
 
-def interleaved_timing(name, **kwargs):
-    """An interleaved session, or its null gate, the session program on the bench environment, stored at its own label."""
-    _interleaved_timing(name = name, workspace = native.module_name(), venv = VENV, **kwargs)
-
-def measure_memory(name, **kwargs):
-    """A memory pass, the session program on the bench environment, stored at its own label."""
-    _measure_memory(name = name, workspace = native.module_name(), venv = VENV, **kwargs)
-
 def device_session(name, **kwargs):
-    """A session as a device action, routed by its needs, stored by its store step at the session's label (`bazel build`)."""
-    _device_session(name = name, venv = VENV, **kwargs)
+    """A session, its null gate or a memory pass as a device action on the bench environment, routed by its needs and
+    stored by its store step at its own label (`bazel build`)."""
+    _device_session(name = name, workspace = native.module_name(), venv = VENV, **kwargs)
 
 def diff_verdict(name, **kwargs):
     """Two diff sides compared on the bench environment."""

@@ -1,0 +1,7 @@
+{
+  "runs": {
+    "//:mqar_cells": "THE MQAR CELL MANIFESTS' WRITER (`fsla_bench.mqar.cells write`): expands the specs over the candidate's fsla into the checkout's manifests -- the checkout's own files; it computes no result",
+    "//:bench_python": "THE BENCH ENVIRONMENT'S INTERPRETER, for reading stored records (`fsla_bench.mqar.analysis`: the graph grid's tables and figures): it measures nothing; a program that computes a result is an action",
+    "//:research_python": "THE RESEARCH ENVIRONMENT'S INTERPRETER, for reading stored records and the papers' data: it measures nothing; a program that computes a result is an action"
+  }
+}

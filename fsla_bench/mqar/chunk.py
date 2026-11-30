@@ -16,14 +16,12 @@ chain of K chunks trains the same weights as one run of E epochs (`tests/mqar/te
 A REFUSAL -- an exception the cell raises building or training (fsla's own refusal of a pass it lacks, a config it
 refuses) -- is the cell's outcome: the chunk exits 0 with the error in its metrics, every later chunk passes it on, and
 the row says `ok: false`. A FAULT -- the device lost or out of memory, the chunk's own timeout -- exits non-zero, so
-nothing is cached and the same command trains it again. On this machine's own platform a chunk takes the GPU lock
-exclusive and caps its share of the card (`MEMORY_FRACTION`), since the card is shared with an interactive session;
-where the platform holds the device (`FSLA_GPU_LOCK_HELD=platform`) it takes neither.
+nothing is cached and the same command trains it again. A chunk takes no lock: its worker holds the card for it, exclusive
+where its needs say so (`gpu_exclusive`; fsla-devtools' README.md#the-one-worker).
 """
 from __future__ import annotations
 
 import argparse
-import contextlib
 import json
 import os
 import random
@@ -33,10 +31,6 @@ import threading
 import time
 from pathlib import Path
 
-#: where the platform holds the device (an executor's backend sets it); else this machine's own platform
-HELD = "FSLA_GPU_LOCK_HELD"
-#: the share of this machine's card a chunk takes on its own platform
-MEMORY_FRACTION = 0.65
 #: what a fault is: the device lost or out of memory (an exit, never a cached outcome); any other exception is a refusal
 FAULTS = ("CUDA error", "CUDA out of memory", "out of memory", "device-side assert", "NCCL")
 
@@ -80,19 +74,6 @@ def _set_rng(state: dict) -> None:
     torch.random.set_rng_state(state["torch"].cpu())
     if state["cuda"] is not None and torch.cuda.is_available():
         torch.cuda.set_rng_state_all([s.cpu() for s in state["cuda"]])
-
-
-def _device_held() -> contextlib.AbstractContextManager:
-    """This machine's GPU lock exclusive and the memory cap, on this machine's own platform with a device; nothing where
-    the platform holds the device or there is none."""
-    import torch
-
-    if os.environ.get(HELD) == "platform" or not torch.cuda.is_available():
-        return contextlib.nullcontext()
-    from fsla_devtools.locks.gpu import gpu_lock
-
-    torch.cuda.set_per_process_memory_fraction(MEMORY_FRACTION)
-    return gpu_lock(mode="exclusive")
 
 
 def _watchdog(seconds: int | None) -> None:
@@ -264,7 +245,7 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("a chain's chunk 1 makes the data (--data-out); a later chunk reads it with the state before (--data, "
                  "--state); a one-chunk cell makes its data in its own scratch")
     _watchdog(a.timeout)
-    with _device_held(), tempfile.TemporaryDirectory(prefix="mqar-data-") as scratch:
+    with tempfile.TemporaryDirectory(prefix="mqar-data-") as scratch:
         got = train_chunk(cfg, chunk=a.chunk, of=a.of, per=a.epochs_per_chunk or cfg.max_epochs, out=a.out,
                           metrics_out=a.metrics, data=a.data_out or a.data or Path(scratch), state_in=a.state,
                           metrics_in=a.metrics_in)

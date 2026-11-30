@@ -118,6 +118,8 @@ starlark_layout_test(
 hermetic_test(
     name = "hermetic",
     size = "small",
+    #: the bench's own allowlist: the runs it states, each with why
+    allowlist = "hermetic.json",
     targets = [
         ":bazelversion",
         ":bench_python",

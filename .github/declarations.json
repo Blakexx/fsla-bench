@@ -18,6 +18,7 @@
     "requirements.lock",
     "research.in",
     "research.lock",
+    "hermetic.json",
     "fsla_bench",
     "measure",
     "mqar",

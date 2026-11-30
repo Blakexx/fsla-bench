@@ -1,9 +1,9 @@
 """THE BENCH'S MEASUREMENTS, declared from its groups (`@bench_groups//:groups.bzl`, `fsla_bench/measure/groups.py`) over
 the fsla bundles (`@candidate`, `@reference`: fsla-devtools' `bundle` tag) and the bench's own attention reference.
 
-Each session, null gate and memory pass is also a DEVICE SESSION (`<target>.store`, fsla-devtools' `device_session`):
-built on the platform its needs (`TIMING_NEEDS`) route it to, stored by its store step at the session's own label; the
-bare target is the session run on this machine.
+Each session, null gate and memory pass is a DEVICE SESSION (fsla-devtools' `device_session`): `bazel build` of it
+measures it on the platform its needs (`TIMING_NEEDS`) route it to, its worker holding what they name, and its store step
+stores it at its own label.
 
 For each group and each arm set it times together, ONE SESSION (`session_<group>_<arms>`) over every bundle's entry of
 those arms on the group's cells and the attention reference's, the candidate's clock reader proving the clock; its
@@ -21,11 +21,11 @@ load("@bench_groups//:groups.bzl", "GATE", "GROUPS")
 load("@candidate//:exports.bzl", CANDIDATE = "ENTRIES")
 load("@fsla_cells//:cells.bzl", "CELLS")
 load("@reference//:exports.bzl", REFERENCE = "ENTRIES")
-load("//bazel:defs.bzl", "device_session", "diff_test", "diff_verdict", "interleaved_timing", "measure_memory", "results_store", "timing_entry")
+load("//bazel:defs.bzl", "device_session", "diff_test", "diff_verdict", "results_store", "timing_entry")
 
 #: WHAT A SESSION NEEDS of its platform (Blake, 2026-11-29: measurements declare their needs like tests): a timing
-#: session, its null gate and a memory pass the timing architecture and the device to themselves. Every session claims
-#: `unlocked`, so none needs a clock lock, and none reads the counters
+#: session, its null gate and a memory pass the timing architecture and the device to themselves. None needs a clock lock
+#: (each runs at the card's own clocks, which it records), and none reads the counters
 TIMING_NEEDS = ["sm_90a", "gpu_exclusive"]
 
 #: WHAT A VERDICT OVER A SIDE ON THE DEVICE NEEDS of its platform (fsla-devtools' `diff_verdict(needs)`: a device action,
@@ -93,39 +93,29 @@ def sessions():
             if not members:
                 continue
             target = "%s_%s" % (name, "+".join(arms))
-            interleaved_timing(
+            device_session(
                 name = "session_" + target,
-                claim = "unlocked",
                 clock = "@candidate//:clock",
                 entries = members,
-            )
-            interleaved_timing(
-                name = "null_" + target,
-                claim = "unlocked",
-                clock = "@candidate//:clock",
-                entries = members,
-                null_gate = True,
-            )
-            for target_name in ("session_" + target, "null_" + target):
-                device_session(
-                    name = target_name + ".store",
-                    session = ":" + target_name,
-                    needs = TIMING_NEEDS,
-                    tags = ["manual"],
-                )
-            everyone += [m for m in members if m not in everyone]
-            if name in GATE:
-                gate.append(":session_" + target)
-        if everyone:
-            measure_memory(
-                name = "memory_" + name,
-                entries = everyone,
+                needs = TIMING_NEEDS,
             )
             device_session(
-                name = "memory_%s.store" % name,
-                session = ":memory_" + name,
+                name = "null_" + target,
+                clock = "@candidate//:clock",
+                entries = members,
                 needs = TIMING_NEEDS,
-                tags = ["manual"],
+                null_gate = True,
+            )
+            everyone += [m for m in members if m not in everyone]
+            if name in GATE:
+                #: the session's program, every bundle built (its measurement is the device action's, never the gate's)
+                gate.append(":session_%s.program" % target)
+        if everyone:
+            device_session(
+                name = "memory_" + name,
+                entries = everyone,
+                memory = True,
+                needs = TIMING_NEEDS,
             )
     native.filegroup(
         name = "gate",

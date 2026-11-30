@@ -133,14 +133,14 @@ hand through its own front door with a dev config of its era, never as the refer
 this checkout's pointer (fsla-devtools' `bundle` tag, its README's #bundles), each on an environment composed here from
 the lock and packages its bundle ships (`candidate_env`, `reference_env`), their timing entries beside fsla-bench's
 attention reference in one interleaved session per group of central cells and arm set, each with its null gate, a
-memory pass a group, and the diffs of the surfaces both commits export; every result stored. Each session is also a
-device session, `<target>.store`, measured as an action on a platform its needs (`sm_90a`, `gpu_exclusive`) route it
-to and stored by its store step, the one action that writes into the store; a diff over a side on the device is a device action too (`needs`), its verdict a build output
+memory pass a group, and the diffs of the surfaces both commits export; every result stored. Each session is a
+device session, measured as an action on a platform its needs (`sm_90a`, `gpu_exclusive`) route it to, its worker
+holding the card, and stored by its store step, the one action that writes into the store; a diff over a side on the device is a device action too (`needs`), its verdict a build output
 on the platform its needs route it to. See [`fsla_bench/measure/README.md`](fsla_bench/measure/README.md). A command naming the candidate builds its bundle first;
 the reference's is built on its first miss; the gate reads the bundles the checkout's pointers name:
 
 ```bash
-bazel run //measure:session_layer-alt-entmax1.5-64x64-T2048_entmax_solve --repo_env=FSLA_CANDIDATE=<fsla checkout>
+bazel build //measure:session_layer-alt-entmax1.5-64x64-T2048_entmax_solve --repo_env=FSLA_CANDIDATE=<fsla checkout>
 bazel --bundle candidate <fsla checkout>      # the candidate's bundle alone, and this checkout pointed at it
 ```
 
