@@ -180,7 +180,7 @@ The gate is `bazel test //:gate`: ruff with fsla's rule set and its E30x spacing
 the records' readers on a temporary store and the manifests' chunk plan (`tests.results.test_records`), every manifest
 held to its spec (`//:mqar_cells_test`), the declaration check, and the doc
 references (`//:docrefs`,
-fsla-devtools' `fsla_devtools.docrefs`: every citation these docs make of the tree pinned in `references.lock.json` and
+fsla-devtools' `fsla_devtools.docrefs`: every citation these docs make of the tree pinned in the lock beside each doc (`<doc>.refs`) and
 read against its target), on the bench environment, and the hermetic check (`//:hermetic`, fsla-devtools'
 `hermetic_test`: no machine path or machine tool in any action of the gate's checks, the runs, the CPU test tiers, the bench's bundle or the
 gate's sessions, beyond fsla-devtools' allowlist, and every action on the router's workers, as `.bazelrc` says), and the

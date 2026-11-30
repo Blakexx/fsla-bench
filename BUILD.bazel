@@ -81,7 +81,6 @@ tree_test(
 docrefs_test(
     name = "docrefs",
     size = "small",
-    lock = "references.lock.json",
     packages = {
         "fsla_bench": "",
         "tests": "",

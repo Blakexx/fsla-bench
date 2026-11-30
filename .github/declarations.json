@@ -13,7 +13,7 @@
     "README.md",
     "bazel",
     "pyproject.toml",
-    "references.lock.json",
+    "README.md.refs",
     "requirements.in",
     "requirements.lock",
     "research.in",
