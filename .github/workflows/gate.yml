@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2, by its commit
       - uses: fsla-org/fsla-devtools/.github/actions/pinned-siblings@8fbe05ea055b3011c5e3fb0a1d8985b6f1ce4374 # by its commit
         with:
           self: fsla-bench
