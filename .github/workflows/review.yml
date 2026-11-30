@@ -55,6 +55,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
+          # the App opens the PR, so the action's own check of a human actor lets this one bot through
+          allowed_bots: fsla-agent
           prompt: >-
             Read the file .review/prompt.md in the working directory (in parts if it is long) and do what the
             instructions at its top say: review the change it gives against the standards it gives, reading the
