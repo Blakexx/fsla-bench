@@ -68,7 +68,8 @@ tree_test(
     data = [":tree"],
 )
 
-#: the comparison sessions the gate builds: each spreads its entries' calls over two processes of each bundle
+#: the comparison sessions: each the gate builds spreads its entries' calls over two processes of each bundle, and every
+#: session's and memory pass's label is one the store takes
 tree_test(
     name = "sessions",
     size = "small",
