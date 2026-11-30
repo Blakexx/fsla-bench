@@ -187,7 +187,8 @@ gate's sessions, beyond fsla-devtools' allowlist, and every action on the router
 Starlark layout lint (`//:starlark_layout`). A change lands as a pull request: its submission (fsla-devtools'
 `fsla_devtools.merge_queue`, `submit SUMMARY --task T`) opens it, the review workflow (`.github/workflows/review.yml`)
 reviews it against Blake's standing rulings (fsla's CONSTITUTION) and this README and approves it where nothing
-blocks (Blake's own approval overrides the review), and the merge queue lands it once approved -- rebased onto the
+blocks (else it posts the blocks as a comment review; every PR is Blake's own, and he overrides the review by
+his admin bypass), and the merge queue lands it once approved -- rebased onto the
 default branch, this gate run on it (the whole graph less what needs a device), pushed by the queue's deploy key. The
 commit hook (`.githooks/pre-commit`) runs only the content tripwire, and the push hook (`.githooks/pre-push`) refuses
 a push to master that the queue did not make: a change lands by its submission, never by a push.
