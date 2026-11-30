@@ -230,7 +230,7 @@
     "@@fsla_devtools+//bazel:extensions.bzl%environment": {
       "general": {
         "bzlTransitiveDigest": "8bIEawFsUnwM5wxQau+oNKtkI11QeIP5+xk271nAbe8=",
-        "usagesDigest": "Jlg76VUirhAa9AkiFEDFDyp4KRawig5PPWcpEh8dc9U=",
+        "usagesDigest": "wqrzVzmQoDHV5CEt4mMtjKWlqCSEK0yQHZ9vdlkDGC4=",
         "recordedInputs": [
           "REPO_MAPPING:,candidate fsla_devtools++environment+candidate",
           "REPO_MAPPING:,candidate_pypi rules_python++pip+candidate_pypi",
@@ -335,7 +335,7 @@
             "repoRuleId": "@@fsla_devtools+//bazel/private/repo:bundle.bzl%_bundle_repo",
             "attributes": {
               "python": "@@rules_python++python+python_3_11_host//:python",
-              "commit": "69f1335278f0f7bdf8c13c0686fb62e63224683a",
+              "commit": "c84c6646c5663b5e82492e13c5804700d342493c",
               "remote": "https://github.com/Blakexx/fsla.git",
               "worktree_env": "",
               "packages": [
