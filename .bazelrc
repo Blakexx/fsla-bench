@@ -26,3 +26,6 @@ common --experimental_disk_cache_gc_max_size=5G
 # with the features its provider names (fsla-devtools' fsla_devtools.graph.worker: its declared inputs and the image's
 # /bin and /usr, no network); a target tagged out of the router (an allowlist's `opt_outs`, named with why) runs here
 build --spawn_strategy=remote,local
+
+# THE GATE (`bazel test --config=gate //...`, the config fsla-devtools ships): the candidate is the fsla checkout the environment names (CI checks out the commit this module pins and exports its path)
+build:gate --repo_env=FSLA_CANDIDATE
