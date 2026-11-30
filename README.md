@@ -176,7 +176,9 @@ bazel test //:tests_kernel --repo_env=FSLA_CANDIDATE=<fsla checkout>   # trainin
 (a rented card, held by its platform) and a machine that serves none refuses it by name; `--test_filter` selects tests
 within a tier.
 
-The gate is `bazel test //:gate`: ruff with fsla's rule set and its E30x spacing family over `fsla_bench` and `tests`,
+The gate is `bazel test --config=gate //...` (the config fsla-devtools ships in `bazel/gate.bazelrc`, which its front door reads; this
+repository's own need, the candidate, is the `build:gate` line of `.bazelrc`), the whole graph less what needs a device, which
+holds: ruff with fsla's rule set and its E30x spacing family over `fsla_bench` and `tests`,
 the records' readers on a temporary store and the manifests' chunk plan (`tests.results.test_records`), every manifest
 held to its spec (`//:mqar_cells_test`), the declaration check, and the doc
 references (`//:docrefs`,
