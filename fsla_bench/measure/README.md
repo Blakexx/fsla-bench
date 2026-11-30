@@ -36,13 +36,13 @@ sessions' programs `//measure:gate` builds.
 For each group and arm set, one SESSION (`session_<group>_<arms>`): every bundle's entry of those arms on the group's
 cells and the attention reference's, the candidate's clock reader proving the clock. An FSLA arm is a LABEL: a group
 that names an arm the candidate exports no entry of fails the analysis; a reference contributes the entries it exports,
-since a commit may predate an arm. Every entry is set up before any call (a barrier), each in its bundle's worker on its
-bundle's interpreter; then the warm-up, then rounds of reps, each rep every entry once in a fresh random order, its
-worker holding the card to itself, an untimed reset between two calls of an entry restoring what the first changed. An
-entry that cannot run on a cell (a binary without the arm, a setup that does not fit) is recorded as that member's
-failure and the session goes on. EVERY SESSION SPREADS EACH ENTRY'S CALLS OVER TWO PROCESSES of its bundle
-(`processes_per_bundle = PROCESSES`, 2: Blake, 2026-11-30) and pools them: the record holds each member's pooled time
-and its spread across the processes, and the verdict refuses a difference between two bundles' members no larger than
+since a commit may predate an arm. EVERY ENTRY RUNS IN TWO PROCESSES of its bundle (`processes_per_bundle = PROCESSES`,
+2: Blake, 2026-11-30), each a worker on the bundle's interpreter, and is set up in both before any call (a barrier);
+then the warm-up in each, then rounds of reps, each rep every entry once in a fresh random order, its calls taken in
+turn by its two processes, the session's worker holding the card to itself, an untimed reset between two calls of an
+entry restoring what the first changed. An entry that cannot run on a cell (a binary without the arm, a setup that does
+not fit) is recorded as that member's failure and the session goes on. The two processes' calls are POOLED: the record
+holds each member's pooled time and its spread across the processes, and the verdict refuses a difference between two bundles' members no larger than
 the larger of their spreads (`within_spread`) -- a difference one bundle's processes show between themselves. One
 MEMORY pass a group (`memory_<group>`) takes each member alone. No session locks the clock:
 each runs at the card's own clocks, which it records.
