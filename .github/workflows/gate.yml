@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2, by its commit
-      - uses: fsla-org/fsla-devtools/.github/actions/pinned-siblings@08bda65743e8c38600075876b8e78ff26657571f # by its commit
+      - uses: fsla-org/fsla-devtools/.github/actions/pinned-siblings@bc62ef7de29dda6f402f1d9856c543cc6832aa25 # by its commit
         with:
           self: fsla-bench
           dir: ${{ runner.temp }}/pinned
@@ -34,10 +34,10 @@ jobs:
       # the candidate: fsla at the commit this module pins; the checkouts are outside the workspace, so `//...` loads none of them
       - name: the pinned fsla, as the candidate (the bench's gate config reads FSLA_CANDIDATE)
         run: echo "FSLA_CANDIDATE=$(ls -d $RUNNER_TEMP/pinned/fsla@*)" >> "$GITHUB_ENV"
-      - uses: fsla-org/fsla-devtools/.github/actions/graph@08bda65743e8c38600075876b8e78ff26657571f
+      - uses: fsla-org/fsla-devtools/.github/actions/graph@bc62ef7de29dda6f402f1d9856c543cc6832aa25
         with:
           remote_executor: ${{ secrets.REMOTE_EXECUTOR }}
           remote_key: ${{ secrets.REMOTE_KEY }}
       - run: bazel test --config=gate //...
-      - uses: fsla-org/fsla-devtools/.github/actions/transfer@08bda65743e8c38600075876b8e78ff26657571f
+      - uses: fsla-org/fsla-devtools/.github/actions/transfer@bc62ef7de29dda6f402f1d9856c543cc6832aa25
         if: always()
