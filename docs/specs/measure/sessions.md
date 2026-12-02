@@ -51,6 +51,16 @@ compares two bundles, and a process of a bundle can run its entries apart from a
 which a comparison would read as a difference between the two codes: so EVERY SESSION RUNS EACH ENTRY IN TWO PROCESSES
 of its bundle (`processes_per_bundle = PROCESSES`, 2: Blake, 2026-11-30), the record holds each member's spread across
 them, and the verdict refuses a difference between two bundles' members no larger than that spread (`within_spread`).
+EACH ROUND IS AN ACTION OF ITS OWN (Blake, 2026-12-02: spot boxes stay, made resumable): fsla-devtools' `device_session` of
+`rounds` above one is `<name>.round<i>` device actions, each one round of every entry interleaved in one set of processes
+on one box and cached on its own, and the session's target assembles them (`fsla_devtools.timing.rounds`) and stores the one
+sample at the session's label, so a box lost under a round reruns that round alone. The numbers keep their meaning: a
+round's ratio between two members is a same-box ratio, and the verdict's median ratio and its spread across rounds are over
+those. What the record says now: every sample's `round` is its round action's index; `per_round` names each round's run,
+box (`host`), devices, seed, clock and split (so the rounds may be on different boxes, and the record has no one `seed`);
+a member's `pooled` is over every round's calls and so mixes boxes -- it carries the spread across processes, never a
+same-box time -- while its `by_round` holds each round's own; the provenance names `hosts`. Each round pays its own
+set-up and warm-up.
 One MEMORY pass a group (`memory_<group>`) takes each member alone. No session locks the clock: each runs at the
 card's own clocks, which it records.
 
