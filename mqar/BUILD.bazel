@@ -1,4 +1,4 @@
-"""THE MQAR GRIDS (README.md#the-grids): every spec's cells as chains of chunk actions, their rows and their stores
+"""THE MQAR GRIDS (docs/specs/mqar/grids.md): every spec's cells as chains of chunk actions, their rows and their stores
 (`grids.bzl`), read from the manifests (`fsla_bench/mqar/cells.py`, whose tool and check are the root package's, so a
 manifest out of shape never stops its own rewrite).
 

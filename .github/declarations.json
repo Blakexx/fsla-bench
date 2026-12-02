@@ -3,6 +3,7 @@
     ".bazeliskrc",
     ".bazelrc",
     ".bazelversion",
+    ".claude",
     ".githooks",
     ".github",
     ".gitignore",
@@ -19,10 +20,12 @@
     "research.in",
     "research.lock",
     "hermetic.json",
+    "docs",
     "fsla_bench",
     "measure",
     "mqar",
     "tests"
   ],
-  "allow": {}
+  "allow": {},
+  "agent_files": false
 }

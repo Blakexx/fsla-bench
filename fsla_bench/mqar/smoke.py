@@ -5,7 +5,7 @@
 
 Each cell is the MQAR geometry (`fsla_bench.mqar.MQAR_GEOM`) at the smallest state count every wiring spells (N = 16),
 built through `fsla_bench.models.fsla` as zoology's mixer over fla. What fsla refuses, the smoke reports as a
-failure with fsla's own error. Real runs are the grids' targets (`//mqar:<config>`, README.md#the-grids).
+failure with fsla's own error. Real runs are the grids' targets (`//mqar:<config>`, docs/specs/mqar/grids.md).
 """
 from __future__ import annotations
 

@@ -1,0 +1,4 @@
+{"python": "3.11"}
+{"pinned_at": "15b5b70930f0", "reviewed": true, "sha256": "", "target": ".github/workflows/gate.yml"}
+{"pinned_at": "15b5b70930f0", "reviewed": true, "sha256": "", "target": "tests/measure/test_sessions.py"}
+{"pinned_at": "15b5b70930f0", "reviewed": true, "sha256": "", "target": "tests/results/test_records.py"}

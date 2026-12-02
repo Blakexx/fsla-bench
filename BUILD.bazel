@@ -89,6 +89,16 @@ tree_test(
     git = True,
 )
 
+#: THE RULES' CHECK (fsla-devtools' `fsla_devtools.rules`): every rule and spec under docs/rules/ and docs/specs/ in its
+#: form, in its folder, its id its own, its guide held and each of its globs matching a tracked file
+tree_test(
+    name = "rules",
+    size = "small",
+    cmd = ["python3", "-m", "fsla_devtools.rules", "check"],
+    data = [":tree"],
+    git = True,
+)
+
 #: every citation the docs make of the tree pinned and read (fsla-devtools' `fsla_devtools.docrefs`): a dotted name
 #: resolves under the package and the tests
 docrefs_test(
@@ -158,7 +168,7 @@ hermetic_test(
     venv = VENV,
 )
 
-#: THE RUNS (README.md#local-runs): each environment's interpreter, and the documented commands. A run that imports fsla
+#: THE RUNS (docs/guides/local-runs.md): each environment's interpreter, and the documented commands. A run that imports fsla
 #: reads it from the candidate bundle's tree (`--repo_env=FSLA_CANDIDATE=<fsla checkout>`), never a checkout on a path.
 bench_python(name = "bench_python")
 
@@ -187,7 +197,7 @@ tree_test(
     repos = {"@candidate//:tree": "FSLA_BUNDLE"},
 )
 
-#: THE TEST TIERS, per area (README.md#tests-and-the-gate), on the candidate fsla bundle's tree: the model and MQAR suites
+#: THE TEST TIERS, per area (docs/guides/testing.md), on the candidate fsla bundle's tree: the model and MQAR suites
 #: run with no device visible, and the kernel test, which trains a wiring on the CUDA op, is a device tier that declares
 #: the architecture fsla's kernels are built for, routed there (a machine that serves none refuses it by name)
 pytest_tier(

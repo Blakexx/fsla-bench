@@ -1,4 +1,0 @@
-{"python": "3.11"}
-{"pinned_at": "fbdaf8342baa", "reviewed": true, "sha256": "", "target": "fsla_bench/measure/__init__.py"}
-{"pinned_at": "2647da1ada81", "reviewed": true, "sha256": "", "target": "measure"}
-{"pinned_at": "84763edb42ef", "reviewed": true, "sha256": "", "target": "tests/measure/test_sessions.py"}

@@ -1,0 +1,5 @@
+{
+  "PreToolUse": [
+    {"matcher": "Edit|Write|MultiEdit|NotebookEdit", "command": ".claude/hooks/rules.py"}
+  ]
+}

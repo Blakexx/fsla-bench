@@ -21,8 +21,8 @@ over -- a group that breaks its claim fails the fetch.
                                                 its QKV projection for `heads` heads too), every context in one session;
                                                 FSLA's side joins once its carry starts from a stored state
 
-`GATE` names the groups the kernel's gate reads first. The capacity-fair comparison is at N = L (fsla's
-docs/measurement.md); a group's claim says whether its FSLA cells' state count equals their tokens.
+`GATE` names the groups the kernel's gate reads first. The capacity-fair comparison is at N = L; a group's claim says
+whether its FSLA cells' state count equals their tokens.
 """
 from __future__ import annotations
 

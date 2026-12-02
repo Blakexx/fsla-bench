@@ -1,4 +1,4 @@
-"""THE BENCH'S MEASUREMENTS (fsla_bench/measure/README.md): its groups' sessions and memory passes over the
+"""THE BENCH'S MEASUREMENTS (docs/specs/measure/sessions.md): its groups' sessions and memory passes over the
 fsla bundles and the attention reference, and the diffs across the two commits (`sessions.bzl`).
 
     bazel build //measure:session_<group>_<arms> --repo_env=FSLA_CANDIDATE=PATH     # measure and store, at its label

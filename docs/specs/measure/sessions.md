@@ -1,4 +1,12 @@
-# `fsla_bench.measure` — two fsla commits and the libraries they are compared against, measured in one session
+---
+id: measure/sessions
+spec: Two fsla bundles and the attention reference are timed in one interleaved session at the card's own clocks, each entry in two processes of its bundle, and every result is stored.
+applies-to:
+  - "fsla_bench/measure/**"
+  - "measure/**"
+guide: docs/guides/local-runs.md
+---
+## What
 
 The local measurement tier of fsla-bench. Its targets are `measure/` at the repository's root, over fsla-devtools'
 measurement rules (`bazel/defs.bzl`): every session is fsla-devtools' session program (`fsla_devtools.timing`), and
@@ -10,7 +18,7 @@ reference (`attention.py`); it defines no measurement of fsla's.
     bazel test //measure:diffs --repo_env=FSLA_CANDIDATE=<fsla checkout>                   # the verdicts across commits
     bazel query //measure:all --repo_env=FSLA_CANDIDATE=<fsla checkout>                    # every target
 
-## The bundles
+### The bundles
 
 A timing compares only inside the session that interleaved it, so the two commits are entries of ONE run.
 `MODULE.bazel` names two BUNDLES (fsla-devtools' `bundle` tag): `candidate`, the fsla checkout a run names
@@ -25,7 +33,7 @@ and its stamped commit. A commit older than fsla-devtools' `timing_entry` rule i
 on every QKV cell a group names (`flash_<cell>`, and each of a group's own arms, `flash@T=4096_<cell>`), in the bench's
 bundle (`//measure:bundle`). On a rented card it is timed as every entry is: in a device session (below).
 
-## Groups and sessions (`groups.py`, `measure/sessions.bzl`)
+### Groups and sessions (`groups.py`, `measure/sessions.bzl`)
 
 A GROUP is a selection of central cells and its relation, as code: what it holds (`L1024-N65536-dv64`: 1024 tokens,
 value width 64, FSLA's state N = 65536, attention one bf16 head), the parameters its cells share, and the arm sets it
@@ -53,7 +61,7 @@ router, never this machine's card), its worker holding the card to itself, and i
 session's own label, once. A machine that serves no such platform, or mounts no store,
 refuses it by name.
 
-## The diffs
+### The diffs
 
 For each diff surface both bundles export (`side_oracle`, `side_producer`, ...) and this bench holds a rule for
 (`RULES` in `measure/sessions.bzl`: the oracle bit-identical, the producer support-equal; the carry kernel's has none
@@ -63,7 +71,7 @@ sides, the fp64 oracle's included -- and `//measure:diffs` runs every gate. A ve
 its `needs` (`DEVICE_SIDE_NEEDS`: `sm_90a`) and is a device action, built where a platform serves them and refused by name
 where none does; the oracle's and the producer's sides are on the host.
 
-## Records
+### Records
 
 Each target that stores keeps its samples at its own label (`records/fsla_bench/measure/<target>/<run>.json` in the data
 repository): a session at `@fsla_bench//measure:session_<group>_<arms>`, a memory pass at `memory_<group>` (each stored by the session program), a cross-commit verdict at `store_diff_<surface>`, through
@@ -71,9 +79,17 @@ repository): a session at `@fsla_bench//measure:session_<group>_<arms>`, a memor
 session's samples are raw and ordered (round, rep, position); which bundle is the reference for a ratio is chosen when
 the records are read (`python -m fsla_devtools.results verdict --reference @reference`), within a session.
 
-## Tests
+### Tests
 
 The groups are checked against the central cells at every fetch of `@bench_groups`; fsla-devtools' own tests check the
 session program, the bundle export and the diff (`test_session`, `test_export`, `test_diff`), and the bench's own
 `//:sessions` (`tests.measure.test_sessions`) holds every session the gate builds at two processes a bundle, and every
 session's and memory pass's stored label to the store's form (`//measure:session_labels`).
+
+## Why
+
+Blake (2026-11-27): "Ok, we can retain clock locking for targeting isolation or stuff like that I guess? Not to make claims about real world performance".
+
+Blake (2026-11-30): "so its not really a null gate, its a count of processes per bundle we distribute and average over. isnt that a better way? and you can just configure num_process 2,3, etc, default 1".
+
+Blake (2026-11-29): comparisons against other systems live in fsla-bench, never in fsla: the bench measures fsla against baselines on the same cells, so fsla takes no dependency on another attention library.
