@@ -12,7 +12,7 @@ over -- a group that breaks its claim fails the fetch.
                                                 `ATTENTION_ARMS` timed beside `flash` in its own session; `heads` the
                                                 heads every cell draws a call
     layer(cell)                                 a layer cell (its input, and the routing and gain its layer is built
-                                                with); its solve and its decode step each timed alone
+                                                with); its producer and its decode step each timed alone
     layer_prefill(cell, ...)                    THE LAYER-LEVEL PREFILL: FSLA's stateless prefill beside
                                                 FlashAttention with its QKV projection, one session; each of the op's
                                                 stages (`LAYER_STAGES`) in its own
@@ -85,8 +85,8 @@ def decode(cell: str, tokens: int, dv: int, hidden: int, heads: int) -> Group:
 
 
 def layer(cell: str) -> Group:
-    return Group(cell, f"the layer cell {cell}: its producer's solve, and its decode step where it takes steps", (),
-                 (cell,), (("entmax_solve",), ("decode_step",)))
+    return Group(cell, f"the layer cell {cell}: its producer, and its decode step where it takes steps", (),
+                 (cell,), (("produce",), ("decode_step",)))
 
 
 #: the op's stages a layer-prefill group times on the layer's own bundle, EACH IN ITS OWN SESSION (one FSLA arm a session
