@@ -13,6 +13,8 @@ over -- a group that breaks its claim fails the fetch.
                                                 heads every cell draws a call
     layer(cell)                                 a layer cell (its input, and the routing and gain its layer is built
                                                 with); its producer timed alone
+    carry(cell)                                 a carry cell: its carry (the op's call: the planning launch and the
+                                                carry) and its planning launch, each timed alone
     steps(cells)                                THE DECODE STEP: decode cells (one step's routing at a stated density,
                                                 its read heads, its value width and the state it steps from), the
                                                 step timed on each, one session
@@ -91,6 +93,11 @@ def layer(cell: str) -> Group:
     return Group(cell, f"the layer cell {cell}: its producer", (), (cell,), (("produce",),))
 
 
+def carry(cell: str) -> Group:
+    return Group(cell, f"the carry cell {cell}: its carry (the op's call: the planning launch and the carry) and its "
+                 f"planning launch, each alone", (), (cell,), (("carry",), ("carry_plan",)))
+
+
 def steps(name: str, cells: tuple[str, ...]) -> Group:
     """THE DECODE STEP on decode cells (fsla's `decode_step`): one step each, from the state each cell states."""
     return Group(f"decode-step-{name}", f"the decode step on the decode cells {', '.join(cells)}, each one step", (),
@@ -135,6 +142,7 @@ GROUPS = {g.name: g for g in (
                                  "carry-alt-k4-256x256-T16384", "carry-cohort-k16-c64-256x256-T16384")),
     attention(65536, 65536, 64, ("carry-dense-256x256-T65536", "carry-alt-k4-256x256-T65536")),
     attention(65536, 65536, 64, ("carry-dense-256x256-T65536-h4", "carry-alt-k4-256x256-T65536-h4"), heads=4),
+    carry("carry-alt-k4-256x256-T65536"),
     layer("layer-alt-entmax1.5-64x64-T2048"),
     layer("layer-dense-softmax-64x64-T512"),
     layer("layer-dense-softmax-64x64-T4096"),
