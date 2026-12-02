@@ -33,7 +33,7 @@ on the platform its needs route it to. See [the measurement suite](../specs/meas
 the reference's is built on its first miss; the gate reads the bundles the checkout's pointers name:
 
 ```bash
-bazel build //measure:session_layer-alt-entmax1.5-64x64-T2048_entmax_solve --repo_env=FSLA_CANDIDATE=<fsla checkout>
+bazel build //measure:session_layer-alt-entmax1.5-64x64-T2048_produce --repo_env=FSLA_CANDIDATE=<fsla checkout>
 bazel --bundle candidate <fsla checkout>      # the candidate's bundle alone, and this checkout pointed at it
 ```
 

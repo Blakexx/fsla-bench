@@ -25,7 +25,7 @@ A timing compares only inside the session that interleaved it, so the two commit
 (`--repo_env=FSLA_CANDIDATE=PATH`: a module names no machine path), built in place with the machine's fsla-devtools, and
 `reference`, a commit of fsla, checked out under the machine's store and built by its own pins; moving it is moving a
 pin. Each fetch builds what the commit's `//measure:all` holds of timing entries, its clock reader and its diff sides,
-and copies it into the repository: `@reference//:entmax_solve_<cell>` is fsla's entry of that commit, its bundle (its
+and copies it into the repository: `@reference//:produce_<cell>` is fsla's entry of that commit, its bundle (its
 Python, its library, its build record) the commit's own. A record names each member by that label, its bundle's digest
 and its stamped commit. A commit older than fsla-devtools' `timing_entry` rule is no bundle.
 
