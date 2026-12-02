@@ -34,7 +34,7 @@ For each grid (`mqar/grids.bzl`), every target manual:
 |---|---|
 | `//mqar:<config>/<run_id>.c<k>` | chunk k, a device action (fsla-devtools' `device_routing`): its needs `[arch]` (and `gpu_exclusive` where the spec asks), its stated timeout, routed by Bazel to the first platform that serves them |
 | `//mqar:<config>/<run_id>` | the cell's row, from its last chunk, on the host platform |
-| `//mqar:<config>`, `//mqar:<config>.<tier>` | `bazel build` trains what is not cached and stores every row through the store step (`results_store`, fsla-devtools' README.md#the-store-step) |
+| `//mqar:<config>`, `//mqar:<config>.<tier>` | `bazel build` trains what is not cached and stores every row through the store step (`results_store`, fsla-devtools' docs/specs/results/store.md) |
 | `//mqar:<config>.best` | each cell's last state, its `best.pt` the best-by-validation model |
 
 ```bash

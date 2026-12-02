@@ -44,7 +44,7 @@ sessions' programs `//measure:gate` builds.
 For each group and arm set, one SESSION (`session_<group>_<arms>`): every bundle's entry of those arms on the group's
 cells and the attention reference's, the candidate's clock reader proving the clock. An FSLA arm is a LABEL: a group
 that names an arm the candidate exports no entry of fails the analysis; a reference contributes the entries it exports,
-since a commit may predate an arm. The session is fsla-devtools' interleaved session (README.md#timing there: its
+since a commit may predate an arm. The session is fsla-devtools' interleaved session (docs/specs/measurement/timing.md there: its
 barrier, warm-up, random order and resets), its worker holding the card to itself; an entry that cannot run on a cell
 (a binary without the arm, a setup that does not fit) is that member's failure and the session goes on. The bench
 compares two bundles, and a process of a bundle can run its entries apart from another process of the same bundle,
@@ -54,7 +54,7 @@ them, and the verdict refuses a difference between two bundles' members no large
 One MEMORY pass a group (`memory_<group>`) takes each member alone. No session locks the clock: each runs at the
 card's own clocks, which it records.
 
-Each of them is a DEVICE SESSION (fsla-devtools' `device_session`, README.md#timing there): its needs are
+Each of them is a DEVICE SESSION (fsla-devtools' `device_session`, docs/specs/measurement/timing.md there): its needs are
 `TIMING_NEEDS` (`measure/sessions.bzl`: `sm_90a` and `gpu_exclusive`, the measurements' rule -- no clock lock and no
 counters), so `bazel build` measures it as an action on the first platform that serves them (a rented H100 through the
 router, never this machine's card), its worker holding the card to itself, and its store step stores the sample at the

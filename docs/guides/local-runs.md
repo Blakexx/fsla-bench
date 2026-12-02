@@ -22,8 +22,8 @@ bazel run //:mqar_smoke --repo_env=FSLA_CANDIDATE=<fsla checkout>
 The measurement suite is Bazel targets (`measure/`, over fsla-devtools' measurement rules): two fsla BUNDLES -- the
 `candidate`, the fsla checkout a run names, and the `reference`, a commit `MODULE.bazel` pins -- each built in its own
 workspace by its own pins through the front door, on this machine's config as it is: so the reference is a commit
-whose own pinned fsla-devtools reads the router's config (fsla-devtools' README.md#the-router), kept by content in the machine's bundle cache and read here through
-this checkout's pointer (fsla-devtools' `bundle` tag, its README's #bundles), each on an environment composed here from
+whose own pinned fsla-devtools reads the router's config (fsla-devtools' docs/specs/router/router.md), kept by content in the machine's bundle cache and read here through
+this checkout's pointer (fsla-devtools' `bundle` tag, its docs/specs/measurement/bundles.md), each on an environment composed here from
 the lock and packages its bundle ships (`candidate_env`, `reference_env`), their timing entries beside fsla-bench's
 attention reference in one interleaved session per group of central cells and arm set, each entry's calls spread over
 two processes of its bundle and pooled (the verdict refusing a difference under their spread), a memory pass a group, and the diffs of the surfaces both commits export; every result stored. Each session is a
