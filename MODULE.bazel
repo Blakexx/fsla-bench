@@ -90,7 +90,7 @@ environment.bundle(
 )
 environment.bundle(
     name = "reference",
-    commit = "880e9c99453e53e469af182f2dacf0edd216bedb",
+    commit = "906297ffd0cc351de291b9d8869f5892c72bcbde",
     environment = "reference_env",
     python = "@python_3_11_host//:python",
     remote = "https://github.com/Blakexx/fsla.git",
