@@ -1,0 +1,19 @@
+"""THE FSLA ARMS: wirings and cells, built through fla."""
+
+load("//bazel:defs.bzl", "tree_part")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(glob(["*.py"]))
+
+#: this directory's files, with the directories its modules import
+filegroup(
+    name = "files",
+    srcs = glob(["*.py"]),
+    data = [
+        "//fsla_bench:files",
+    ],
+)
+
+#: this package's part of the tree the checks read
+tree_part()

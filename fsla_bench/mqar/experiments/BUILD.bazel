@@ -1,0 +1,19 @@
+"""THE MQAR SPECS (`<name>.yaml`) and their manifests (`<name>.cells.json`), and the baselines' cells."""
+
+load("//bazel:defs.bzl", "tree_part")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(glob(["*.py"]))
+
+#: this directory's files, with the directories its modules import
+filegroup(
+    name = "files",
+    srcs = glob(["*.py", "*.yaml", "*.json"]),
+    data = [
+        "//fsla_bench/mqar:files",
+    ],
+)
+
+#: this package's part of the tree the checks read
+tree_part()

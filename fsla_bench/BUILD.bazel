@@ -1,0 +1,30 @@
+"""THE BENCH'S PACKAGE ROOT: its records' labels (`results.py`) and the package marker."""
+
+load("//bazel:defs.bzl", "tree_part")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(glob(["*.py"]))
+
+#: this directory's files, with the directories its modules import
+filegroup(
+    name = "files",
+    srcs = glob(["*.py"]),
+)
+
+#: THE WHOLE PACKAGE, the modules a run that imports any of them reads: every directory's files (the mqar directory and its experiments import each other, so the
+#: directories' own targets cannot name each other whole)
+filegroup(
+    name = "package",
+    srcs = [
+        ":files",
+        "//fsla_bench/measure:files",
+        "//fsla_bench/models:files",
+        "//fsla_bench/mqar:files",
+        "//fsla_bench/mqar/analysis:files",
+        "//fsla_bench/mqar/experiments:files",
+    ],
+)
+
+#: this package's part of the tree the checks read
+tree_part()

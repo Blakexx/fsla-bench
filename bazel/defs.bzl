@@ -68,11 +68,12 @@ def results_store(name, **kwargs):
     _results_store(name = name, workspace = native.module_name(), venv = VENV, python = Label("@bench_env//:python"),
                    **kwargs)
 
-def pytest_tier(name, **kwargs):
-    """A tier of the bench's tests (fsla-devtools' `pytest_tier`) on the bench environment, over the tree, the candidate
-    fsla bundle's tree after its own on the import path; `needs` makes it a device tier, routed by them."""
-    _pytest_tier(name = name, venv = VENV, data = [Label("//:tree")], pythonpath = {Label("@candidate//:tree"): "tree/_main"},
-                 **kwargs)
+def pytest_tier(name, data = None, candidate = True, **kwargs):
+    """A test file of the bench's (fsla-devtools' `pytest_tier`) on the bench environment, over `data` (what it reads; the whole tree where
+    none is given), the candidate fsla bundle's tree after its own on the import path where the file imports fsla (`candidate`); `needs` makes
+    it a device test, routed by them."""
+    _pytest_tier(name = name, venv = VENV, data = data or [Label("//:tree")],
+                 pythonpath = {Label("@candidate//:tree"): "tree/_main"} if candidate else {}, **kwargs)
 
 def bench_python(**kwargs):
     """A run on the bench environment (the fork's stack)."""

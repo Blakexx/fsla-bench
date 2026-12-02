@@ -1,0 +1,22 @@
+"""THE BENCH'S RECORDS' TESTS: its programs' store writers and readers at their targets' labels (`fsla_bench.results`), on a temporary store root."""
+
+load("//bazel:defs.bzl", "pytest_tier", "tree_part", "tree_test")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(glob(["*.py"]))
+
+tree_test(
+    name = "test_records",
+    size = "small",
+    cmd = ["python3", "-m", "unittest", "tests.results.test_records"],
+    data = [
+        "//fsla_bench:package",
+        "//tests:__init__.py",
+        "//tests/results:__init__.py",
+        "//tests/results:test_records.py",
+    ],
+)
+
+#: this package's part of the tree the checks read
+tree_part()

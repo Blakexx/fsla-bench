@@ -1,0 +1,10 @@
+"""THE BENCH'S TESTS: the packages' markers; each area's tests are targets of its own directory (docs/guides/testing.md)."""
+
+load("//bazel:defs.bzl", "tree_part")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["__init__.py"])
+
+#: this package's part of the tree the checks read
+tree_part()
