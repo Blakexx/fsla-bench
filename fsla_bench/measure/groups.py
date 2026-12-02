@@ -12,7 +12,10 @@ over -- a group that breaks its claim fails the fetch.
                                                 `ATTENTION_ARMS` timed beside `flash` in its own session; `heads` the
                                                 heads every cell draws a call
     layer(cell)                                 a layer cell (its input, and the routing and gain its layer is built
-                                                with); its producer and its decode step each timed alone
+                                                with); its producer timed alone
+    steps(cells)                                THE DECODE STEP: decode cells (one step's routing at a stated density,
+                                                its read heads, its value width and the state it steps from), the
+                                                step timed on each, one session
     layer_prefill(cell, ...)                    THE LAYER-LEVEL PREFILL: FSLA's stateless prefill beside
                                                 FlashAttention with its QKV projection, one session; each of the op's
                                                 stages (`LAYER_STAGES`) in its own
@@ -85,8 +88,13 @@ def decode(cell: str, tokens: int, dv: int, hidden: int, heads: int) -> Group:
 
 
 def layer(cell: str) -> Group:
-    return Group(cell, f"the layer cell {cell}: its producer, and its decode step where it takes steps", (),
-                 (cell,), (("produce",), ("decode_step",)))
+    return Group(cell, f"the layer cell {cell}: its producer", (), (cell,), (("produce",),))
+
+
+def steps(name: str, cells: tuple[str, ...]) -> Group:
+    """THE DECODE STEP on decode cells (fsla's `decode_step`): one step each, from the state each cell states."""
+    return Group(f"decode-step-{name}", f"the decode step on the decode cells {', '.join(cells)}, each one step", (),
+                 cells, (("decode_step",),))
 
 
 #: the op's stages a layer-prefill group times on the layer's own bundle, EACH IN ITS OWN SESSION (one FSLA arm a session
@@ -133,6 +141,12 @@ GROUPS = {g.name: g for g in (
     layer("layer-alt-entmax1.5-8x8x8x8-T512-g8"),
     layer("layer-alt-entmax1.5-16x16-T128-h2-dec8-fp32"),
     layer("layer-dense-softmax-256-T128-h2-dec8-fp32"),
+    steps("small", ("decode-dense-16x16", "decode-alt-k4-64x64", "decode-alt-k4-64x64-q2", "decode-alt-k4-64x64-q4",
+                    "decode-alt-k4-64x64-dv32", "decode-alt-k4-64x64-q2-dv32", "decode-alt-k4-64x64-q4-dv32",
+                    "decode-alt-k4-16x16x16", "decode-alt-k4-16x16x16-q4", "decode-alt-k4-16x16x16x16",
+                    "decode-alt-k4-16x16x16x16-q4")),
+    steps("design", ("decode-alt-k4-256x256-carried", "decode-alt-k4-256x256-carried-h4",
+                     "decode-alt-k4-256x256-q4-carried-h4", "decode-dense-256x256-carried-h4")),
     *(layer_prefill(c, 65536, 64, 256, 4) for c in ("layer-alt-entmax1.5-256x256-T65536-h4",
                                                    "layer-alt-entmax1.5-256x256-T65536-h4-g4",
                                                    "layer-alt-entmax1.5-256x256-T65536-h4-g16")),
