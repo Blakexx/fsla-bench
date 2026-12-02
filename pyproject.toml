@@ -12,7 +12,7 @@ requires-python = ">=3.10"
 # baselines come from zoology, and every result is stored through fsla-devtools' store
 # (`fsla_devtools.results`, into the data repository fsla-results). First-party
 # packages come from their own repositories (locally the graph's environments pin them by public commit and a run names
-# fsla from the candidate bundle, README.md#local-runs); they are listed so pip verifies they
+# fsla from the candidate bundle, docs/guides/local-runs.md); they are listed so pip verifies they
 # are present.
 dependencies = [
     "fsla",          # the model and kernels
