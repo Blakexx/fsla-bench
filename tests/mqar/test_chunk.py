@@ -3,6 +3,9 @@
 - Two chunks of two epochs train the weights one chunk of four does, bit for bit, with the same metrics: the state a
   chunk hands on (the model, AdamW's and the schedule's state, every RNG's) is the whole of the run.
 - A cell that raises is refused: its metrics say why, a later chunk passes the refusal on, and its row is `ok: false`.
+- The CPU's intra-op threads are one: a CPU reduction's bits are the thread count's (probed: whole and chained runs
+  at 8 and 4 threads differ in 9 weights, at 8 and 8 in none), and a CI runner's count is not the bit-for-bit claim's
+  to depend on (CI run 46800343626, whole and chained differing in 12 weights, passed on its rerun).
 - A fault (the device lost) is no refusal: it is raised, so the chunk exits non-zero and nothing is cached.
 `bazel test //:tests_mqar --repo_env=FSLA_CANDIDATE=PATH --test_filter=test_chunk`"""
 from __future__ import annotations
@@ -15,6 +18,15 @@ import torch
 
 from fsla_bench.mqar import chunk
 from fsla_bench.mqar.build_configs import spec_cells
+
+
+@pytest.fixture(autouse=True)
+def one_intra_op_thread():
+    """The bits a CPU reduction returns follow the thread count it is split by: one thread, the same bits in every run."""
+    threads = torch.get_num_threads()
+    torch.set_num_threads(1)
+    yield
+    torch.set_num_threads(threads)
 
 
 @pytest.fixture(scope="module")
