@@ -1,0 +1,26 @@
+"""THE MEASUREMENT SUITE'S TESTS: the comparison sessions, each over two processes of each bundle, and every session's and memory pass's label one the store takes."""
+
+load("//bazel:defs.bzl", "pytest_tier", "tree_part", "tree_test")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(glob(["*.py"]))
+
+#: the comparison sessions: each the gate builds spreads its entries' calls over two processes of each bundle, and every session's and memory pass's label is one the store takes
+tree_test(
+    name = "test_sessions",
+    size = "small",
+    cmd = ["python3", "-m", "unittest", "tests.measure.test_sessions"],
+    data = [
+        "//tests:__init__.py",
+        "//tests/measure:__init__.py",
+        "//tests/measure:test_sessions.py",
+    ],
+    repos = {
+        "//measure:gate": "SESSIONS",
+        "//measure:session_labels": "LABELS",
+    },
+)
+
+#: this package's part of the tree the checks read
+tree_part()

@@ -1,0 +1,24 @@
+"""THE FSLA ARMS' TESTS (docs/guides/testing.md): the wirings and cells, on the candidate fsla bundle's tree, with no device visible."""
+
+load("//bazel:defs.bzl", "pytest_tier", "tree_part", "tree_test")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(glob(["*.py"]))
+
+pytest_tier(
+    name = "test_fsla",
+    size = "medium",
+    data = [
+        "//:pyproject.toml",
+        "//tests:__init__.py",
+        "//tests/models:__init__.py",
+        "//tests/models:test_fsla.py",
+        "//fsla_bench:package",
+    ],
+    tests = ["tests/models/test_fsla.py"],
+)
+
+
+#: this package's part of the tree the checks read
+tree_part()

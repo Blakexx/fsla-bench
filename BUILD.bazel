@@ -3,9 +3,10 @@ file, so their files are this package's)."""
 
 load("@bench_env//:flags.bzl", "VENV")
 load("@fsla_devtools//bazel:defs.bzl", "bazel_version_test", "hermetic_test", "starlark_layout_test", "stub_test")
-load("//bazel:defs.bzl", "bench_python", "docrefs_test", "pytest_tier", "research_python", "tree_part", "tree_test")
+load("//bazel:defs.bzl", "bench_python", "docrefs_test", "research_python", "tree_part", "tree_test")
 
 exports_files([
+    "pyproject.toml",
     "requirements.lock",
     "research.lock",
 ])
@@ -18,15 +19,26 @@ filegroup(
     srcs = [
         ":tracked",
         "//bazel:tracked",
+        "//fsla_bench:tracked",
+        "//fsla_bench/measure:tracked",
+        "//fsla_bench/models:tracked",
+        "//fsla_bench/mqar:tracked",
+        "//fsla_bench/mqar/analysis:tracked",
+        "//fsla_bench/mqar/experiments:tracked",
         "//measure:tracked",
         "//mqar:tracked",
+        "//tests:tracked",
+        "//tests/measure:tracked",
+        "//tests/models:tracked",
+        "//tests/mqar:tracked",
+        "//tests/results:tracked",
     ],
 )
 
 #: what an MQAR cell's chunk and row read of the tree: the bench's package and its specs (`mqar/grids.bzl`)
-filegroup(
+alias(
     name = "mqar_package",
-    srcs = glob(["fsla_bench/**/*.py", "fsla_bench/mqar/experiments/*.yaml"]),
+    actual = "//fsla_bench:package",
     visibility = ["//mqar:__pkg__"],
 )
 
@@ -34,9 +46,9 @@ filegroup(
 filegroup(
     name = "measure_bundle",
     srcs = [
-        "fsla_bench/__init__.py",
-        "fsla_bench/measure/__init__.py",
-        "fsla_bench/measure/attention.py",
+        "//fsla_bench:__init__.py",
+        "//fsla_bench/measure:__init__.py",
+        "//fsla_bench/measure:attention.py",
     ],
     visibility = ["//measure:__pkg__"],
 )
@@ -57,28 +69,6 @@ tree_test(
     cmd = ["ruff", "check", "--preview", "--select", "E3", "--line-length", "127", "--target-version", "py310",
            "fsla_bench", "tests"],
     data = [":tree"],
-)
-
-#: the bench's own records: its programs' store writers and readers at their targets' labels (`fsla_bench.results`), on a
-#: temporary store root
-tree_test(
-    name = "records",
-    size = "small",
-    cmd = ["python3", "-m", "unittest", "tests.results.test_records"],
-    data = [":tree"],
-)
-
-#: the comparison sessions: each the gate builds spreads its entries' calls over two processes of each bundle, and every
-#: session's and memory pass's label is one the store takes
-tree_test(
-    name = "sessions",
-    size = "small",
-    cmd = ["python3", "-m", "unittest", "tests.measure.test_sessions"],
-    data = [":tree"],
-    repos = {
-        "//measure:gate": "SESSIONS",
-        "//measure:session_labels": "LABELS",
-    },
 )
 
 tree_test(
@@ -150,15 +140,15 @@ hermetic_test(
         ":mqar_cells",
         ":mqar_cells_test",
         ":mqar_smoke",
-        ":records",
         ":research_python",
         ":ruff",
         ":ruff_e3",
-        ":sessions",
         ":starlark_layout",
         ":stub",
-        ":tests_models",
-        ":tests_mqar",
+        "//tests/measure:test_sessions",
+        "//tests/models:test_fsla",
+        "//tests/mqar:cpu",
+        "//tests/results:test_records",
         "//measure:bundle",
         "//measure:gate",
         "//mqar:chain_smoke.rows",
@@ -193,30 +183,24 @@ tree_test(
     size = "medium",
     #: on the candidate fsla bundle's tree (its root `$FSLA_BUNDLE`), which the specs' arms are built from
     cmd = ["sh", "-c", 'PYTHONPATH="$FSLA_BUNDLE/tree/_main" exec python3 -m fsla_bench.mqar.cells check'],
-    data = ["//:tree"],
+    data = ["//fsla_bench:package"],
     repos = {"@candidate//:tree": "FSLA_BUNDLE"},
 )
 
-#: THE TEST TIERS, per area (docs/guides/testing.md), on the candidate fsla bundle's tree: the model and MQAR suites
-#: run with no device visible, and the kernel test, which trains a wiring on the CUDA op, is a device tier that declares
-#: the architecture fsla's kernels are built for, routed there (a machine that serves none refuses it by name)
-pytest_tier(
+#: THE TEST TIERS (docs/guides/testing.md), a suite each of the per-file targets of `tests/<area>/`: the model and MQAR files run with no device visible, on the
+#: candidate fsla bundle's tree where a file imports fsla, and the kernel test, which trains a wiring on the CUDA op, is a device test that declares the architecture
+#: fsla's kernels are built for, routed there (a machine that serves none refuses it by name)
+test_suite(
     name = "tests_models",
-    size = "medium",
-    tests = ["tests/models"],
+    tests = ["//tests/models:test_fsla"],
 )
 
-pytest_tier(
+test_suite(
     name = "tests_mqar",
-    size = "large",
-    marks = "not kernel",
-    tests = ["tests/mqar"],
+    tests = ["//tests/mqar:cpu"],
 )
 
-pytest_tier(
+test_suite(
     name = "tests_kernel",
-    size = "medium",
-    marks = "kernel",
-    needs = ["sm_90a"],
-    tests = ["tests/mqar/test_mqar_grid.py"],
+    tests = ["//tests/mqar:test_mqar_grid_kernel"],
 )

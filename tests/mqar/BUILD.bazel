@@ -1,0 +1,122 @@
+"""THE MQAR BENCHMARK'S TESTS (docs/guides/testing.md): one target a file; the CPU files are `:cpu`, the kernel test (`test_mqar_grid_kernel`) a device test that declares the architecture fsla's kernels are built for."""
+
+load("//bazel:defs.bzl", "pytest_tier", "tree_part", "tree_test")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(glob(["*.py"]))
+
+pytest_tier(
+    name = "test_chunk",
+    size = "large",
+    data = [
+        "//:pyproject.toml",
+        "//tests:__init__.py",
+        "//tests/mqar:__init__.py",
+        "//tests/mqar:test_chunk.py",
+        "//fsla_bench:package",
+    ],
+    marks = "not kernel",
+    tests = ["tests/mqar/test_chunk.py"],
+)
+
+pytest_tier(
+    name = "test_cue_consistency",
+    size = "large",
+    data = [
+        "//:pyproject.toml",
+        "//tests:__init__.py",
+        "//tests/mqar:__init__.py",
+        "//tests/mqar:test_cue_consistency.py",
+        "//fsla_bench:package",
+    ],
+    marks = "not kernel",
+    tests = ["tests/mqar/test_cue_consistency.py"],
+)
+
+pytest_tier(
+    name = "test_graph_recall",
+    size = "large",
+    data = [
+        "//:pyproject.toml",
+        "//tests:__init__.py",
+        "//tests/mqar:__init__.py",
+        "//tests/mqar:test_graph_recall.py",
+        "//fsla_bench:package",
+    ],
+    marks = "not kernel",
+    tests = ["tests/mqar/test_graph_recall.py"],
+)
+
+pytest_tier(
+    name = "test_presence_recall",
+    size = "large",
+    data = [
+        "//:pyproject.toml",
+        "//tests:__init__.py",
+        "//tests/mqar:__init__.py",
+        "//tests/mqar:test_presence_recall.py",
+        "//fsla_bench:package",
+    ],
+    marks = "not kernel",
+    tests = ["tests/mqar/test_presence_recall.py"],
+)
+
+pytest_tier(
+    name = "test_mqar_determinism",
+    size = "large",
+    candidate = False,
+    data = [
+        "//:pyproject.toml",
+        "//tests:__init__.py",
+        "//tests/mqar:__init__.py",
+        "//tests/mqar:test_mqar_determinism.py",
+    ],
+    marks = "not kernel",
+    tests = ["tests/mqar/test_mqar_determinism.py"],
+)
+
+pytest_tier(
+    name = "test_mqar_grid",
+    size = "large",
+    data = [
+        "//:pyproject.toml",
+        "//tests:__init__.py",
+        "//tests/mqar:__init__.py",
+        "//tests/mqar:test_mqar_grid.py",
+        "//fsla_bench:package",
+    ],
+    marks = "not kernel",
+    tests = ["tests/mqar/test_mqar_grid.py"],
+)
+
+pytest_tier(
+    name = "test_mqar_grid_kernel",
+    size = "medium",
+    data = [
+        "//:pyproject.toml",
+        "//tests:__init__.py",
+        "//tests/mqar:__init__.py",
+        "//tests/mqar:test_mqar_grid.py",
+        "//fsla_bench:package",
+    ],
+    marks = "kernel",
+    needs = ["sm_90a"],
+    tests = ["tests/mqar/test_mqar_grid.py"],
+)
+
+test_suite(
+    name = "cpu",
+    tests = [
+        ":test_chunk",
+        ":test_cue_consistency",
+        ":test_graph_recall",
+        ":test_presence_recall",
+        ":test_mqar_determinism",
+        ":test_mqar_grid",
+    ],
+)
+
+
+#: this package's part of the tree the checks read
+tree_part()

@@ -1,0 +1,20 @@
+"""THE MQAR BENCHMARK'S PROGRAMS: a spec's cells, their manifests, a cell's chunk and row, the readers."""
+
+load("//bazel:defs.bzl", "tree_part")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(glob(["*.py"]))
+
+#: this directory's files, with the directories its modules import
+filegroup(
+    name = "files",
+    srcs = glob(["*.py"]),
+    data = [
+        "//fsla_bench:files",
+        "//fsla_bench/models:files",
+    ],
+)
+
+#: this package's part of the tree the checks read
+tree_part()

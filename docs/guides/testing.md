@@ -1,7 +1,8 @@
 # Tests and the gate
 
-Tests run per area, as test tiers on the candidate fsla bundle's tree (a tier is a target: its `needs` route it, as a
-cell's chunk is routed):
+Tests run per area, each test FILE a target of its area's directory (`tests/<area>/BUILD.bazel`: `bazel test //tests/mqar:test_chunk`) over the files it
+reads, on the candidate fsla bundle's tree where it imports fsla (a file that does not, `test_mqar_determinism` and `test_sessions`, builds no bundle); a tier is the
+suite of an area's files (its `needs` route a device test, as a cell's chunk is routed):
 
 ```bash
 bazel test //:tests_models --repo_env=FSLA_CANDIDATE=<fsla checkout>   # the model wrappers, with no device visible
@@ -18,7 +19,7 @@ repository's own need, the candidate, is named on the command: `--repo_env=FSLA_
 holds: ruff with fsla's rule set and its E30x spacing family over `fsla_bench` and `tests`,
 the records' readers on a temporary store and the manifests' chunk plan (`tests.results.test_records`), every manifest
 held to its spec (`//:mqar_cells_test`), every comparison session the gate builds at two processes a bundle and every
-session's and memory pass's label one the store takes (`//:sessions`, `tests.measure.test_sessions` over `//measure:gate`'s
+session's and memory pass's label one the store takes (`//tests/measure:test_sessions`, `tests.measure.test_sessions` over `//measure:gate`'s
 manifests and `//measure:session_labels`), the declaration check, and the doc
 references (`//:docrefs`,
 fsla-devtools' `fsla_devtools.docrefs`: every citation these docs make of the tree pinned in the lock beside each doc (`<doc>.refs`) and

@@ -4,7 +4,7 @@ rule: Every comparison session runs each entry in two processes of its bundle, a
 applies-to:
   - "measure/**"
   - "fsla_bench/measure/**"
-enforced-by: //:sessions (tests.measure.test_sessions holds every session the gate builds at two processes a bundle)
+enforced-by: //tests/measure:test_sessions (tests.measure.test_sessions holds every session the gate builds at two processes a bundle)
 guide: docs/guides/testing.md
 ---
 A process of a bundle can run its entries apart from another process of the same bundle, which a comparison would read as

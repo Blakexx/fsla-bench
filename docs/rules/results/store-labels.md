@@ -5,7 +5,7 @@ applies-to:
   - "fsla_bench/results.py"
   - "measure/**"
   - "mqar/**"
-enforced-by: //:records (the records' readers and writers on a temporary store) and //:sessions (every session's and memory pass's label held to the store's form)
+enforced-by: //tests/results:test_records (the records' readers and writers on a temporary store) and //tests/measure:test_sessions (every session's and memory pass's label held to the store's form)
 guide: docs/guides/testing.md
 ---
 A grid's rows are at its store target's label, a session at `session_<group>_<arms>`, a memory pass at `memory_<group>`,
