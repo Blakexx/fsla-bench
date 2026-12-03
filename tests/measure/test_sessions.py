@@ -20,7 +20,7 @@ class Sessions(unittest.TestCase):
         """T410 (Blake 2026-12-03): no reference fsla commit is pinned to move; a run names its baseline
         (`FSLA_BASELINE`: a checkout or a full sha), and none is the head of fsla's master."""
         module = (Path(__file__).resolve().parents[2] / "MODULE.bazel").read_text()
-        bundles = {name: call for name, call in re.findall(r'environment\.bundle\(\s*name = "(\w+)",(.*?)\n\)', module, re.S)}
+        bundles = dict(re.findall(r'environment\.bundle\(\s*name = "(\w+)",(.*?)\n\)', module, re.S))
         self.assertEqual(sorted(bundles), ["baseline", "candidate"])
         self.assertIn('worktree_env = "FSLA_BASELINE"', bundles["baseline"])
         self.assertIn('ref = "master"', bundles["baseline"])
