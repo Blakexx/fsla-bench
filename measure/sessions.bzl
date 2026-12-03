@@ -97,7 +97,7 @@ def _members(group, arms):
     return members
 
 def sessions():
-    """Each group's sessions and its memory pass; `gate`, the gate's groups' sessions; `session_labels`, the label every
+    """Each group's sessions and its memory pass; `sessions`, the gate's groups' sessions; `session_labels`, the label every
     session and memory pass is stored at."""
     gate, labels = [], []
     for name, group in sorted(GROUPS.items()):
@@ -131,7 +131,7 @@ def sessions():
             )
             labels.append("memory_" + name)
     native.filegroup(
-        name = "gate",
+        name = "sessions",
         srcs = gate,
     )
 

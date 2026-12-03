@@ -1,4 +1,4 @@
-"""The bench's comparison sessions as the gate builds them (`//measure:gate`, the gate groups' session programs): every
+"""The bench's comparison sessions as the gate builds them (`//measure:sessions`, the gate groups' session programs): every
 session's manifest spreads each entry's calls over two processes of its bundle (`processes_per_bundle`, Blake
 2026-11-30), so the verdict reads each pair beside its members' spread across processes, and each is stored at a label
 the store takes (a session's name holds its arms' parameters: `flash@decode,h=256x4`).
