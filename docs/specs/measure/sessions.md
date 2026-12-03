@@ -41,7 +41,7 @@ A GROUP is a selection of central cells and its relation, as code: what it holds
 value width 64, FSLA's state N = 65536, attention one bf16 head), the parameters its cells share, and the arm sets it
 times together. `check` refuses a group whose cells break its claim; Bazel reads the groups through the bench's
 `groups` extension (`bazel/private/groups.bzl`, `described()`), so a broken group fails the fetch. `GATE` names the groups whose
-sessions' programs `//measure:gate` builds.
+sessions' programs `//measure:sessions` builds.
 
 For each group and arm set, one SESSION (`session_<group>_<arms>`): every bundle's entry of those arms on the group's
 cells and the attention reference's, the candidate's clock reader proving the clock. An FSLA arm is a LABEL: a group

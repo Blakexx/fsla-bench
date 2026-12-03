@@ -18,7 +18,7 @@ tree_test(
         "//:MODULE.bazel",
     ],
     repos = {
-        "//measure:gate": "SESSIONS",
+        "//measure:sessions": "SESSIONS",
         "//measure:session_labels": "LABELS",
     },
 )

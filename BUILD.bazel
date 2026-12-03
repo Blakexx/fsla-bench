@@ -151,7 +151,7 @@ hermetic_test(
         "//tests/mqar:cpu",
         "//tests/results:test_records",
         "//measure:bundle",
-        "//measure:gate",
+        "//measure:sessions",
         "//mqar:chain_smoke.rows",
     ],
     #: and the `.bazelrc` that sends every action to the router's workers: its flags, every opt-out
