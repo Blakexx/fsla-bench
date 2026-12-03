@@ -34,10 +34,12 @@ TIMING_NEEDS = ["sm_90a", "gpu_exclusive"]
 #: members' spread across those processes is refused by the verdict (fsla-devtools' `processes_per_bundle`)
 PROCESSES = 2
 
-#: THE ROUNDS OF A SESSION, each a device action of its own (fsla-devtools' `device_session`: `<session>.round<i>`, a round
-#: times every member once, interleaved on one box; a box lost under a round reruns that round alone): the verdict's per-round
-#: ratios are over these
+#: THE ROUNDS OF A SESSION and the ACTIONS they run in (fsla-devtools' `device_session`: one action times `ROUNDS` rounds x
+#: `REPS` reps of every member interleaved on one box, its setup paid once; Blake, 2026-12-03: one action): the verdict's
+#: per-round ratios are over the rounds. `ACTIONS = k` would split them over k independent actions, k setups
 ROUNDS = 8
+REPS = 11
+ACTIONS = 1
 
 #: WHAT A VERDICT OVER A SIDE ON THE DEVICE NEEDS of its platform (fsla-devtools' `diff_verdict(needs)`: a device action,
 #: routed as a device test is): the architecture fsla builds its kernels for, the hopper's alone
@@ -112,12 +114,14 @@ def sessions():
                 needs = TIMING_NEEDS,
                 processes_per_bundle = PROCESSES,
                 rounds = ROUNDS,
+                reps = REPS,
+                actions = ACTIONS,
             )
             labels.append("session_" + target)
             everyone += [m for m in members if m not in everyone]
             if name in GATE:
-                #: the session's round programs, every bundle built (its measurement is the device actions', never the gate's)
-                gate += [":session_%s.round%d.program" % (target, i) for i in range(ROUNDS)]
+                #: the session's action programs, every bundle built (its measurement is the device actions', never the gate's)
+                gate += [":session_%s%s.program" % (target, ".action%d" % i if ACTIONS > 1 else "") for i in range(ACTIONS)]
         if everyone:
             device_session(
                 name = "memory_" + name,
