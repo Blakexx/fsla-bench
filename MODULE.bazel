@@ -11,7 +11,7 @@ bazel_dep(name = "fsla_devtools", version = "0.1.0")
 git_override(
     module_name = "fsla_devtools",
     commit = "03ff3b28c5aa852a3165fccd3b1bc9e8e23ce55d",
-    remote = "https://github.com/Blakexx/fsla-devtools.git",
+    remote = "https://github.com/fsla-org/fsla-devtools.git",
 )
 
 #: the environments' and the graph's actions' interpreter: rules_python's hermetic CPython at fsla-devtools' version
@@ -93,7 +93,7 @@ environment.bundle(
     commit = "906297ffd0cc351de291b9d8869f5892c72bcbde",
     environment = "reference_env",
     python = "@python_3_11_host//:python",
-    remote = "https://github.com/Blakexx/fsla.git",
+    remote = "https://github.com/fsla-org/fsla.git",
 )
 use_repo(environment, "bench_env", "bench_tree", "candidate", "candidate_env", "docrefs", "fsla_cells", "reference", "reference_env", "research_env")
 
