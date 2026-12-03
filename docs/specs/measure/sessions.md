@@ -23,11 +23,13 @@ reference (`attention.py`); it defines no measurement of fsla's.
 A timing compares only inside the session that interleaved it, so the two commits are entries of ONE run.
 `MODULE.bazel` names two BUNDLES (fsla-devtools' `bundle` tag): `candidate`, the fsla checkout a run names
 (`--repo_env=FSLA_CANDIDATE=PATH`: a module names no machine path), built in place with the machine's fsla-devtools, and
-`reference`, a commit of fsla, checked out under the machine's store and built by its own pins; moving it is moving a
-pin. Each fetch builds what the commit's `//measure:all` holds of timing entries, its clock reader and its diff sides,
-and copies it into the repository: `@reference//:produce_<cell>` is fsla's entry of that commit, its bundle (its
+`baseline`, a commit of fsla, checked out under the machine's store and built by its own pins, which a run names when it
+runs it: `--repo_env=FSLA_BASELINE=<fsla checkout or full commit sha>`, and, naming none, the head of `master` of fsla's
+remote as it is when the command runs. No commit is pinned in `MODULE.bazel`, so there is none to move at a release. Each fetch builds what the commit's `//measure:all` holds of timing entries, its clock reader and its diff sides,
+and copies it into the repository: `@baseline//:produce_<cell>` is fsla's entry of that commit, its bundle (its
 Python, its library, its build record) the commit's own. A record names each member by that label, its bundle's digest
-and its stamped commit. A commit older than fsla-devtools' `timing_entry` rule is no bundle.
+and its stamped commit. A commit older than fsla-devtools' `timing_entry` rule is no bundle. A session's baseline is one commit, so a run's
+targets must be built with the same `FSLA_BASELINE` (or the same master head): another is a rebuild.
 
 `attention.py` is fsla-bench's own entry: `flash`, causal attention through torch's forced flash backend, a timing entry
 on every QKV cell a group names (`flash_<cell>`, and each of a group's own arms, `flash@T=4096_<cell>`), in the bench's
@@ -43,7 +45,7 @@ sessions' programs `//measure:gate` builds.
 
 For each group and arm set, one SESSION (`session_<group>_<arms>`): every bundle's entry of those arms on the group's
 cells and the attention reference's, the candidate's clock reader proving the clock. An FSLA arm is a LABEL: a group
-that names an arm the candidate exports no entry of fails the analysis; a reference contributes the entries it exports,
+that names an arm the candidate exports no entry of fails the analysis; a baseline contributes the entries it exports,
 since a commit may predate an arm. The session is fsla-devtools' interleaved session (docs/specs/measurement/timing.md there: its
 barrier, warm-up, random order and resets), its worker holding the card to itself; an entry that cannot run on a cell
 (a binary without the arm, a setup that does not fit) is that member's failure and the session goes on. The bench
@@ -83,7 +85,7 @@ Each target that stores keeps its samples at its own label (`records/fsla_bench/
 repository): a session at `@fsla_bench//measure:session_<group>_<arms>`, a memory pass at `memory_<group>` (each stored by the session program), a cross-commit verdict at `store_diff_<surface>`, through
 `fsla_devtools.results`. A
 session's samples are raw and ordered (round, rep, position); which bundle is the reference for a ratio is chosen when
-the records are read (`python -m fsla_devtools.results verdict --reference @reference`), within a session.
+the records are read (`python -m fsla_devtools.results verdict --reference @baseline`), within a session.
 
 ### Tests
 

@@ -1,5 +1,5 @@
 """THE BENCH'S MEASUREMENTS, declared from its groups (`@bench_groups//:groups.bzl`, `fsla_bench/measure/groups.py`) over
-the fsla bundles (`@candidate`, `@reference`: fsla-devtools' `bundle` tag) and the bench's own attention reference.
+the fsla bundles (`@candidate`, `@baseline`: fsla-devtools' `bundle` tag) and the bench's own attention reference.
 
 Each session and memory pass is a DEVICE SESSION (fsla-devtools' `device_session`): `bazel build` of it
 measures it on the platform its needs (`TIMING_NEEDS`) route it to, its worker holding what they name, and its store step
@@ -10,18 +10,18 @@ those arms on the group's cells and the attention reference's, the candidate's c
 entry's calls spread over `PROCESSES` processes of its bundle and pooled, so every pair the session compares carries
 its members' spread across processes and the verdict refuses a difference under it; one MEMORY pass a group
 (`memory_<group>`). An FSLA arm is a label: an arm the candidate does not export
-fails this package's analysis (audit D4); a reference contributes the entries it exports, since a commit may predate an
+fails this package's analysis (audit D4); a baseline contributes the entries it exports, since a commit may predate an
 arm. For each diff surface both bundles export and this bench holds a rule for (`RULES`), one verdict across the two
 commits (`diff_<surface>`), its gate and its store; they are manual, run on purpose (`bazel test //measure:diffs`),
 since a verdict produces both commits' sides. A verdict over a side on the device is a DEVICE ACTION (`DEVICE_SIDE_NEEDS`),
 built on the platform those needs route it to. Which bundle is the reference for a ratio is chosen when the records are
-read (`python -m fsla_devtools.results verdict --reference @reference`).
+read (`python -m fsla_devtools.results verdict --reference @baseline`).
 """
 
 load("@bench_groups//:groups.bzl", "GATE", "GROUPS")
+load("@baseline//:exports.bzl", BASELINE = "ENTRIES")
 load("@candidate//:exports.bzl", CANDIDATE = "ENTRIES")
 load("@fsla_cells//:cells.bzl", "CELLS")
-load("@reference//:exports.bzl", REFERENCE = "ENTRIES")
 load("//bazel:defs.bzl", "device_session", "diff_test", "diff_verdict", "results_store", "timing_entry")
 
 #: WHAT A SESSION NEEDS of its platform (Blake, 2026-11-29: measurements declare their needs like tests): a timing
@@ -46,7 +46,7 @@ ACTIONS = 1
 DEVICE_SIDE_NEEDS = ["sm_90a"]
 
 #: the fsla bundles a session holds, by their repositories
-BUNDLES = {"@candidate": CANDIDATE, "@reference": REFERENCE}
+BUNDLES = {"@candidate": CANDIDATE, "@baseline": BASELINE}
 
 #: THE RULES A SURFACE IS COMPARED UNDER ACROSS COMMITS. The oracle is BIT-IDENTICAL: both commits run fp64 on identical
 #: inputs, so a rewrite that only nearly reproduces the old one has changed the definition. The producer is
@@ -149,7 +149,7 @@ def diffs():
     tests = []
     for name, side in sorted(CANDIDATE.items()):
         surface = name.removeprefix("side_")
-        if side["kind"] != "side" or surface not in RULES or name not in REFERENCE:
+        if side["kind"] != "side" or surface not in RULES or name not in BASELINE:
             continue
         strategy, params = RULES[surface]
         diff_verdict(
@@ -158,7 +158,7 @@ def diffs():
             minimum = len(side["cells"]),
             needs = DEVICE_SIDE_NEEDS if side["device"] else [],
             params = params,
-            right = "@reference//:" + name,
+            right = "@baseline//:" + name,
             strategy = strategy,
             tags = ["manual"],
         )

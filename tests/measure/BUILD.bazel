@@ -15,6 +15,7 @@ tree_test(
         "//tests:__init__.py",
         "//tests/measure:__init__.py",
         "//tests/measure:test_sessions.py",
+        "//:MODULE.bazel",
     ],
     repos = {
         "//measure:gate": "SESSIONS",

@@ -6,6 +6,7 @@ load("@fsla_devtools//bazel:defs.bzl", "bazel_version_test", "hermetic_test", "s
 load("//bazel:defs.bzl", "bench_python", "docrefs_test", "research_python", "tree_part", "tree_test")
 
 exports_files([
+    "MODULE.bazel",
     "pyproject.toml",
     "requirements.lock",
     "research.lock",

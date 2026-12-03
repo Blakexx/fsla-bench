@@ -230,8 +230,10 @@
     "@@fsla_devtools+//bazel:extensions.bzl%environment": {
       "general": {
         "bzlTransitiveDigest": "ZYLyLlklMZG3k61qEnoW0rFVu58PHUBZMCkkWhaE9fI=",
-        "usagesDigest": "E0DvlVuvnGYg7eD1aPthtWvzMym7VtljxgwXW93l9Lc=",
+        "usagesDigest": "WdmRU4Gsw/UM2OA8U/JFlIgN5/NwHbY4S0kboduSB/4=",
         "recordedInputs": [
+          "REPO_MAPPING:,baseline fsla_devtools++environment+baseline",
+          "REPO_MAPPING:,baseline_pypi rules_python++pip+baseline_pypi",
           "REPO_MAPPING:,candidate fsla_devtools++environment+candidate",
           "REPO_MAPPING:,candidate_pypi rules_python++pip+candidate_pypi",
           "REPO_MAPPING:,chromatic_recall +http_archive+chromatic_recall",
@@ -239,8 +241,6 @@
           "REPO_MAPPING:,fsla_pypi rules_python++pip+fsla_pypi",
           "REPO_MAPPING:,python_3_11_host rules_python++python+python_3_11_host",
           "REPO_MAPPING:,python_3_11_x86_64-unknown-linux-gnu rules_python++python+python_3_11_x86_64-unknown-linux-gnu",
-          "REPO_MAPPING:,reference fsla_devtools++environment+reference",
-          "REPO_MAPPING:,reference_pypi rules_python++pip+reference_pypi",
           "REPO_MAPPING:,research_pypi rules_python++pip+research_pypi",
           "REPO_MAPPING:,zoology +http_archive+zoology"
         ],
@@ -290,16 +290,16 @@
               "build": ""
             }
           },
-          "reference_env": {
+          "baseline_env": {
             "repoRuleId": "@@fsla_devtools+//bazel/private/repo:python_env.bzl%python_repo",
             "attributes": {
-              "lock": "@@fsla_devtools++environment+reference//:requirements.lock",
-              "requirements": "@@rules_python++pip+reference_pypi//:requirements.bzl",
+              "lock": "@@fsla_devtools++environment+baseline//:requirements.lock",
+              "requirements": "@@rules_python++pip+baseline_pypi//:requirements.bzl",
               "own_hub": true,
               "interpreter": "@@rules_python++python+python_3_11_x86_64-unknown-linux-gnu//:python",
               "devtools": false,
               "packages": [
-                "@@fsla_devtools++environment+reference//:packages"
+                "@@fsla_devtools++environment+baseline//:packages"
               ],
               "build": ""
             }
@@ -332,18 +332,18 @@
               "environment": "candidate_env"
             }
           },
-          "reference": {
+          "baseline": {
             "repoRuleId": "@@fsla_devtools+//bazel/private/repo:bundle.bzl%_bundle_repo",
             "attributes": {
               "python": "@@rules_python++python+python_3_11_host//:python",
-              "commit": "02831267ed2b0bcb8ba3af56d0be5a4c85279147",
+              "commit": "",
               "remote": "https://github.com/fsla-org/fsla.git",
               "ref": "master",
-              "worktree_env": "",
+              "worktree_env": "FSLA_BASELINE",
               "packages": [
                 "//measure:all"
               ],
-              "environment": "reference_env"
+              "environment": "baseline_env"
             }
           }
         }
