@@ -20,24 +20,25 @@ bazel run //:mqar_smoke --repo_env=FSLA_CANDIDATE=<fsla checkout>
 ```
 
 The measurement suite is Bazel targets (`measure/`, over fsla-devtools' measurement rules): two fsla BUNDLES -- the
-`candidate`, the fsla checkout a run names, and the `reference`, a commit `MODULE.bazel` pins -- each built in its own
-workspace by its own pins through the front door, on this machine's config as it is: so the reference is a commit
+`candidate`, the fsla checkout a run names, and the `baseline`, the fsla commit or checkout it names the same way (`--repo_env=FSLA_BASELINE=<fsla checkout or full commit sha>`), else the head of fsla's `master` -- each built in its own
+workspace by its own pins through the front door, on this machine's config as it is: so the baseline is a commit
 whose own pinned fsla-devtools reads the router's config (fsla-devtools' docs/specs/router/router.md), kept by content in the machine's bundle cache and read here through
 this checkout's pointer (fsla-devtools' `bundle` tag, its docs/specs/measurement/bundles.md), each on an environment composed here from
-the lock and packages its bundle ships (`candidate_env`, `reference_env`), their timing entries beside fsla-bench's
+the lock and packages its bundle ships (`candidate_env`, `baseline_env`), their timing entries beside fsla-bench's
 attention reference in one interleaved session per group of central cells and arm set, each entry's calls spread over
 two processes of its bundle and pooled (the verdict refusing a difference under their spread), a memory pass a group, and the diffs of the surfaces both commits export; every result stored. Each session is a
 device session, measured as an action on a platform its needs (`sm_90a`, `gpu_exclusive`) route it to, its worker
 holding the card, and stored by its store step, the one action that writes into the store; a diff over a side on the device is a device action too (`needs`), its verdict a build output
 on the platform its needs route it to. See [the measurement suite](../specs/measure/sessions.md). A command naming the candidate builds its bundle first;
-the reference's is built on its first miss; the gate reads the bundles the checkout's pointers name:
+the baseline's is built on its first miss (a master head the machine has none of); the gate reads the bundles the checkout's pointers name:
 
 ```bash
 bazel build //measure:session_layer-alt-entmax1.5-64x64-T2048_produce --repo_env=FSLA_CANDIDATE=<fsla checkout>
 bazel --bundle candidate <fsla checkout>      # the candidate's bundle alone, and this checkout pointed at it
+bazel --bundle baseline [<checkout or sha>]   # the baseline's, master's head when none is named
 ```
 
-The bundles' wheels are this workspace's: their hubs (`candidate_pypi`, `reference_pypi`) read the locks the bundles
+The bundles' wheels are this workspace's: their hubs (`candidate_pypi`, `baseline_pypi`) read the locks the bundles
 ship, so a bundle whose lock moved is a lock update here (`bazel mod deps --lockfile_mode=update`).
 
 Numbers from this machine's card are engineering gates. Citable numbers come from rented cards, through the router.

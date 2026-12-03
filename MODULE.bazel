@@ -25,7 +25,7 @@ use_repo(python, "python_3_11_host", "python_3_11_x86_64-unknown-linux-gnu")
 #: THE ENVIRONMENTS (fsla-devtools' environment extension), each composed in the graph from a lock's wheels (a hub below)
 #: and source packages: `bench_env`, the fork's stack on fsla's torch, which the gate, the tests and the local runs
 #: import; `research_env`, the baselines' stack (torch 2.6, the flash-attn wheel, upstream fla); `candidate_env` and
-#: `reference_env`, each fsla bundle's own, from the lock and the packages (fsla_devtools at the bundle's pin) its
+#: `baseline_env`, each fsla bundle's own, from the lock and the packages (fsla_devtools at the bundle's pin) its
 #: bundle ships. The packages no index serves are pinned by public commit (the archives below).
 environment = use_extension("@fsla_devtools//bazel:extensions.bzl", "environment")
 environment.python(
@@ -60,12 +60,12 @@ environment.python(
     own_hub = True,
 )
 environment.python(
-    name = "reference_env",
+    name = "baseline_env",
     devtools = False,
     interpreter = "@python_3_11_x86_64-unknown-linux-gnu//:python",
-    lock = "@reference//:requirements.lock",
-    packages = ["@reference//:packages"],
-    requirements = "@reference_pypi//:requirements.bzl",
+    lock = "@baseline//:requirements.lock",
+    packages = ["@baseline//:packages"],
+    requirements = "@baseline_pypi//:requirements.bzl",
     own_hub = True,
 )
 environment.tree(name = "bench_tree")
@@ -80,8 +80,9 @@ environment.cells(
 #: workspace by its own pins through the front door (`bazel --bundle NAME [PATH]`), kept by content in the machine's
 #: bundle cache and read here through this checkout's pointer, so two commits are entries of ONE session. The CANDIDATE
 #: is the fsla checkout a run names (`--repo_env=FSLA_CANDIDATE=PATH`, which builds its bundle first: a module names no
-#: machine path); the REFERENCE is a commit of fsla, moved like a pin, built on its first miss. Each runs on its
-#: environment above.
+#: machine path); the BASELINE is what a run names when it runs it (`--repo_env=FSLA_BASELINE=<fsla checkout or full
+#: commit sha>`) and, naming none, the head of fsla's master on its remote, resolved when the command runs: no commit
+#: is pinned here to move. Each runs on its environment above.
 environment.bundle(
     name = "candidate",
     environment = "candidate_env",
@@ -89,13 +90,14 @@ environment.bundle(
     worktree_env = "FSLA_CANDIDATE",
 )
 environment.bundle(
-    name = "reference",
-    commit = "02831267ed2b0bcb8ba3af56d0be5a4c85279147",
-    environment = "reference_env",
+    name = "baseline",
+    environment = "baseline_env",
     python = "@python_3_11_host//:python",
+    ref = "master",
     remote = "https://github.com/fsla-org/fsla.git",
+    worktree_env = "FSLA_BASELINE",
 )
-use_repo(environment, "bench_env", "bench_tree", "candidate", "candidate_env", "docrefs", "fsla_cells", "reference", "reference_env", "research_env")
+use_repo(environment, "baseline", "baseline_env", "bench_env", "bench_tree", "candidate", "candidate_env", "docrefs", "fsla_cells", "research_env")
 
 #: THE LOCKS' WHEELS, one repository each, fetched by Bazel's downloader against the lock's hashes and held once in the
 #: shared repository cache (so a bundle's torch, fsla's, is stored once with the bench's); torch from the index each lock
@@ -135,12 +137,12 @@ pip.parse(
 pip.parse(
     enable_implicit_namespace_pkgs = True,
     extra_pip_args = ["--extra-index-url", "https://download.pytorch.org/whl/cu130"],
-    hub_name = "reference_pypi",
+    hub_name = "baseline_pypi",
     parallel_download = False,
     python_version = "3.11",
-    requirements_lock = "@reference//:requirements.lock",
+    requirements_lock = "@baseline//:requirements.lock",
 )
-use_repo(pip, "candidate_pypi", "fsla_pypi", "reference_pypi", "research_pypi")
+use_repo(pip, "baseline_pypi", "candidate_pypi", "fsla_pypi", "research_pypi")
 
 #: THE PINNED PACKAGES no index serves, each at its public commit's archive by digest: its package directory, linked into
 #: the environments file by file -- the fla fork, the zoology fork (its `fsla-pins` merge commit), chromatic-recall

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import unittest
 from pathlib import Path
 
@@ -15,6 +16,16 @@ from fsla_devtools.results.store import label_path
 
 
 class Sessions(unittest.TestCase):
+    def test_the_baseline_is_named_per_run_and_no_commit_is_pinned_for_it(self):
+        """T410 (Blake 2026-12-03): no reference fsla commit is pinned to move; a run names its baseline
+        (`FSLA_BASELINE`: a checkout or a full sha), and none is the head of fsla's master."""
+        module = (Path(__file__).resolve().parents[2] / "MODULE.bazel").read_text()
+        bundles = dict(re.findall(r'environment\.bundle\(\s*name = "(\w+)",(.*?)\n\)', module, re.S))
+        self.assertEqual(sorted(bundles), ["baseline", "candidate"])
+        self.assertIn('worktree_env = "FSLA_BASELINE"', bundles["baseline"])
+        self.assertIn('ref = "master"', bundles["baseline"])
+        self.assertNotIn("commit =", bundles["baseline"])
+
     def test_every_comparison_session_spreads_its_entries_over_two_processes_of_each_bundle(self):
         manifests = sorted(Path(os.environ["SESSIONS"]).glob("*/measure/session_*.session.json"))
         self.assertTrue(manifests, "the gate builds no session program")
