@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   gate:
-    uses: fsla-org/fsla-devtools/.github/workflows/gate.yml@1a60f2210580f01a0980bbc64b039643f4958088
+    uses: fsla-org/fsla-devtools/.github/workflows/gate.yml@527a8669fa30c875b33a09259f401000f624f0f3
     secrets: inherit
     with:
       # the candidate: fsla at the commit this repository's MODULE.bazel pins
